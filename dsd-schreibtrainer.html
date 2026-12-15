@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSD Schreibtrainer</title>
+<style>
+  :root {
+    --bg: #f4f7fa; --card: #ffffff; --text: #1f2933; --muted: #5b6770;
+    --accent: #e4572e; --border: #d5dde6; --ok: #2e7d32; --soft: #fdf1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141a; --card: #18202a; --text: #e8edf2; --muted: #9aa7b3;
+      --accent: #ff7a4d; --border: #2a3541; --ok: #6fcf7a; --soft: #2a2220;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.55; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 16px; }
+  .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+          padding: 16px 18px; margin-bottom: 16px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .langs button { font: inherit; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
+                  background: var(--card); color: var(--text); cursor: pointer; min-height: 40px; }
+  .langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #explain ol { margin: 0; padding-left: 22px; }
+  #explain li { margin-bottom: 6px; }
+  #explain[dir="rtl"] ol { padding-left: 0; padding-right: 22px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { width: 34%; color: var(--muted); font-weight: 600; }
+  textarea { width: 100%; min-height: 220px; font: inherit; padding: 12px; border-radius: 10px;
+             border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .count { color: var(--muted); }
+  button.main { font: inherit; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--accent);
+                color: #fff; cursor: pointer; min-height: 44px; }
+  .checks label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .checks input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+  .result { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft); }
+  footer { padding-top: 8px; padding-bottom: 40px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="unterrichtsmaterial.html">&larr; Zur Lernlandkarte</a>
+  <h1>DSD Schreibtrainer</h1>
+  <p class="intro">Übe die schriftliche Kommunikation für das Sprachdiplom DSD I PRO (Niveau B1).</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>1. So schreibst du einen guten Text</h2>
+    <div class="langs" id="langs" role="group" aria-label="Sprache wählen"></div>
+    <div id="explain"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Satzbausteine</h2>
+    <table>
+      <tr><th>Einleitung</th><td>In meinem Text geht es um … / Ich möchte über … schreiben.</td></tr>
+      <tr><th>Meinung</th><td>Meiner Meinung nach … / Ich finde, dass … / Ich denke, dass …</td></tr>
+      <tr><th>Gründe</th><td>Ein Grund dafür ist … / Das liegt daran, dass … / Deshalb …</td></tr>
+      <tr><th>Beispiele</th><td>Zum Beispiel … / Ein Beispiel dafür ist …</td></tr>
+      <tr><th>Gegenseite</th><td>Auf der einen Seite … Auf der anderen Seite … / Aber …</td></tr>
+      <tr><th>Schluss</th><td>Zusammenfassend kann man sagen, dass … / Ich hoffe, dass …</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. Schreibe deinen Text</h2>
+    <textarea id="text" placeholder="Schreibe hier deinen Text …" aria-label="Dein Text"></textarea>
+    <div class="row">
+      <span class="count" id="count">0 Wörter</span>
+      <button class="main" id="copy" type="button">Text kopieren</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Prüfe deinen Text</h2>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"> Ich habe die Aufgabe genau gelesen und beantwortet.</label>
+      <label><input type="checkbox"> Mein Text hat Einleitung, Hauptteil und Schluss.</label>
+      <label><input type="checkbox"> Ich habe Gründe und Beispiele genannt.</label>
+      <label><input type="checkbox"> Ich habe Verbindungswörter benutzt (weil, deshalb, aber, außerdem).</label>
+      <label><input type="checkbox"> Ich habe Groß- und Kleinschreibung geprüft.</label>
+      <label><input type="checkbox"> Ich habe Verben und Endungen geprüft.</label>
+    </div>
+    <div class="result" id="result" aria-live="polite">0 von 6 Punkten erledigt.</div>
+    <p class="count">Tipp: Zeige deinen Text deiner Lehrkraft und bitte um Feedback.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Zuletzt aktualisiert: Dezember 2026</p>
+</footer>
+
+<script>
+  var LANGS = {
+    de: { label: "Deutsch", dir: "ltr", steps: [
+      "Lies die Aufgabe genau.", "Schreibe eine Einleitung.",
+      "Schreibe den Hauptteil mit Gründen und Beispielen.", "Schreibe einen Schluss.",
+      "Prüfe deinen Text mit der Checkliste." ] },
+    uk: { label: "Українська", dir: "ltr", steps: [
+      "Уважно прочитай завдання.", "Напиши вступ.",
+      "Напиши основну частину з причинами та прикладами.", "Напиши висновок.",
+      "Перевір свій текст за контрольним списком." ] },
+    ru: { label: "Русский", dir: "ltr", steps: [
+      "Внимательно прочитай задание.", "Напиши вступление.",
+      "Напиши основную часть с причинами и примерами.", "Напиши заключение.",
+      "Проверь свой текст по контрольному списку." ] },
+    fa: { label: "فارسی", dir: "rtl", steps: [
+      "تکلیف را با دقت بخوان.", "مقدمه بنویس.",
+      "بخش اصلی را با دلیل و مثال بنویس.", "نتیجه‌گیری بنویس.",
+      "متن خود را با فهرست بررسی کن." ] },
+    ar: { label: "العربية", dir: "rtl", steps: [
+      "اقرأ المهمة بعناية.", "اكتب مقدمة.",
+      "اكتب الجزء الرئيسي مع أسباب وأمثلة.", "اكتب خاتمة.",
+      "راجع نصك بقائمة المراجعة." ] },
+    en: { label: "English", dir: "ltr", steps: [
+      "Read the task carefully.", "Write an introduction.",
+      "Write the main part with reasons and examples.", "Write a conclusion.",
+      "Check your text with the checklist." ] },
+    fr: { label: "Français", dir: "ltr", steps: [
+      "Lis bien la consigne.", "Écris une introduction.",
+      "Écris le développement avec des raisons et des exemples.", "Écris une conclusion.",
+      "Vérifie ton texte avec la liste de contrôle." ] }
+  };
+
+  var langBox = document.getElementById("langs");
+  var explain = document.getElementById("explain");
+
+  function show(code) {
+    var l = LANGS[code];
+    explain.setAttribute("dir", l.dir);
+    explain.setAttribute("lang", code);
+    explain.innerHTML = "<ol>" + l.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
+    Array.prototype.forEach.call(langBox.children, function (b) {
+      b.setAttribute("aria-pressed", b.dataset.code === code ? "true" : "false");
+    });
+  }
+
+  Object.keys(LANGS).forEach(function (code) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.dataset.code = code;
+    b.textContent = LANGS[code].label;
+    b.setAttribute("lang", code);
+    b.addEventListener("click", function () { show(code); });
+    langBox.appendChild(b);
+  });
+  show("de");
+
+  var ta = document.getElementById("text");
+  var count = document.getElementById("count");
+  ta.addEventListener("input", function () {
+    var words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    count.textContent = words + (words === 1 ? " Wort" : " Wörter");
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this;
+    function done() { btn.textContent = "Kopiert!"; setTimeout(function () { btn.textContent = "Text kopieren"; }, 1500); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(ta.value).then(done); }
+    else { ta.select(); document.execCommand("copy"); done(); }
+  });
+
+  var boxes = document.querySelectorAll("#checks input");
+  var result = document.getElementById("result");
+  function update() {
+    var n = 0;
+    Array.prototype.forEach.call(boxes, function (b) { if (b.checked) n++; });
+    result.textContent = n === boxes.length
+      ? "Sehr gut! Alle 6 Punkte sind erledigt."
+      : n + " von " + boxes.length + " Punkten erledigt.";
+  }
+  Array.prototype.forEach.call(boxes, function (b) { b.addEventListener("change", update); });
+</script>
+
+</body>
+</html>
