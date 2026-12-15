@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSD Schreibtrainer</title>
+<title>DSD Escape-Room</title>
 <style>
   :root {
     --bg: #f4f7fa; --card: #ffffff; --text: #1f2933; --muted: #5b6770;
     --accent: #e4572e; --border: #d5dde6; --ok: #2e7d32; --soft: #fdf1ec;
+    --c1: #2b6cb0; --c1s: #e8f1fb;
+    --c2: #2f855a; --c2s: #e7f5ee;
+    --c3: #c05621; --c3s: #fdf0e6;
+    --on-c: #ffffff; --bad: #b3261e; --badsoft: #fdecea; --okSoft: #e7f5ee; --trbg: #f0f4f8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f141a; --card: #18202a; --text: #e8edf2; --muted: #9aa7b3;
       --accent: #ff7a4d; --border: #2a3541; --ok: #6fcf7a; --soft: #2a2220;
+      --c1: #63a4e8; --c1s: #1a2a3b;
+      --c2: #5cc08a; --c2s: #172c24;
+      --c3: #f09a5e; --c3s: #33251b;
+      --on-c: #0f141a; --bad: #ff8a80; --badsoft: #3a1f1c; --okSoft: #172c24; --trbg: #1e2833;
     }
   }
   * { box-sizing: border-box; }
@@ -22,20 +30,98 @@
   header { padding-top: 24px; }
   h1 { font-size: 1.7rem; margin: 0 0 6px; }
   h2 { font-size: 1.2rem; margin: 0 0 8px; }
-  .intro { color: var(--muted); margin: 0 0 16px; }
+  h3 { font-size: 1.05rem; margin: 16px 0 6px; }
+  .intro { color: var(--muted); margin: 0 0 12px; }
   .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
           padding: 16px 18px; margin-bottom: 16px; }
-  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .langs button { font: inherit; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
-                  background: var(--card); color: var(--text); cursor: pointer; min-height: 40px; }
+
+  /* Sprachleiste */
+  .langbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0;
+             border-bottom: 1px solid var(--border); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .langbar .lab { flex: none; font-size: 1.3rem; line-height: 1; }
+  .langs { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .langs::-webkit-scrollbar { display: none; }
+  .langs button { flex: none; font: inherit; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+                  background: var(--card); color: var(--text); cursor: pointer; min-height: 44px; white-space: nowrap; }
   .langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Übersetzungen */
+  .tr { background: var(--trbg); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: .97rem; }
+  .tr[hidden], .tri[hidden] { display: none; }
+  .tr[dir="rtl"], .tri[dir="rtl"] { text-align: right; }
+  .tr ul, .tr ol { margin: 6px 0 0; padding-inline-start: 22px; }
+  .tri { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+  /* Station-Kopf */
+  .station { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+             background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
+  .station b { font-size: 1.05rem; }
+  .stars { font-size: 1.4rem; letter-spacing: 2px; }
+
+  /* Aufgabenformat */
+  .step { display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .step .num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+               justify-content: center; font-weight: 700; color: var(--on-c); }
+  .step.s1 { background: var(--c1s); } .step.s1 .num { background: var(--c1); }
+  .step.s2 { background: var(--c2s); } .step.s2 .num { background: var(--c2); }
+  .step.s3 { background: var(--c3s); } .step.s3 .num { background: var(--c3); }
+  .step .body { flex: 1; min-width: 0; }
+  .step .tr { background: var(--card); }
+  .note { border-inline-start: 4px solid var(--accent); padding: 6px 12px; margin: 12px 0 0; background: var(--soft); border-radius: 0 8px 8px 0; }
+  [dir="rtl"] .note { border-radius: 8px 0 0 8px; }
+
+  /* Aufgaben- und Textbox */
+  .task { border: 2px dashed var(--border); border-radius: 12px; padding: 12px 14px; }
+  .text-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+  .text-box h3 { margin-top: 0; }
+
+  /* Beispiele */
+  .ex { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .ex p { margin: 4px 0; }
+  .orig { color: var(--muted); }
+  .bad { background: var(--badsoft); border-radius: 8px; padding: 6px 10px; }
+  .good { background: var(--okSoft); border-radius: 8px; padding: 6px 10px; }
+  .bad::before { content: "✗ "; color: var(--bad); font-weight: 700; }
+  .good::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  .steps4 { margin: 8px 0 0; padding-left: 22px; }
+  .steps4 li { margin-bottom: 4px; }
+
+  /* Musterlösung */
+  .model { border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .model.m1 { background: var(--c1s); border-inline-start: 6px solid var(--c1); }
+  .model.m2 { background: var(--c2s); border-inline-start: 6px solid var(--c2); }
+  .model.m3 { background: var(--c3s); border-inline-start: 6px solid var(--c3); }
+  .model .lbl { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+  .model .tr { background: var(--card); }
+  .model b.k { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  table.map { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .95rem; }
+  table.map th, table.map td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.map th { color: var(--muted); font-weight: 600; }
+
+  /* Quiz */
+  .q { margin-bottom: 18px; }
+  .opts { display: grid; gap: 8px; margin-top: 8px; }
+  .opts button { font: inherit; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+                 background: var(--card); color: var(--text); cursor: pointer; min-height: 48px; }
+  .opts button:hover:not(:disabled) { border-color: var(--accent); }
+  .opts button.right { background: var(--okSoft); border-color: var(--ok); }
+  .opts button.wrong { background: var(--badsoft); border-color: var(--bad); }
+  .opts button:disabled { cursor: default; }
+  .fb { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--trbg); }
+  .fb[hidden] { display: none; }
+  .done { background: var(--okSoft); border: 2px solid var(--ok); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .done[hidden] { display: none; }
+  a.next { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; }
+
+  /* Schreibtrainer (bisher) */
+  .divider { margin: 28px 0 14px; padding-top: 18px; border-top: 2px solid var(--border); }
   #explain ol { margin: 0; padding-left: 22px; }
   #explain li { margin-bottom: 6px; }
   #explain[dir="rtl"] ol { padding-left: 0; padding-right: 22px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { width: 34%; color: var(--muted); font-weight: 600; }
+  table.sb { width: 100%; border-collapse: collapse; }
+  table.sb th, table.sb td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.sb th { width: 34%; color: var(--muted); font-weight: 600; }
   textarea { width: 100%; min-height: 220px; font: inherit; padding: 12px; border-radius: 10px;
              border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
@@ -46,27 +132,202 @@
   .checks input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
   .result { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft); }
   footer { padding-top: 8px; padding-bottom: 40px; color: var(--muted); font-size: .9rem; }
+  @media (prefers-reduced-motion: no-preference) { .stars { transition: transform .3s; } .stars.pop { transform: scale(1.15); } }
 </style>
 </head>
 <body>
 
 <header>
   <a class="back" href="unterrichtsmaterial.html">&larr; Zur Lernlandkarte</a>
-  <h1>DSD Schreibtrainer</h1>
-  <p class="intro">Übe die schriftliche Kommunikation für das Sprachdiplom DSD I PRO (Niveau B1).</p>
+  <h1>DSD Escape-Room</h1>
+  <p class="intro">Hier lernst du Schritt für Schritt, was die schriftliche Aufgabe im DSD von dir will.</p>
+  <div class="tr" data-k="intro" hidden></div>
 </header>
 
 <main>
 
+  <div class="langbar">
+    <div class="lab" aria-hidden="true" title="Hilfssprache · Helper language">🌐</div>
+    <div class="langs" id="langs" role="group" aria-label="Hilfssprache wählen"></div>
+  </div>
+
+  <div class="station">
+    <b>🔑 Station 1: Die Aufgabe verstehen</b>
+    <span class="stars" id="stars" aria-live="polite" aria-label="Sterne: 0 von 2">☆☆</span>
+  </div>
+
+  <!-- 1 Aufgabenformat -->
   <section class="card">
-    <h2>1. So schreibst du einen guten Text</h2>
-    <div class="langs" id="langs" role="group" aria-label="Sprache wählen"></div>
+    <h2>1. Das ist die Aufgabe im DSD <span class="tri" data-k="h1" hidden></span></h2>
+    <p>Du schreibst einen Beitrag mit drei Teilen. Die Reihenfolge ist immer gleich.</p>
+
+    <div class="step s1">
+      <div class="num">1</div>
+      <div class="body">
+        <b>Teil 1: Gib den Text mit eigenen Wörtern wieder.</b><br>
+        Du erklärst, was im Text steht. Du schreibst nur die wichtigsten Informationen.
+        <div class="tr" data-k="f1" hidden></div>
+      </div>
+    </div>
+    <div class="step s2">
+      <div class="num">2</div>
+      <div class="body">
+        <b>Teil 2: Berichte von deinen Erfahrungen.</b><br>
+        Was hast du selbst erlebt? Zum Beispiel: „Ich habe schon einmal …“
+        <div class="tr" data-k="f2" hidden></div>
+      </div>
+    </div>
+    <div class="step s3">
+      <div class="num">3</div>
+      <div class="body">
+        <b>Teil 3: Sage deine Meinung.</b><br>
+        Was denkst du? Warum? Zum Beispiel: „Meiner Meinung nach …, weil …“
+        <div class="tr" data-k="f3" hidden></div>
+      </div>
+    </div>
+
+    <div class="note">Wichtig: Schreibe in jedem Teil eigene Sätze. Schreibe nicht einfach aus dem Text ab.
+      <div class="tr" data-k="f_note" hidden></div></div>
+  </section>
+
+  <!-- 2 Beispielaufgabe -->
+  <section class="card">
+    <h2>2. Beispielaufgabe mit Text <span class="tri" data-k="h2" hidden></span></h2>
+    <div class="task">
+      <b>Aufgabe</b>
+      <p>Sie lesen im Forum Ihrer Schule den Text „Nebenjob neben der Schule?“. Schreiben Sie einen Beitrag für das Forum. Geben Sie zuerst die wichtigsten Informationen aus dem Text mit eigenen Wörtern wieder. Berichten Sie dann von Ihren Erfahrungen. Sagen Sie zum Schluss Ihre Meinung.</p>
+      <div class="tr" data-k="task" hidden></div>
+    </div>
+    <div class="text-box">
+      <h3>Nebenjob neben der Schule?</h3>
+      <p>Immer mehr Jugendliche in Deutschland arbeiten neben der Schule. Sie tragen Zeitungen aus, helfen im Supermarkt oder geben anderen Schülern Nachhilfe. Das wichtigste Motiv ist das Geld: Viele wollen sich ein Handy, Kleidung oder den Führerschein selbst bezahlen. Außerdem lernen sie im Job wichtige Dinge, zum Beispiel pünktlich zu sein und mit Kunden zu sprechen. Es gibt aber auch Nachteile. Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und für Freunde. Manche Schüler sind abends sehr müde, und ihre Noten werden schlechter. Fachleute empfehlen deshalb, nicht mehr als zehn Stunden pro Woche zu arbeiten.</p>
+      <div class="tr" data-k="text" hidden></div>
+    </div>
+    <p class="count">Dies ist ein Übungstext nach dem Vorbild der DSD-Aufgaben, kein Originaltext aus der Prüfung.</p>
+  </section>
+
+  <!-- 3 Mit eigenen Wörtern -->
+  <section class="card">
+    <h2>3. Was heißt „mit eigenen Wörtern“? <span class="tri" data-k="h3" hidden></span></h2>
+    <p><b>„Mit eigenen Wörtern“ heißt:</b> Du sagst dasselbe wie der Text, aber mit anderen Wörtern und mit eigenen Sätzen. Es ist, wie wenn du einem Freund erzählst, was du gelesen hast.</p>
+    <div class="tr" data-k="own_def" hidden></div>
+
+    <h3>So geht es in 4 Schritten <span class="tri" data-k="steps_h" hidden></span></h3>
+    <ol class="steps4">
+      <li>Lies den Text. Markiere die wichtigsten Informationen (Schlüsselwörter).</li>
+      <li>Lege den Text weg oder decke ihn zu.</li>
+      <li>Schreibe aus dem Kopf. Benutze andere Wörter und baue eigene Sätze.</li>
+      <li>Vergleiche mit dem Text: Stimmen die Informationen? Habe ich nicht abgeschrieben?</li>
+    </ol>
+    <div class="tr" data-k="steps" hidden></div>
+
+    <h3>Beispiele <span class="tri" data-k="ex_h" hidden></span></h3>
+    <div class="ex">
+      <p class="orig"><b>Im Text:</b> „Sie tragen Zeitungen aus, helfen im Supermarkt oder geben anderen Schülern Nachhilfe.“</p>
+      <p class="bad">„Sie tragen Zeitungen aus und helfen im Supermarkt.“</p>
+      <p class="good">„Sie haben zum Beispiel Jobs im Supermarkt oder unterrichten andere Schüler.“</p>
+    </div>
+    <div class="ex">
+      <p class="orig"><b>Im Text:</b> „Das wichtigste Motiv ist das Geld.“</p>
+      <p class="bad">„Das wichtigste Motiv ist Geld.“</p>
+      <p class="good">„Die meisten arbeiten, weil sie Geld brauchen.“</p>
+    </div>
+    <div class="tr" data-k="ex_cap" hidden></div>
+
+    <h3>Tipps <span class="tri" data-k="tips_h" hidden></span></h3>
+    <ul>
+      <li>Benutze andere Wörter (Synonyme): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li>
+      <li>Mache aus einem langen Satz zwei kurze Sätze.</li>
+      <li>Schreibe kurz: nur die wichtigsten Informationen, keine kleinen Details.</li>
+      <li>Benutze Satzanfänge: „In dem Text geht es um …“ · „Der Text erklärt, dass …“ · „Außerdem steht im Text, dass …“</li>
+    </ul>
+    <div class="tr" data-k="tips" hidden></div>
+  </section>
+
+  <!-- 4 Musterlösung -->
+  <section class="card">
+    <h2>4. Musterlösung <span class="tri" data-k="h4" hidden></span></h2>
+    <p>Lies die Musterlösung genau. Sie hat drei Teile. Jeder Teil hat eine Farbe.</p>
+
+    <div class="model m1">
+      <div class="lbl">Teil 1 · Text wiedergeben <span class="tri" data-k="l1" hidden></span></div>
+      <p><b class="k">In dem Text geht es um</b> Nebenjobs von Jugendlichen. <b class="k">Der Text erklärt, dass</b> heute viele Schüler neben der Schule Geld verdienen, zum Beispiel mit Nachhilfe oder im Supermarkt. Meistens möchten sie sich eigene Wünsche erfüllen, etwa ein Handy oder den Führerschein. <b class="k">Außerdem</b> lernen sie im Job, zuverlässig zu sein und mit anderen Menschen zu sprechen. Es gibt aber auch Probleme: Die Schüler haben weniger Freizeit und weniger Zeit zum Lernen. Wenn sie müde sind, werden ihre Noten oft schlechter. Deshalb raten Experten, höchstens zehn Stunden in der Woche zu arbeiten.</p>
+      <div class="tr" data-k="m1" hidden></div>
+    </div>
+
+    <p class="count"><b>So wurde aus dem Text die Musterlösung (Teil 1):</b></p>
+    <table class="map">
+      <tr><th>Im Text</th><th>In der Musterlösung</th></tr>
+      <tr><td>Jugendliche</td><td>Schüler</td></tr>
+      <tr><td>Das wichtigste Motiv ist das Geld</td><td>Meistens möchten sie sich eigene Wünsche erfüllen</td></tr>
+      <tr><td>pünktlich sein</td><td>zuverlässig sein</td></tr>
+      <tr><td>weniger Zeit für Hausaufgaben und für Freunde</td><td>weniger Freizeit und weniger Zeit zum Lernen</td></tr>
+      <tr><td>Fachleute empfehlen</td><td>Experten raten</td></tr>
+      <tr><td>nicht mehr als zehn Stunden</td><td>höchstens zehn Stunden</td></tr>
+    </table>
+    <div class="tr" data-k="map_cap" hidden></div>
+
+    <div class="model m2" style="margin-top:14px">
+      <div class="lbl">Teil 2 · Erfahrung <span class="tri" data-k="l2" hidden></span></div>
+      <p><b class="k">Ich habe selbst schon</b> einen Nebenjob gehabt. Letzten Sommer habe ich zwei Monate in einem Restaurant gearbeitet, dreimal pro Woche am Abend. Ich habe gut verdient und konnte meiner Familie helfen. <b class="k">Aber</b> ich war oft müde, und in der Schule konnte ich mich manchmal schlecht konzentrieren.</p>
+      <div class="tr" data-k="m2" hidden></div>
+    </div>
+
+    <div class="model m3">
+      <div class="lbl">Teil 3 · Meinung <span class="tri" data-k="l3" hidden></span></div>
+      <p><b class="k">Meiner Meinung nach</b> ist ein Nebenjob eine gute Idee, wenn man nicht zu viel arbeitet. <b class="k">Ein Grund dafür ist, dass</b> man früh Verantwortung lernt. <b class="k">Ich finde aber, dass</b> die Schule immer wichtiger sein muss als das Geld. Deshalb würde ich nur an zwei Tagen pro Woche arbeiten.</p>
+      <div class="tr" data-k="m3" hidden></div>
+    </div>
+  </section>
+
+  <!-- 5 Quiz -->
+  <section class="card" id="quiz">
+    <h2>5. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
+
+    <div class="q" id="q1">
+      <div><b>Frage 1:</b> Welcher Satz gibt den Originalsatz mit eigenen Wörtern wieder?<br>
+        <i>Originalsatz: „Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und für Freunde.“</i></div>
+      <div class="tr" data-k="q1" hidden></div>
+      <div class="opts">
+        <button type="button" data-ok="0">„Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und Freunde.“</button>
+        <button type="button" data-ok="1">„Schüler mit einem Nebenjob können weniger lernen und treffen seltener ihre Freunde.“</button>
+        <button type="button" data-ok="0">„Jugendliche arbeiten gern nach der Schule.“</button>
+      </div>
+      <div class="fb" hidden></div>
+    </div>
+
+    <div class="q" id="q2">
+      <div><b>Frage 2:</b> Welche Reihenfolge ist in der Aufgabe richtig?</div>
+      <div class="tr" data-k="q2" hidden></div>
+      <div class="opts">
+        <button type="button" data-ok="0">Meinung → Erfahrung → Text wiedergeben</button>
+        <button type="button" data-ok="0">Erfahrung → Text wiedergeben → Meinung</button>
+        <button type="button" data-ok="1">Text wiedergeben → Erfahrung → Meinung</button>
+      </div>
+      <div class="fb" hidden></div>
+    </div>
+
+    <div class="done" id="done" hidden aria-live="polite">
+      <b>🎉 Station 1 geschafft!</b> Du weißt jetzt, was die Aufgabe will und was „mit eigenen Wörtern“ heißt.
+      <div class="tr" data-k="fb_done" hidden></div>
+      <a class="next" href="#schreibtrainer">Weiter zum Schreibtrainer ↓</a>
+    </div>
+  </section>
+
+  <!-- Schreibtrainer (bisheriger Bereich) -->
+  <div class="divider" id="schreibtrainer">
+    <h2>Schreibtrainer</h2>
+    <p class="intro">Hier übst du das Schreiben deines eigenen Textes.</p>
+  </div>
+
+  <section class="card">
+    <h2>So schreibst du einen guten Text</h2>
     <div id="explain"></div>
   </section>
 
   <section class="card">
-    <h2>2. Satzbausteine</h2>
-    <table>
+    <h2>Satzbausteine</h2>
+    <table class="sb">
       <tr><th>Einleitung</th><td>In meinem Text geht es um … / Ich möchte über … schreiben.</td></tr>
       <tr><th>Meinung</th><td>Meiner Meinung nach … / Ich finde, dass … / Ich denke, dass …</td></tr>
       <tr><th>Gründe</th><td>Ein Grund dafür ist … / Das liegt daran, dass … / Deshalb …</td></tr>
@@ -77,7 +338,7 @@
   </section>
 
   <section class="card">
-    <h2>3. Schreibe deinen Text</h2>
+    <h2>Schreibe deinen Text</h2>
     <textarea id="text" placeholder="Schreibe hier deinen Text …" aria-label="Dein Text"></textarea>
     <div class="row">
       <span class="count" id="count">0 Wörter</span>
@@ -86,7 +347,7 @@
   </section>
 
   <section class="card">
-    <h2>4. Prüfe deinen Text</h2>
+    <h2>Prüfe deinen Text</h2>
     <div class="checks" id="checks">
       <label><input type="checkbox"> Ich habe die Aufgabe genau gelesen und beantwortet.</label>
       <label><input type="checkbox"> Mein Text hat Einleitung, Hauptteil und Schluss.</label>
@@ -106,60 +367,362 @@
 </footer>
 
 <script>
+  /* ---------- Hilfssprachen ---------- */
+  var NAMES = { de: "Nur Deutsch", en: "English", fr: "Français", uk: "Українська", ru: "Русский", fa: "فارسی", ar: "العربية", tr: "Türkçe", so: "Soomaali" };
+  var DIRS = { en: "ltr", fr: "ltr", uk: "ltr", ru: "ltr", fa: "rtl", ar: "rtl", tr: "ltr", so: "ltr" };
+
+  var T = {
+    en: {
+      intro: "Here you learn step by step what the written task in the DSD asks of you.",
+      h1: "This is the task in the DSD", h2: "Example task with text", h3: "What does “in your own words” mean?",
+      h4: "Model answer", h5: "Test yourself",
+      f1: "<b>Part 1: Retell the text in your own words.</b><br>You explain what the text says. You only write the most important information.",
+      f2: "<b>Part 2: Report on your own experiences.</b><br>What have you experienced yourself? For example: “I once …”",
+      f3: "<b>Part 3: Give your opinion.</b><br>What do you think? Why? For example: “In my opinion …, because …”",
+      f_note: "Important: Write your own sentences in every part. Do not simply copy from the text.",
+      task: "You read the text “A side job next to school?” in your school’s forum. Write a post for the forum. First, retell the most important information from the text in your own words. Then report on your own experiences. Finally, give your opinion.",
+      text: "More and more young people in Germany work alongside school. They deliver newspapers, help in the supermarket or tutor other students. The main motive is money: many want to pay for a phone, clothes or a driving licence themselves. They also learn important things at work, for example being on time and talking to customers. But there are disadvantages too. Anyone who works after school has less time for homework and for friends. Some students are very tired in the evening, and their grades get worse. Experts therefore recommend working no more than ten hours per week.",
+      own_def: "<b>“In your own words” means:</b> You say the same thing as the text, but with different words and your own sentences. It is like telling a friend what you have read.",
+      steps_h: "How to do it in 4 steps",
+      steps: "<ol><li>Read the text. Mark the most important information (key words).</li><li>Put the text away or cover it.</li><li>Write from memory. Use other words and build your own sentences.</li><li>Compare with the text: Is the information correct? Did I avoid copying?</li></ol>",
+      ex_h: "Examples",
+      ex_cap: "✗ = too similar (almost copied) · ✓ = in own words",
+      tips_h: "Tips",
+      tips: "<ul><li>Use other words (synonyms): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Turn one long sentence into two short ones.</li><li>Keep it short: only the most important information, no small details.</li><li>Use sentence starters: „In dem Text geht es um …“ (The text is about …) · „Der Text erklärt, dass …“ (The text explains that …) · „Außerdem steht im Text, dass …“ (The text also says that …)</li></ul>",
+      l1: "Part 1 · Retell the text", l2: "Part 2 · My experience", l3: "Part 3 · My opinion",
+      m1: "The text is about young people’s side jobs. It explains that many students today earn money alongside school, for example by tutoring or in a supermarket. Mostly they want to fulfil their own wishes, such as a phone or a driving licence. They also learn at work to be reliable and to talk to other people. But there are problems too: students have less free time and less time to study. When they are tired, their grades often get worse. That is why experts advise working at most ten hours a week.",
+      m2: "I have had a side job myself. Last summer I worked in a restaurant for two months, three evenings a week. I earned well and was able to help my family. But I was often tired, and sometimes I could not concentrate well at school.",
+      m3: "In my opinion, a side job is a good idea if you do not work too much. One reason is that you learn responsibility early. But I think school must always be more important than money. That is why I would only work two days a week.",
+      map_cap: "How the model answer (Part 1) was made from the text: left = in the text, right = in own words.",
+      q1: "<b>Question 1:</b> Which sentence retells the original sentence in your own words?<br><i>Original sentence: “Anyone who works after school has less time for homework and for friends.”</i>",
+      q2: "<b>Question 2:</b> Which order is correct in the task?",
+      fb_ok: "Correct! ⭐", fb_no: "Not correct yet. Read again and try once more.",
+      fb_done: "Station 1 complete! You now know what the task asks and what “in your own words” means."
+    },
+    fr: {
+      intro: "Ici, tu apprends pas à pas ce que te demande la tâche écrite du DSD.",
+      h1: "Voici la tâche du DSD", h2: "Exemple de tâche avec texte", h3: "Que signifie « avec tes propres mots » ?",
+      h4: "Corrigé type", h5: "Teste-toi",
+      f1: "<b>Partie 1 : Reformule le texte avec tes propres mots.</b><br>Tu expliques ce que dit le texte. Tu écris seulement les informations les plus importantes.",
+      f2: "<b>Partie 2 : Parle de tes expériences.</b><br>Qu’as-tu vécu toi-même ? Par exemple : « J’ai déjà … »",
+      f3: "<b>Partie 3 : Donne ton avis.</b><br>Qu’en penses-tu ? Pourquoi ? Par exemple : « À mon avis …, parce que … »",
+      f_note: "Important : Écris tes propres phrases dans chaque partie. Ne recopie pas simplement le texte.",
+      task: "Vous lisez dans le forum de votre école le texte « Un petit boulot en plus de l’école ? ». Écrivez une contribution pour le forum. Reformulez d’abord avec vos propres mots les informations les plus importantes du texte. Parlez ensuite de vos expériences. Donnez pour finir votre avis.",
+      text: "De plus en plus de jeunes en Allemagne travaillent en plus de l’école. Ils distribuent des journaux, aident au supermarché ou donnent des cours particuliers à d’autres élèves. Le principal motif, c’est l’argent : beaucoup veulent payer eux-mêmes un téléphone, des vêtements ou le permis de conduire. En outre, ils apprennent des choses importantes au travail, par exemple être ponctuels et parler aux clients. Mais il y a aussi des inconvénients. Celui qui travaille après l’école a moins de temps pour les devoirs et pour ses amis. Certains élèves sont très fatigués le soir et leurs notes baissent. Les spécialistes recommandent donc de ne pas travailler plus de dix heures par semaine.",
+      own_def: "<b>« Avec tes propres mots » signifie :</b> tu dis la même chose que le texte, mais avec d’autres mots et tes propres phrases. C’est comme quand tu racontes à un ami ce que tu as lu.",
+      steps_h: "En 4 étapes",
+      steps: "<ol><li>Lis le texte. Souligne les informations les plus importantes (mots-clés).</li><li>Mets le texte de côté ou cache-le.</li><li>Écris de mémoire. Utilise d’autres mots et fais tes propres phrases.</li><li>Compare avec le texte : les informations sont-elles justes ? Ai-je évité de recopier ?</li></ol>",
+      ex_h: "Exemples",
+      ex_cap: "✗ = trop proche (presque recopié) · ✓ = avec d’autres mots",
+      tips_h: "Astuces",
+      tips: "<ul><li>Utilise d’autres mots (synonymes) : Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Transforme une longue phrase en deux phrases courtes.</li><li>Sois bref : seulement les informations les plus importantes, pas de petits détails.</li><li>Utilise des débuts de phrase : „In dem Text geht es um …“ (Le texte parle de …) · „Der Text erklärt, dass …“ (Le texte explique que …) · „Außerdem steht im Text, dass …“ (Le texte dit aussi que …)</li></ul>",
+      l1: "Partie 1 · Reformuler le texte", l2: "Partie 2 · Mon expérience", l3: "Partie 3 · Mon avis",
+      m1: "Le texte parle des petits boulots des jeunes. Il explique qu’aujourd’hui beaucoup d’élèves gagnent de l’argent en plus de l’école, par exemple avec des cours particuliers ou au supermarché. La plupart veulent réaliser leurs propres souhaits, comme avoir un téléphone ou le permis de conduire. De plus, ils apprennent au travail à être fiables et à parler avec d’autres personnes. Mais il y a aussi des problèmes : les élèves ont moins de temps libre et moins de temps pour apprendre. Quand ils sont fatigués, leurs notes baissent souvent. C’est pourquoi les spécialistes conseillent de travailler dix heures par semaine au maximum.",
+      m2: "J’ai moi-même déjà eu un petit boulot. L’été dernier, j’ai travaillé deux mois dans un restaurant, trois soirs par semaine. J’ai bien gagné ma vie et j’ai pu aider ma famille. Mais j’étais souvent fatigué(e) et, à l’école, j’avais parfois du mal à me concentrer.",
+      m3: "À mon avis, un petit boulot est une bonne idée si on ne travaille pas trop. Une raison, c’est qu’on apprend très tôt à prendre des responsabilités. Mais je trouve que l’école doit toujours être plus importante que l’argent. C’est pourquoi je ne travaillerais que deux jours par semaine.",
+      map_cap: "Comment le corrigé (partie 1) a été fait à partir du texte : à gauche = dans le texte, à droite = avec d’autres mots.",
+      q1: "<b>Question 1 :</b> Quelle phrase reformule la phrase d’origine avec d’autres mots ?<br><i>Phrase d’origine : « Celui qui travaille après l’école a moins de temps pour les devoirs et pour ses amis. »</i>",
+      q2: "<b>Question 2 :</b> Quel ordre est le bon dans la tâche ?",
+      fb_ok: "Exact ! ⭐", fb_no: "Pas encore correct. Relis et essaie encore une fois.",
+      fb_done: "Station 1 réussie ! Tu sais maintenant ce que demande la tâche et ce que signifie « avec tes propres mots »."
+    },
+    uk: {
+      intro: "Тут ти крок за кроком дізнаєшся, чого від тебе вимагає письмове завдання в DSD.",
+      h1: "Ось завдання в DSD", h2: "Приклад завдання з текстом", h3: "Що означає «своїми словами»?",
+      h4: "Зразок відповіді", h5: "Перевір себе",
+      f1: "<b>Частина 1: Перекажи текст своїми словами.</b><br>Ти пояснюєш, що написано в тексті. Ти пишеш лише найважливішу інформацію.",
+      f2: "<b>Частина 2: Розкажи про свій досвід.</b><br>Що ти сам(а) пережив(ла)? Наприклад: «Я вже одного разу …»",
+      f3: "<b>Частина 3: Скажи свою думку.</b><br>Що ти думаєш? Чому? Наприклад: «На мою думку …, тому що …»",
+      f_note: "Важливо: у кожній частині пиши власні речення. Не списуй просто з тексту.",
+      task: "Ви читаєте на форумі вашої школи текст «Підробіток поряд зі школою?». Напишіть допис для форуму. Спочатку перекажіть найважливішу інформацію з тексту своїми словами. Потім розкажіть про свій досвід. Наприкінці висловіть свою думку.",
+      text: "Дедалі більше молоді в Німеччині працює поряд зі школою. Вони розносять газети, допомагають у супермаркеті або дають іншим школярам репетиторські уроки. Найважливіша причина — гроші: багато хто хоче сам заплатити за телефон, одяг або водійські права. Крім того, на роботі вони вчаться важливого, наприклад бути пунктуальними та розмовляти з клієнтами. Але є й недоліки. Хто працює після школи, має менше часу на домашні завдання та на друзів. Деякі школярі ввечері дуже втомлені, і їхні оцінки погіршуються. Тому фахівці радять працювати не більше десяти годин на тиждень.",
+      own_def: "<b>«Своїми словами» означає:</b> ти кажеш те саме, що й текст, але іншими словами та власними реченнями. Це так, ніби ти розповідаєш другові, що прочитав(ла).",
+      steps_h: "Як це зробити за 4 кроки",
+      steps: "<ol><li>Прочитай текст. Познач найважливішу інформацію (ключові слова).</li><li>Відклади текст або закрий його.</li><li>Пиши по пам’яті. Використовуй інші слова та будуй власні речення.</li><li>Порівняй із текстом: чи правильна інформація? Чи я не списав(ла)?</li></ol>",
+      ex_h: "Приклади",
+      ex_cap: "✗ = надто схоже (майже списано) · ✓ = іншими словами",
+      tips_h: "Поради",
+      tips: "<ul><li>Використовуй інші слова (синоніми): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Зроби з одного довгого речення два короткі.</li><li>Пиши коротко: лише найважливіша інформація, без дрібних деталей.</li><li>Використовуй початки речень: „In dem Text geht es um …“ (У тексті йдеться про …) · „Der Text erklärt, dass …“ (Текст пояснює, що …) · „Außerdem steht im Text, dass …“ (Крім того, в тексті сказано, що …)</li></ul>",
+      l1: "Частина 1 · Переказ тексту", l2: "Частина 2 · Мій досвід", l3: "Частина 3 · Моя думка",
+      m1: "У тексті йдеться про підробітки молоді. Текст пояснює, що сьогодні багато школярів заробляють гроші поряд зі школою, наприклад репетиторством або в супермаркеті. Здебільшого вони хочуть здійснити власні бажання, як-от купити телефон або отримати водійські права. Крім того, на роботі вони вчаться бути надійними та розмовляти з іншими людьми. Але є й проблеми: у школярів менше вільного часу та менше часу на навчання. Коли вони втомлені, їхні оцінки часто погіршуються. Тому експерти радять працювати щонайбільше десять годин на тиждень.",
+      m2: "Я сам(а) вже мав(ла) підробіток. Минулого літа я два місяці працював(ла) у ресторані, тричі на тиждень увечері. Я добре заробляв(ла) і міг/могла допомагати своїй родині. Але я часто втомлювався(лась), і в школі мені іноді було важко зосередитися.",
+      m3: "На мою думку, підробіток — гарна ідея, якщо не працювати забагато. Одна з причин у тому, що людина рано вчиться відповідальності. Але я вважаю, що школа завжди має бути важливішою за гроші. Тому я працював(ла) б лише два дні на тиждень.",
+      map_cap: "Як із тексту зроблено зразок (частина 1): ліворуч — у тексті, праворуч — іншими словами.",
+      q1: "<b>Питання 1:</b> Яке речення переказує початкове речення іншими словами?<br><i>Початкове речення: «Хто працює після школи, має менше часу на домашні завдання та на друзів.»</i>",
+      q2: "<b>Питання 2:</b> Який порядок у завданні правильний?",
+      fb_ok: "Правильно! ⭐", fb_no: "Ще не правильно. Прочитай ще раз і спробуй знову.",
+      fb_done: "Станцію 1 пройдено! Тепер ти знаєш, чого вимагає завдання і що означає «своїми словами»."
+    },
+    ru: {
+      intro: "Здесь ты шаг за шагом узнаешь, чего от тебя требует письменное задание в DSD.",
+      h1: "Вот задание в DSD", h2: "Пример задания с текстом", h3: "Что значит «своими словами»?",
+      h4: "Образец ответа", h5: "Проверь себя",
+      f1: "<b>Часть 1: Перескажи текст своими словами.</b><br>Ты объясняешь, что написано в тексте. Ты пишешь только самую важную информацию.",
+      f2: "<b>Часть 2: Расскажи о своём опыте.</b><br>Что ты сам(а) пережил(а)? Например: «Я уже однажды …»",
+      f3: "<b>Часть 3: Выскажи своё мнение.</b><br>Что ты думаешь? Почему? Например: «По моему мнению …, потому что …»",
+      f_note: "Важно: в каждой части пиши собственные предложения. Не списывай просто из текста.",
+      task: "Вы читаете на форуме вашей школы текст «Подработка наряду с учёбой?». Напишите сообщение для форума. Сначала перескажите самую важную информацию из текста своими словами. Затем расскажите о своём опыте. В конце выскажите своё мнение.",
+      text: "Всё больше молодых людей в Германии работают наряду с учёбой. Они разносят газеты, помогают в супермаркете или дают другим школьникам репетиторские уроки. Главная причина — деньги: многие хотят сами оплатить телефон, одежду или водительские права. Кроме того, на работе они учатся важным вещам, например быть пунктуальными и разговаривать с клиентами. Но есть и недостатки. Кто работает после школы, у того остаётся меньше времени на домашние задания и на друзей. Некоторые школьники вечером очень устают, и их оценки ухудшаются. Поэтому специалисты советуют работать не более десяти часов в неделю.",
+      own_def: "<b>«Своими словами» значит:</b> ты говоришь то же самое, что и текст, но другими словами и своими предложениями. Это как будто ты рассказываешь другу, что прочитал(а).",
+      steps_h: "Как это сделать за 4 шага",
+      steps: "<ol><li>Прочитай текст. Отметь самую важную информацию (ключевые слова).</li><li>Отложи текст или закрой его.</li><li>Пиши по памяти. Используй другие слова и строй собственные предложения.</li><li>Сравни с текстом: верна ли информация? Не списал(а) ли я?</li></ol>",
+      ex_h: "Примеры",
+      ex_cap: "✗ = слишком похоже (почти списано) · ✓ = другими словами",
+      tips_h: "Советы",
+      tips: "<ul><li>Используй другие слова (синонимы): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Раздели одно длинное предложение на два коротких.</li><li>Пиши кратко: только самая важная информация, без мелких деталей.</li><li>Используй начала предложений: „In dem Text geht es um …“ (В тексте идёт речь о …) · „Der Text erklärt, dass …“ (Текст объясняет, что …) · „Außerdem steht im Text, dass …“ (Кроме того, в тексте сказано, что …)</li></ul>",
+      l1: "Часть 1 · Пересказ текста", l2: "Часть 2 · Мой опыт", l3: "Часть 3 · Моё мнение",
+      m1: "В тексте говорится о подработке молодёжи. Текст объясняет, что сегодня многие школьники зарабатывают деньги наряду с учёбой, например репетиторством или в супермаркете. Чаще всего они хотят исполнить собственные желания, например купить телефон или получить водительские права. Кроме того, на работе они учатся быть надёжными и разговаривать с другими людьми. Но есть и проблемы: у школьников меньше свободного времени и меньше времени на учёбу. Когда они устают, их оценки часто ухудшаются. Поэтому эксперты советуют работать не более десяти часов в неделю.",
+      m2: "У меня самого(самой) уже была подработка. Прошлым летом я два месяца работал(а) в ресторане, три раза в неделю вечером. Я хорошо зарабатывал(а) и мог(ла) помогать своей семье. Но я часто уставал(а), и в школе мне иногда было трудно сосредоточиться.",
+      m3: "По моему мнению, подработка — хорошая идея, если не работать слишком много. Одна из причин в том, что человек рано учится ответственности. Но я считаю, что школа всегда должна быть важнее денег. Поэтому я работал(а) бы только два дня в неделю.",
+      map_cap: "Как из текста сделан образец (часть 1): слева — в тексте, справа — другими словами.",
+      q1: "<b>Вопрос 1:</b> Какое предложение пересказывает исходное предложение другими словами?<br><i>Исходное предложение: «Кто работает после школы, у того меньше времени на домашние задания и на друзей.»</i>",
+      q2: "<b>Вопрос 2:</b> Какой порядок в задании правильный?",
+      fb_ok: "Правильно! ⭐", fb_no: "Пока неправильно. Прочитай ещё раз и попробуй снова.",
+      fb_done: "Станция 1 пройдена! Теперь ты знаешь, чего требует задание и что значит «своими словами»."
+    },
+    fa: {
+      intro: "اینجا قدم‌به‌قدم یاد می‌گیری که تکلیف نوشتاری در DSD از تو چه می‌خواهد.",
+      h1: "این تکلیف در DSD است", h2: "نمونه تکلیف همراه با متن", h3: "«با کلمات خودت» یعنی چه؟",
+      h4: "پاسخ نمونه", h5: "خودت را بسنج",
+      f1: "<b>بخش ۱: متن را با کلمات خودت بازگو کن.</b><br>توضیح می‌دهی که در متن چه نوشته شده است. فقط مهم‌ترین اطلاعات را می‌نویسی.",
+      f2: "<b>بخش ۲: از تجربه‌های خودت بنویس.</b><br>خودت چه چیزی تجربه کرده‌ای؟ مثلاً: «من یک بار …»",
+      f3: "<b>بخش ۳: نظر خودت را بگو.</b><br>نظرت چیست؟ چرا؟ مثلاً: «به نظر من …، چون …»",
+      f_note: "مهم: در هر بخش جمله‌های خودت را بنویس. فقط از روی متن کپی نکن.",
+      task: "شما در انجمن مدرسه‌تان متن «کار پاره‌وقت در کنار مدرسه؟» را می‌خوانید. برای انجمن یک پست بنویسید. ابتدا مهم‌ترین اطلاعات متن را با کلمات خودتان بازگو کنید. سپس از تجربه‌های خودتان بنویسید. در پایان نظر خودتان را بگویید.",
+      text: "نوجوانان بیشتر و بیشتری در آلمان در کنار مدرسه کار می‌کنند. آن‌ها روزنامه پخش می‌کنند، در سوپرمارکت کمک می‌کنند یا به دانش‌آموزان دیگر تدریس خصوصی می‌دهند. مهم‌ترین انگیزه پول است: بسیاری می‌خواهند هزینهٔ گوشی، لباس یا گواهینامهٔ رانندگی را خودشان بپردازند. علاوه بر این، در کار چیزهای مهمی یاد می‌گیرند، مثلاً سروقت آمدن و صحبت کردن با مشتری‌ها. اما معایبی هم وجود دارد. کسی که بعد از مدرسه کار می‌کند، برای تکالیف و دوستانش وقت کمتری دارد. بعضی از دانش‌آموزان عصرها خیلی خسته‌اند و نمره‌هایشان بدتر می‌شود. به همین دلیل متخصصان توصیه می‌کنند که هفته‌ای بیشتر از ده ساعت کار نکنند.",
+      own_def: "<b>«با کلمات خودت» یعنی:</b> همان چیزی را می‌گویی که در متن آمده، اما با کلمه‌های دیگر و جمله‌های خودت. مثل وقتی که به یک دوست می‌گویی چه خوانده‌ای.",
+      steps_h: "در ۴ مرحله",
+      steps: "<ol><li>متن را بخوان. مهم‌ترین اطلاعات (کلمه‌های کلیدی) را علامت بزن.</li><li>متن را کنار بگذار یا آن را بپوشان.</li><li>از حافظه بنویس. از کلمه‌های دیگر استفاده کن و جمله‌های خودت را بساز.</li><li>با متن مقایسه کن: آیا اطلاعات درست است؟ آیا کپی نکرده‌ام؟</li></ol>",
+      ex_h: "مثال‌ها",
+      ex_cap: "✗ = خیلی شبیه (تقریباً کپی) · ✓ = با کلمات دیگر",
+      tips_h: "نکته‌ها",
+      tips: "<ul><li>از کلمه‌های دیگر (هم‌معنی‌ها) استفاده کن: <bdi>Jugendliche → Schüler</bdi> · <bdi>Nachteile → Probleme</bdi> · <bdi>empfehlen → raten</bdi></li><li>از یک جملهٔ بلند، دو جملهٔ کوتاه بساز.</li><li>کوتاه بنویس: فقط مهم‌ترین اطلاعات، بدون جزئیات کوچک.</li><li>از شروع‌کننده‌های جمله استفاده کن: <bdi>„In dem Text geht es um …“</bdi> (در متن دربارهٔ … صحبت می‌شود) · <bdi>„Der Text erklärt, dass …“</bdi> (متن توضیح می‌دهد که …) · <bdi>„Außerdem steht im Text, dass …“</bdi> (علاوه بر این، در متن آمده که …)</li></ul>",
+      l1: "بخش ۱ · بازگویی متن", l2: "بخش ۲ · تجربهٔ من", l3: "بخش ۳ · نظر من",
+      m1: "متن دربارهٔ کار پاره‌وقت نوجوانان است. متن توضیح می‌دهد که امروز بسیاری از دانش‌آموزان در کنار مدرسه پول درمی‌آورند، مثلاً با تدریس خصوصی یا در سوپرمارکت. بیشتر آن‌ها می‌خواهند آرزوهای خودشان را برآورده کنند، مثل داشتن یک گوشی یا گواهینامهٔ رانندگی. علاوه بر این، در کار یاد می‌گیرند که قابل اعتماد باشند و با دیگران صحبت کنند. اما مشکلاتی هم وجود دارد: دانش‌آموزان وقت آزاد کمتری دارند و برای درس خواندن هم وقت کمتری. وقتی خسته‌اند، نمره‌هایشان اغلب بدتر می‌شود. به همین دلیل متخصصان توصیه می‌کنند که حداکثر هفته‌ای ده ساعت کار کنند.",
+      m2: "خودم هم یک بار کار پاره‌وقت داشته‌ام. تابستان گذشته دو ماه در یک رستوران کار کردم، هفته‌ای سه بار شب‌ها. خوب درآمد داشتم و می‌توانستم به خانواده‌ام کمک کنم. اما اغلب خسته بودم و گاهی در مدرسه نمی‌توانستم خوب تمرکز کنم.",
+      m3: "به نظر من کار پاره‌وقت ایدهٔ خوبی است، به شرطی که آدم زیاد کار نکند. یک دلیلش این است که آدم زود مسئولیت‌پذیری یاد می‌گیرد. اما فکر می‌کنم مدرسه باید همیشه از پول مهم‌تر باشد. برای همین من فقط هفته‌ای دو روز کار می‌کردم.",
+      map_cap: "چگونه از متن، پاسخ نمونه (بخش ۱) ساخته شد: سمت چپ = در متن، سمت راست = با کلمات دیگر.",
+      q1: "<b>سؤال ۱:</b> کدام جمله، جملهٔ اصلی را با کلمات دیگر بازگو می‌کند؟<br><i>جملهٔ اصلی: «کسی که بعد از مدرسه کار می‌کند، برای تکالیف و دوستانش وقت کمتری دارد.»</i>",
+      q2: "<b>سؤال ۲:</b> ترتیب درست در این تکلیف کدام است؟",
+      fb_ok: "درست است! ⭐", fb_no: "هنوز درست نیست. دوباره بخوان و یک بار دیگر امتحان کن.",
+      fb_done: "ایستگاه ۱ تمام شد! حالا می‌دانی تکلیف چه می‌خواهد و «با کلمات خودت» یعنی چه."
+    },
+    ar: {
+      intro: "هنا تتعلم خطوة بخطوة ما تطلبه منك المهمة الكتابية في DSD.",
+      h1: "هذه هي المهمة في DSD", h2: "مثال على المهمة مع نص", h3: "ماذا تعني «بكلماتك الخاصة»؟",
+      h4: "الإجابة النموذجية", h5: "اختبر نفسك",
+      f1: "<b>الجزء 1: أعد صياغة النص بكلماتك الخاصة.</b><br>أنت تشرح ما هو مكتوب في النص. تكتب فقط أهم المعلومات.",
+      f2: "<b>الجزء 2: تحدّث عن تجاربك.</b><br>ماذا عشتَ أنت بنفسك؟ مثلاً: «لقد سبق لي أن …»",
+      f3: "<b>الجزء 3: اذكر رأيك.</b><br>ما رأيك؟ ولماذا؟ مثلاً: «في رأيي …، لأنّ …»",
+      f_note: "مهم: اكتب جملاً من عندك في كل جزء. لا تنسخ من النص ببساطة.",
+      task: "تقرؤون في منتدى مدرستكم النص «عمل جانبي بجانب المدرسة؟». اكتبوا مشاركة للمنتدى. أعيدوا أولاً صياغة أهم المعلومات من النص بكلماتكم الخاصة. ثم تحدّثوا عن تجاربكم. وفي النهاية اذكروا رأيكم.",
+      text: "يعمل عدد متزايد من الشباب في ألمانيا بجانب المدرسة. يوزّعون الصحف، أو يساعدون في السوبرماركت، أو يعطون دروساً خصوصية لطلاب آخرين. السبب الأهم هو المال: كثيرون يريدون أن يدفعوا بأنفسهم ثمن هاتف أو ملابس أو رخصة قيادة. كما أنهم يتعلمون في العمل أشياء مهمة، مثل الالتزام بالمواعيد والتحدث مع الزبائن. لكن هناك أيضاً سلبيات. فمن يعمل بعد المدرسة يكون لديه وقت أقل للواجبات المدرسية وللأصدقاء. بعض الطلاب يكونون متعبين جداً في المساء وتسوء درجاتهم. لذلك ينصح الخبراء بألا يعمل الطالب أكثر من عشر ساعات في الأسبوع.",
+      own_def: "<b>«بكلماتك الخاصة» تعني:</b> تقول الشيء نفسه الذي في النص، لكن بكلمات أخرى وبجمل من عندك. الأمر كأنك تحكي لصديق ما قرأتَه.",
+      steps_h: "في 4 خطوات",
+      steps: "<ol><li>اقرأ النص. ضع علامة على أهم المعلومات (الكلمات المفتاحية).</li><li>ضع النص جانباً أو غطِّه.</li><li>اكتب من الذاكرة. استخدم كلمات أخرى وكوّن جملك الخاصة.</li><li>قارن مع النص: هل المعلومات صحيحة؟ هل تجنّبتُ النسخ؟</li></ol>",
+      ex_h: "أمثلة",
+      ex_cap: "✗ = متشابه جداً (شبه منسوخ) · ✓ = بكلمات أخرى",
+      tips_h: "نصائح",
+      tips: "<ul><li>استخدم كلمات أخرى (مرادفات): <bdi>Jugendliche → Schüler</bdi> · <bdi>Nachteile → Probleme</bdi> · <bdi>empfehlen → raten</bdi></li><li>حوّل جملة طويلة واحدة إلى جملتين قصيرتين.</li><li>اكتب بإيجاز: أهم المعلومات فقط، دون تفاصيل صغيرة.</li><li>استخدم بدايات الجمل: <bdi>„In dem Text geht es um …“</bdi> (يتحدث النص عن …) · <bdi>„Der Text erklärt, dass …“</bdi> (يشرح النص أن …) · <bdi>„Außerdem steht im Text, dass …“</bdi> (كما جاء في النص أن …)</li></ul>",
+      l1: "الجزء 1 · إعادة صياغة النص", l2: "الجزء 2 · تجربتي", l3: "الجزء 3 · رأيي",
+      m1: "يتحدث النص عن الأعمال الجانبية للشباب. ويشرح أن كثيراً من الطلاب اليوم يكسبون المال بجانب المدرسة، مثلاً بإعطاء دروس خصوصية أو بالعمل في السوبرماركت. وغالباً يريدون تحقيق رغباتهم الخاصة، مثل شراء هاتف أو الحصول على رخصة قيادة. كما أنهم يتعلمون في العمل أن يكونوا موثوقين وأن يتحدثوا مع الآخرين. لكن هناك مشكلات أيضاً: يكون لدى الطلاب وقت فراغ أقل ووقت أقل للدراسة. وعندما يكونون متعبين تسوء درجاتهم غالباً. لذلك ينصح الخبراء بالعمل عشر ساعات في الأسبوع كحدّ أقصى.",
+      m2: "لقد كان لدي أنا نفسي عمل جانبي. في الصيف الماضي عملت شهرين في مطعم، ثلاث مرات في الأسبوع مساءً. كسبتُ مالاً جيداً وتمكنتُ من مساعدة عائلتي. لكنني كنت متعباً كثيراً، وأحياناً كان من الصعب عليّ التركيز في المدرسة.",
+      m3: "في رأيي، العمل الجانبي فكرة جيدة إذا لم يعمل الإنسان كثيراً. أحد الأسباب أن المرء يتعلم تحمّل المسؤولية مبكراً. لكنني أرى أن المدرسة يجب أن تكون دائماً أهم من المال. لذلك كنت سأعمل يومين فقط في الأسبوع.",
+      map_cap: "كيف صُنعت الإجابة النموذجية (الجزء 1) من النص: يساراً = في النص، يميناً = بكلمات أخرى.",
+      q1: "<b>السؤال 1:</b> أي جملة تعيد صياغة الجملة الأصلية بكلمات أخرى؟<br><i>الجملة الأصلية: «من يعمل بعد المدرسة يكون لديه وقت أقل للواجبات وللأصدقاء.»</i>",
+      q2: "<b>السؤال 2:</b> ما الترتيب الصحيح في المهمة؟",
+      fb_ok: "صحيح! ⭐", fb_no: "ليس صحيحاً بعد. اقرأ مرة أخرى وحاول مرة أخرى.",
+      fb_done: "اكتملت المحطة 1! أنت الآن تعرف ما تريده المهمة وما معنى «بكلماتك الخاصة»."
+    },
+    tr: {
+      intro: "Burada DSD’deki yazılı görevin senden ne istediğini adım adım öğrenirsin.",
+      h1: "DSD’deki görev bu", h2: "Metinli örnek görev", h3: "“Kendi sözcüklerinle” ne demek?",
+      h4: "Örnek çözüm", h5: "Kendini dene",
+      f1: "<b>1. Bölüm: Metni kendi sözcüklerinle anlat.</b><br>Metinde ne yazdığını açıklarsın. Yalnızca en önemli bilgileri yazarsın.",
+      f2: "<b>2. Bölüm: Kendi deneyimlerini anlat.</b><br>Kendin neler yaşadın? Örneğin: “Ben bir kez …”",
+      f3: "<b>3. Bölüm: Görüşünü söyle.</b><br>Sen ne düşünüyorsun? Neden? Örneğin: “Bence …, çünkü …”",
+      f_note: "Önemli: Her bölümde kendi cümlelerini yaz. Metinden olduğu gibi kopyalama.",
+      task: "Okulunuzun forumunda “Okulun yanında yarı zamanlı iş?” başlıklı metni okuyorsunuz. Forum için bir yazı yazın. Önce metindeki en önemli bilgileri kendi sözcüklerinizle anlatın. Sonra kendi deneyimlerinizden söz edin. Sonunda görüşünüzü söyleyin.",
+      text: "Almanya’da giderek daha fazla genç okulun yanında çalışıyor. Gazete dağıtıyorlar, markette yardım ediyorlar ya da diğer öğrencilere özel ders veriyorlar. En önemli neden paradır: Birçoğu telefonunu, kıyafetlerini ya da ehliyetini kendisi ödemek istiyor. Ayrıca işte önemli şeyler öğreniyorlar, örneğin dakik olmayı ve müşterilerle konuşmayı. Ancak olumsuz yanlar da var. Okuldan sonra çalışan biri ödevlere ve arkadaşlarına daha az vakit ayırabiliyor. Bazı öğrenciler akşamları çok yorgun oluyor ve notları düşüyor. Bu yüzden uzmanlar haftada en fazla on saat çalışılmasını öneriyor.",
+      own_def: "<b>“Kendi sözcüklerinle” şu demek:</b> Metinle aynı şeyi söylersin, ama başka sözcüklerle ve kendi cümlelerinle. Okuduğunu bir arkadaşına anlatmak gibi.",
+      steps_h: "4 adımda",
+      steps: "<ol><li>Metni oku. En önemli bilgileri (anahtar sözcükleri) işaretle.</li><li>Metni kenara koy ya da kapat.</li><li>Aklından yaz. Başka sözcükler kullan ve kendi cümlelerini kur.</li><li>Metinle karşılaştır: Bilgiler doğru mu? Kopyalamadım, değil mi?</li></ol>",
+      ex_h: "Örnekler",
+      ex_cap: "✗ = çok benzer (neredeyse kopya) · ✓ = kendi sözcüklerle",
+      tips_h: "İpuçları",
+      tips: "<ul><li>Başka sözcükler kullan (eş anlamlılar): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Uzun bir cümleyi iki kısa cümleye böl.</li><li>Kısa yaz: yalnızca en önemli bilgiler, küçük ayrıntılar yok.</li><li>Cümle başlangıçları kullan: „In dem Text geht es um …“ (Metin … hakkında) · „Der Text erklärt, dass …“ (Metin şunu açıklıyor: …) · „Außerdem steht im Text, dass …“ (Ayrıca metinde şöyle yazıyor: …)</li></ul>",
+      l1: "1. Bölüm · Metni anlatma", l2: "2. Bölüm · Deneyimim", l3: "3. Bölüm · Görüşüm",
+      m1: "Metin gençlerin yarı zamanlı işleri hakkında. Metin, bugün birçok öğrencinin okulun yanında para kazandığını açıklıyor, örneğin özel dersle ya da markette. Çoğunlukla kendi isteklerini gerçekleştirmek istiyorlar, mesela bir telefon ya da ehliyet. Ayrıca işte güvenilir olmayı ve başka insanlarla konuşmayı öğreniyorlar. Ama sorunlar da var: Öğrencilerin boş zamanı ve ders çalışmak için zamanı azalıyor. Yorgun olduklarında notları çoğu zaman düşüyor. Bu yüzden uzmanlar haftada en fazla on saat çalışmayı öneriyor.",
+      m2: "Ben de kendim yarı zamanlı bir işte çalıştım. Geçen yaz iki ay bir restoranda, haftada üç akşam çalıştım. İyi para kazandım ve aileme yardım edebildim. Ama çoğu zaman yorgundum ve okulda bazen iyi odaklanamıyordum.",
+      m3: "Bence çok fazla çalışılmazsa yarı zamanlı iş iyi bir fikir. Bir nedeni, insanın erken yaşta sorumluluk öğrenmesi. Ama bence okul her zaman paradan daha önemli olmalı. Bu yüzden ben haftada sadece iki gün çalışırdım.",
+      map_cap: "Örnek çözümün (1. Bölüm) metinden nasıl yapıldığı: solda = metinde, sağda = başka sözcüklerle.",
+      q1: "<b>Soru 1:</b> Hangi cümle asıl cümleyi kendi sözcüklerle anlatıyor?<br><i>Asıl cümle: “Okuldan sonra çalışan biri ödevlere ve arkadaşlarına daha az vakit ayırabiliyor.”</i>",
+      q2: "<b>Soru 2:</b> Görevde doğru sıra hangisi?",
+      fb_ok: "Doğru! ⭐", fb_no: "Henüz doğru değil. Tekrar oku ve bir kez daha dene.",
+      fb_done: "1. İstasyon tamam! Artık görevin ne istediğini ve “kendi sözcüklerinle” ne demek olduğunu biliyorsun."
+    },
+    so: {
+      intro: "Halkan waxaad tillaabo tillaabo ku baranaysaa waxa hawsha qoraalka ah ee DSD kaa rabto.",
+      h1: "Tani waa hawsha DSD", h2: "Hawl tusaale ah oo qoraal leh", h3: "Maxay ka dhigan tahay “erayadaada gaarka ah”?",
+      h4: "Jawaab tusaale ah", h5: "Naftaada tijaabi",
+      f1: "<b>Qaybta 1: Qoraalka ku soo celi erayadaada gaarka ah.</b><br>Waxaad sharaxaysaa waxa qoraalka ku jira. Waxaad qorayaa kaliya macluumaadka ugu muhiimsan.",
+      f2: "<b>Qaybta 2: Ka warran khibradahaaga.</b><br>Maxaad adigu soo marisay? Tusaale ahaan: “Mar ayaan …”",
+      f3: "<b>Qaybta 3: Sheeg fikradaada.</b><br>Maxaad u malaynaysaa? Maxaa yeelay? Tusaale ahaan: “Aniga waxay ila tahay …, sababtoo ah …”",
+      f_note: "Muhiim: Qayb kasta ku qor jumladahaaga gaarka ah. Ha si fudud uga koobiyayn qoraalka.",
+      task: "Waxaad ka akhrisaysaa goobta wada-hadalka ee dugsigiinna qoraalka “Shaqo dhinaca dugsiga ah?”. U qora goobta wada-hadalka qoraal. Marka hore ku soo celi erayadaada gaarka ah macluumaadka ugu muhiimsan ee qoraalka. Kadibna ka hadal khibradahaaga. Ugu dambayn sheeg fikradaada.",
+      text: "Dhallinyaro sii kordhaysa oo Jarmalka ah ayaa dugsiga dhinaciisa wax ka shaqeysa. Waxay qaybiyaan joornaalado, waxay ka caawiyaan dukaanka weyn, ama waxay dhigaan ardayda kale casharro gaar ah. Sababta ugu muhiimsan waa lacagta: Dad badan waxay doonayaan inay lacagta telefoonka, dharka ama shahaadada wadista (liisanka) naftooda ka bixiyaan. Intaas waxaa dheer, shaqada waxay ka bartaan waxyaabo muhiim ah, tusaale ahaan inay wakhtiga ku sugnaadaan iyo inay macaamiisha la hadlaan. Laakiin waxaa jira dhibaatooyin sidoo kale. Qofka dugsiga ka dib shaqeeya wuxuu leeyahay waqti ka yar waajibaadka guriga iyo asxaabta. Ardayda qaar habeenkii aad bay u daalaan, dhibcahooduna way hoos u dhacaan. Sidaa darteed khubaradu waxay talo ka siiyaan inaan la shaqayn in ka badan toban saacadood usbuuc kasta.",
+      own_def: "<b>“Erayadaada gaarka ah” waxay ka dhigan tahay:</b> Waxaad dhahaysaa isla waxa qoraalku leeyahay, laakiin erayo kale iyo jumlado adiga kuu gaar ah. Waa sida marka aad saaxiibkaa u sheegayso waxa aad akhrisay.",
+      steps_h: "Afar tillaabo ah",
+      steps: "<ol><li>Akhri qoraalka. Calaamadee macluumaadka ugu muhiimsan (erayada muhiimka ah).</li><li>Qoraalka dhinac dhig ama dabool.</li><li>Ka qor xusuustaada. Isticmaal erayo kale oo samee jumlado adiga kuu gaar ah.</li><li>Is barbar dhig qoraalka: Macluumaadku ma sax yihiin? Miyaanan koobiyayn?</li></ol>",
+      ex_h: "Tusaalooyin",
+      ex_cap: "✗ = aad u isku mid ah (ku dhawaad koobiyay) · ✓ = erayo kale",
+      tips_h: "Talooyin",
+      tips: "<ul><li>Isticmaal erayo kale (macne-ku-dhow): Jugendliche → Schüler · Nachteile → Probleme · empfehlen → raten</li><li>Jumlad dheer ka dhig laba jumladood oo gaaban.</li><li>Ku qor gaaban: macluumaadka ugu muhiimsan oo keliya, faahfaahin yar yar ha ku darin.</li><li>Isticmaal bilowga jumladaha: „In dem Text geht es um …“ (Qoraalku wuxuu ku saabsan yahay …) · „Der Text erklärt, dass …“ (Qoraalku wuxuu sharaxayaa in …) · „Außerdem steht im Text, dass …“ (Intaa waxaa dheer qoraalka ayaa leh …)</li></ul>",
+      l1: "Qaybta 1 · Soo celinta qoraalka", l2: "Qaybta 2 · Khibradayda", l3: "Qaybta 3 · Fikradayda",
+      m1: "Qoraalku wuxuu ka hadlayaa shaqooyinka dhinaca ee dhallinyarada. Wuxuu sharaxayaa in maanta arday badan ay dugsiga dhinaciisa lacag ka heli jiraan, tusaale ahaan casharro gaar ah ama dukaanka weyn. Inta badan waxay rabaan inay rabitaankooda gaarka ah ka rumaystaan, sida telefoon ama shahaadada wadista. Intaas waxaa dheer, shaqada waxay ku baran jiraan inay lagu kalsoonaado oo ay dadka kale la hadlaan. Laakiin waxaa jira dhibaatooyin sidoo kale: Ardaydu waxay leeyihiin waqti firaaqo ah oo yar iyo waqti yar oo wax lagu barto. Marka ay daalan yihiin, dhibcahooda inta badan way hoos u dhacaan. Sidaa darteed khubaradu waxay kula talinayaan inay usbuuc kasta ugu badnaan toban saacadood shaqeeyaan.",
+      m2: "Aniga laftayda waan ku jiray shaqo dhinac ah. Xagaagii hore laba bilood ayaan maqaayad ka shaqeeyay, saddex habeen usbuucii. Si wanaagsan ayaan lacag u helay waxaanan awooday inaan caawiyo qoyskayga. Laakiin inta badan waan daalay, mararka qaarkoodna dugsiga waan ku adkaan jiray inaan feejignaado.",
+      m3: "Aniga waxay ila tahay in shaqo dhinac ah ay fikrad wanaagsan tahay haddii aan aad loo shaqayn. Hal sabab waa in qofku si dhow u barto mas’uuliyadda. Laakiin waxaan arkaa in dugsigu had iyo jeer ka muhiimsan yahay lacagta. Sidaa darteed waxaan shaqayn lahaa kaliya laba maalmood usbuucii.",
+      map_cap: "Sida jawaabta tusaalaha ah (Qaybta 1) looga sameeyay qoraalka: bidix = qoraalka ku jira, midig = erayo kale.",
+      q1: "<b>Su’aasha 1:</b> Jumladee ayaa jumladda asalka ah ku soo celinaysa erayo kale?<br><i>Jumladda asalka ah: “Qofka dugsiga ka dib shaqeeya wuxuu leeyahay waqti ka yar waajibaadka guriga iyo asxaabta.”</i>",
+      q2: "<b>Su’aasha 2:</b> Isku-xigxiga sax ah ee hawsha waa kee?",
+      fb_ok: "Sax! ⭐", fb_no: "Wali ma sax aha. Mar kale akhri oo isku day.",
+      fb_done: "Saldhigga 1 waa dhammaaday! Hadda waad ogtahay waxa hawshu doonayso iyo waxa “erayadaada gaarka ah” ay ka dhigan tahay."
+    }
+  };
+
+  var cur = "de";
+  try { var saved = localStorage.getItem("dsd-lang"); if (saved && (saved === "de" || T[saved])) cur = saved; } catch (e) {}
+
+  var langBox = document.getElementById("langs");
+  Object.keys(NAMES).forEach(function (code) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.dataset.code = code;
+    b.textContent = NAMES[code];
+    if (code !== "de") b.setAttribute("lang", code);
+    b.addEventListener("click", function () { setLang(code); });
+    langBox.appendChild(b);
+  });
+
+  function setLang(code) {
+    cur = code;
+    try { localStorage.setItem("dsd-lang", code); } catch (e) {}
+    Array.prototype.forEach.call(langBox.children, function (b) {
+      b.setAttribute("aria-pressed", b.dataset.code === code ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function (el) {
+      var k = el.getAttribute("data-k");
+      if (code === "de" || !T[code] || !T[code][k]) { el.hidden = true; el.innerHTML = ""; return; }
+      el.innerHTML = T[code][k];
+      el.setAttribute("dir", DIRS[code]);
+      el.setAttribute("lang", code);
+      el.hidden = false;
+    });
+    showTips(code);
+    refreshFeedback();
+  }
+
+  /* ---------- Quiz ---------- */
+  var solved = { q1: false, q2: false };
+  var lastFb = {};   // id -> "ok" | "no"
+  var starsEl = document.getElementById("stars");
+
+  function updateStars() {
+    var n = (solved.q1 ? 1 : 0) + (solved.q2 ? 1 : 0);
+    starsEl.textContent = (n >= 1 ? "⭐" : "☆") + (n >= 2 ? "⭐" : "☆");
+    starsEl.setAttribute("aria-label", "Sterne: " + n + " von 2");
+    starsEl.classList.add("pop");
+    setTimeout(function () { starsEl.classList.remove("pop"); }, 300);
+    if (n === 2) { document.getElementById("done").hidden = false; }
+  }
+
+  function fbHtml(kind) {
+    var de = kind === "ok" ? "Richtig! ⭐" : "Noch nicht richtig. Lies noch einmal und versuche es noch einmal.";
+    var html = "<div>" + de + "</div>";
+    if (cur !== "de" && T[cur]) {
+      var key = kind === "ok" ? "fb_ok" : "fb_no";
+      html += "<div dir=\"" + DIRS[cur] + "\" lang=\"" + cur + "\" style=\"margin-top:4px;\">" + T[cur][key] + "</div>";
+    }
+    return html;
+  }
+
+  function refreshFeedback() {
+    ["q1", "q2"].forEach(function (id) {
+      var fb = document.querySelector("#" + id + " .fb");
+      if (lastFb[id]) { fb.innerHTML = fbHtml(lastFb[id]); fb.hidden = false; }
+    });
+  }
+
+  ["q1", "q2"].forEach(function (id) {
+    var box = document.getElementById(id);
+    var buttons = box.querySelectorAll(".opts button");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        var ok = btn.getAttribute("data-ok") === "1";
+        Array.prototype.forEach.call(buttons, function (b) { b.classList.remove("wrong"); });
+        if (ok) {
+          btn.classList.add("right");
+          Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
+          solved[id] = true;
+          lastFb[id] = "ok";
+          refreshFeedback();
+          updateStars();
+        } else {
+          btn.classList.add("wrong");
+          lastFb[id] = "no";
+          refreshFeedback();
+        }
+      });
+    });
+  });
+
+  /* ---------- Schreibtrainer (bisher) ---------- */
   var LANGS = {
-    de: { label: "Deutsch", dir: "ltr", steps: [
+    de: { dir: "ltr", steps: [
       "Lies die Aufgabe genau.", "Schreibe eine Einleitung.",
       "Schreibe den Hauptteil mit Gründen und Beispielen.", "Schreibe einen Schluss.",
       "Prüfe deinen Text mit der Checkliste." ] },
-    uk: { label: "Українська", dir: "ltr", steps: [
+    uk: { dir: "ltr", steps: [
       "Уважно прочитай завдання.", "Напиши вступ.",
       "Напиши основну частину з причинами та прикладами.", "Напиши висновок.",
       "Перевір свій текст за контрольним списком." ] },
-    ru: { label: "Русский", dir: "ltr", steps: [
+    ru: { dir: "ltr", steps: [
       "Внимательно прочитай задание.", "Напиши вступление.",
       "Напиши основную часть с причинами и примерами.", "Напиши заключение.",
       "Проверь свой текст по контрольному списку." ] },
-    fa: { label: "فارسی", dir: "rtl", steps: [
+    fa: { dir: "rtl", steps: [
       "تکلیف را با دقت بخوان.", "مقدمه بنویس.",
       "بخش اصلی را با دلیل و مثال بنویس.", "نتیجه‌گیری بنویس.",
       "متن خود را با فهرست بررسی کن." ] },
-    ar: { label: "العربية", dir: "rtl", steps: [
+    ar: { dir: "rtl", steps: [
       "اقرأ المهمة بعناية.", "اكتب مقدمة.",
       "اكتب الجزء الرئيسي مع أسباب وأمثلة.", "اكتب خاتمة.",
       "راجع نصك بقائمة المراجعة." ] },
-    en: { label: "English", dir: "ltr", steps: [
+    en: { dir: "ltr", steps: [
       "Read the task carefully.", "Write an introduction.",
       "Write the main part with reasons and examples.", "Write a conclusion.",
       "Check your text with the checklist." ] },
-    fr: { label: "Français", dir: "ltr", steps: [
+    tr: { dir: "ltr", steps: [
+      "Görevi dikkatlice oku.", "Bir giriş yaz.",
+      "Ana bölümü gerekçeler ve örneklerle yaz.", "Bir sonuç yaz.",
+      "Metnini kontrol listesiyle kontrol et." ] },
+    so: { dir: "ltr", steps: [
+      "Si fiican u akhri hawsha.", "Qor hordhac.",
+      "Qor qaybta ugu weyn adigoo isticmaalaya sabab iyo tusaalooyin.", "Qor gabagabo.",
+      "Ku hubi qoraalkaaga liiska hubinta." ] },
+    fr: { dir: "ltr", steps: [
       "Lis bien la consigne.", "Écris une introduction.",
       "Écris le développement avec des raisons et des exemples.", "Écris une conclusion.",
       "Vérifie ton texte avec la liste de contrôle." ] }
   };
 
-  var langBox = document.getElementById("langs");
   var explain = document.getElementById("explain");
-
-  function show(code) {
-    var l = LANGS[code];
+  function showTips(code) {
+    var l = LANGS[code] || LANGS.de;
     explain.setAttribute("dir", l.dir);
-    explain.setAttribute("lang", code);
+    explain.setAttribute("lang", LANGS[code] ? code : "de");
     explain.innerHTML = "<ol>" + l.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
-    Array.prototype.forEach.call(langBox.children, function (b) {
-      b.setAttribute("aria-pressed", b.dataset.code === code ? "true" : "false");
-    });
   }
-
-  Object.keys(LANGS).forEach(function (code) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.dataset.code = code;
-    b.textContent = LANGS[code].label;
-    b.setAttribute("lang", code);
-    b.addEventListener("click", function () { show(code); });
-    langBox.appendChild(b);
-  });
-  show("de");
 
   var ta = document.getElementById("text");
   var count = document.getElementById("count");
@@ -185,6 +748,8 @@
       : n + " von " + boxes.length + " Punkten erledigt.";
   }
   Array.prototype.forEach.call(boxes, function (b) { b.addEventListener("change", update); });
+
+  setLang(cur);
 </script>
 
 </body>
