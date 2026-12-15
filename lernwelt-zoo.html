@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Deutsch lernen rund um einen Ausflug in den Zoo. Bildwortschatz und Hilfen auf Ukrainisch, Französisch, Persisch, Somali, Englisch, Albanisch und Russisch.">
+<title>Auf in den Zoo! · Lernwelt</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+:root{--green:#214f40;--lime:#d7ef8a;--ink:#233c34;--muted:#6c7870;--paper:#f8f8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button{border:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c07b28;outline-offset:4px}
+header{max-width:1240px;margin:auto;padding:26px 34px;display:flex;justify-content:space-between;align-items:center}
+.brand{text-decoration:none;color:var(--green);display:flex;gap:10px;align-items:center;font-size:25px;font-weight:800}
+.brand small{display:block;font-size:9px;letter-spacing:2px;margin-top:4px}
+header label{font-size:12px;color:var(--muted)}
+select{margin-left:12px;padding:11px;border:1px solid #d5ddcf;border-radius:9px;background:white;color:var(--ink)}
+main{max-width:1172px;margin:auto;padding:12px 0}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:30px 36px 45px}
+.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:bold}
+h1{font-family:Manrope,Arial;font-size:76px;line-height:1.05;letter-spacing:-4px;margin:23px 0}
+h1 em{font-style:normal;color:#628647}
+.hero p{font-size:18px;line-height:1.65;color:var(--muted)}
+.primary{background:var(--green);color:white;padding:16px 22px;border-radius:9px;font-weight:bold}
+.primary span{margin-left:35px}
+.heronote{display:block;font-size:11px;margin-top:14px;color:var(--muted)}
+.scene{height:360px;position:relative;background:#e1e9ca;border-radius:48% 48% 35% 35%;overflow:hidden}
+.scene:after{content:'';position:absolute;bottom:-40px;left:-20px;width:120%;height:140px;border-radius:50%;background:#a9bf86}
+.sun{position:absolute;width:100px;height:100px;background:#f4ca76;border-radius:50%;right:50px;top:30px}
+.giraffe{position:absolute;font-size:245px;left:95px;top:30px;z-index:2;transform:rotate(-6deg)}
+.leaf{position:absolute;z-index:3}
+.l1{font-size:155px;left:-35px;bottom:20px}
+.l2{font-size:125px;right:-25px;bottom:5px}
+.sticker{position:absolute;right:15px;top:160px;background:#fffdf0;padding:15px;z-index:4;transform:rotate(8deg);border-radius:10px;font-size:14px;font-weight:bold;box-shadow:0 5px 10px #214f4015}
+.sticker small{font-size:10px;font-weight:400}
+.welcome{background:#edf0e3;border:1px solid #dce3d0;padding:23px 27px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.welcome b{font-size:14px}
+.welcome p{font-size:12px;margin-bottom:0}
+.welcome button{background:#fff;border:1px solid #d1d9c5;padding:10px 13px;margin:3px;border-radius:8px}
+.welcome button.selected{background:var(--green);color:#fff}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+nav button{text-align:left;background:transparent;border-bottom:2px solid #dfe2d6;padding:16px;color:var(--muted)}
+nav button.active{border-color:var(--green);color:var(--green);background:#eef1e5;border-radius:10px 10px 0 0}
+nav b{margin-left:10px;font-size:16px}
+nav span{display:block;font-size:11px;margin:8px 0 0 29px}
+.sectiontop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font-family:Manrope,Arial;font-size:29px;letter-spacing:-1px;margin:20px 0 8px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6}
+.progress{font-size:12px;background:#e9eedf;border-radius:20px;padding:10px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chip{background:#fff;border:1px solid #dce1d4;padding:9px 17px;border-radius:30px;color:var(--green)}
+.chip.on{background:var(--green);color:#fff}
+.search{padding:10px 15px;border:1px solid #dce1d4;border-radius:25px;min-width:200px;background:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border:1px solid #e1e5da;border-radius:17px;overflow:hidden;position:relative}
+.picture{height:145px;display:grid;place-items:center;font-size:79px;background:#eef2e3}
+.card:nth-child(3n+2) .picture{background:#faefdc}
+.card:nth-child(3n) .picture{background:#e6eef0}
+.cardbody{padding:18px}
+.category{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#7a8578}
+.word{font-size:20px;font-weight:bold;margin:7px 0}
+.translation{font-size:16px;color:#527548;min-height:24px}
+.example{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}
+.actions{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.sound{background:#edf2e4;border-radius:8px;padding:9px;color:var(--green)}
+.known{background:transparent;border:1px solid #dce1d4;border-radius:8px;font-size:11px;padding:9px}
+.known.yes{background:#d7ef8a;border-color:#d7ef8a}
+.helper{background:#eef2e6;border-left:3px solid #8eac61;padding:14px 18px;border-radius:4px 10px 10px 4px;font-size:14px;line-height:1.7;margin:16px 0}
+.training{max-width:720px;margin:20px auto;text-align:center;background:white;border:1px solid #e0e5d7;border-radius:20px;padding:30px}
+.bigemoji{font-size:95px;margin:15px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.answer{background:#f1f4ea;padding:17px;border:2px solid transparent;border-radius:10px;color:var(--ink)}
+.answer.correct{border-color:#4d8b40;background:#e8f4db}
+.answer.wrong{border-color:#bd624d;background:#fff0ea}
+.feedback{min-height:28px;font-weight:600}
+.lesson{background:white;padding:26px;border:1px solid #dfe4d6;border-radius:16px;margin:18px 0}
+.reading{line-height:1.9;background:#fbfaf4;padding:24px;border-radius:12px;max-width:850px}
+.lesson h3{font-size:23px;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #dfe4d6}
+textarea{font:inherit;width:100%;min-height:160px;padding:15px;border:1px solid #cdd7c3;border-radius:10px;line-height:1.7}
+details{margin:20px 0}
+summary{cursor:pointer;color:var(--green);font-weight:bold}
+.reset{background:transparent;text-decoration:underline;color:var(--muted);font-size:12px}
+footer{border-top:1px solid #dce1d4;margin-top:50px;padding:28px 0;font-size:11px;color:var(--muted);line-height:1.7}
+footer b{font-size:14px;color:var(--green)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:white;border-radius:10px;padding:14px;display:none;z-index:10}
+@media(max-width:900px){main{padding:0 20px}
+.grid{grid-template-columns:repeat(3,1fr)}
+h1{font-size:58px}
+.hero{padding:25px 0}
+.giraffe{left:30px}
+.welcome{display:block}
+#langButtons{margin-top:12px}
+}
+@media(max-width:640px){header{padding:18px;align-items:flex-start;gap:15px}
+.brand{font-size:18px}
+header label{font-size:10px}
+select{display:block;margin:5px 0 0;max-width:160px}
+.hero{grid-template-columns:1fr;gap:10px}
+h1{font-size:58px;margin:15px 0}
+.scene{height:240px}
+.giraffe{font-size:190px;left:30%;top:0}
+.sun{width:70px;height:70px}
+.l1{font-size:120px}
+.l2{font-size:90px}
+.sticker{top:85px}
+nav{gap:5px}
+nav button{padding:12px 5px}
+nav b{font-size:12px;margin-left:3px}
+nav span{margin-left:0;font-size:10px}
+.grid{grid-template-columns:1fr 1fr;gap:10px}
+.cardbody{padding:12px}
+.picture{height:115px;font-size:65px}
+.word{font-size:17px}
+.sectiontop{align-items:flex-start}
+.actions{flex-wrap:wrap}
+.training{padding:20px}
+.answer{padding:12px}
+.search{width:100%}
+.welcome{padding:18px}
+.eyebrow{font-size:9px}
+}
+
+
+.vocab-image{display:block;width:190px;max-width:95%;height:135px;object-fit:contain}
+.bigemoji .vocab-image{margin:auto;width:230px;height:165px}
+.wilhelma-layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(230px,.8fr);gap:18px;align-items:start}
+.wilhelma-article{margin-top:0}
+.long-reading{max-width:none;font-size:16px}
+.long-reading p:first-child{margin-top:0}
+.long-reading p:last-child{margin-bottom:0}
+.word-help{background:#eef2e6;border:1px solid #dfe4d6;border-radius:16px;padding:22px;position:sticky;top:16px}
+.word-help h3{margin-top:0}
+.word-help-item{border-top:1px solid #d5ddcf;padding:12px 0}
+.word-help-item b,.word-help-item span{display:block}
+.word-help-item span{font-size:14px;color:var(--muted);margin-top:3px}
+.reading-question{border:0;padding:0;margin:28px 0}
+.reading-question legend{font-size:16px}
+.reading-question p{min-height:24px;font-weight:600}
+@media(max-width:900px){.wilhelma-layout{grid-template-columns:1fr}.word-help{position:static}nav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.long-reading{font-size:16px}.sectiontop .sound{margin-top:10px}nav b{display:block;margin:3px 0 0}nav span{margin-left:0}}
+
+</style>
+<body><p style="max-width:1100px;margin:auto;padding:16px 24px 0"><a href="unterrichtsmaterial.html">← Zur Lernlandkarte</a></p>
+<header>
+<a class="brand" href="#">🌿 <span>Deutsch entdecken<small>DEINE LERNWELT</small>
+</span>
+</a>
+<label>Deine Hilfssprache <select id="language">
+<option value="de">Deutsch</option>
+<option value="uk">Українська · Ukrainisch</option>
+<option value="fr">Français · Französisch</option>
+<option value="fa">فارسی · Persisch</option>
+<option value="so">Soomaali · Somali</option>
+<option value="en">English · Englisch</option>
+<option value="sq">Shqip · Albanisch</option>
+<option value="ru">Русский · Russisch</option>
+</select>
+</label>
+</header>
+<main>
+<section class="hero">
+<div>
+<span class="eyebrow">DAZ · GRUNDSTUFE · SELBSTSTÄNDIG LERNEN</span>
+<h1>Auf in den <em>Zoo!</em>
+</h1>
+<p>Ein Ausflug. Viele neue Wörter.<br>Entdecke, übe und werde sicherer in Deutsch.</p>
+<button class="primary" onclick="show('words')">Wörter entdecken <span>↗</span>
+</button>
+<span class="heronote">In deinem Tempo. Mit Hilfe in deiner Sprache.</span>
+</div>
+<div class="scene" role="img" aria-label="Illustration: Giraffe und Pflanzen im Zoo">
+<span class="sun">
+</span>
+<span class="leaf l1">🌴</span>
+<span class="giraffe">🦒</span>
+<span class="leaf l2">🌿</span>
+<div class="sticker">Hallo, Abenteuer!<br>
+<small>Los geht’s mit Deutsch.</small>
+</div>
+</div>
+</section>
+<section class="welcome" id="welcome">
+<div>
+<b>01 / Wähle zuerst deine Hilfssprache</b>
+<p id="welcomeHelp">Du kannst jederzeit oben die Sprache wechseln.</p>
+</div>
+<div id="langButtons">
+</div>
+</section>
+<nav aria-label="Lernbereiche">
+<button data-tab="words" class="active" onclick="show('words')">01 <b>Bildwortschatz</b>
+<span>Wörter kennenlernen</span>
+</button>
+<button data-tab="practice" onclick="show('practice')">02 <b>Vokabeltraining</b>
+<span>Wörter wiederholen</span>
+</button>
+<button data-tab="texts" onclick="show('texts')">03 <b>Lesen & verstehen</b>
+<span>Für den Ausflug üben</span>
+</button>
+<button data-tab="wilhelma" onclick="show('wilhelma')">04 <b>Wilhelma-Lesetext</b>
+<span>Text lesen & üben</span>
+</button>
+</nav>
+<section id="content">
+</section>
+<footer>
+<b>🌿 Jeden Tag ein bisschen Deutsch.</b>
+<p>Eigene Lerntexte zum Thema „Ausflug in den Zoo“, angelehnt an die Themen der RAABE-Unterrichtseinheit (2024). Alle Termine, Preise und Fahrpläne hier sind erfundene Übungsdaten.</p>
+<p>Dein Fortschritt bleibt nur in diesem Browser. Keine Anmeldung, keine Übermittlung von Lerndaten. Bildkarten verwenden Symbolbilder.</p>
+<p>Aussprache „Fledermaus“: <a href="https://commons.wikimedia.org/wiki/File:De-Fledermaus.ogg" target="_blank" rel="noopener">Jeuwre / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, unveränderte Aufnahme.</p>
+</footer>
+</main>
+<div id="toast" role="status">
+</div>
+<script>const langs={"de":"Deutsch","uk":"Українська","fr":"Français","fa":"فارسی","so":"Soomaali","en":"English","sq":"Shqip","ru":"Русский"};
+const rows=[
+ [
+  "🦒",
+  "die Giraffe",
+  "Giraffen",
+  "Tiere",
+  "Die Giraffe hat einen langen Hals.",
+  "жирафа",
+  "la girafe",
+  "زرافه",
+  "geri",
+  "the giraffe",
+  "gjirafa",
+  "жираф"
+ ],
+ [
+  "🐍",
+  "die Schlange",
+  "Schlangen",
+  "Tiere",
+  "Die Schlange liegt auf einem Stein.",
+  "змія",
+  "le serpent",
+  "مار",
+  "mas",
+  "the snake",
+  "gjarpri",
+  "змея"
+ ],
+ [
+  "🦥",
+  "das Faultier",
+  "Faultiere",
+  "Tiere",
+  "Das Faultier bewegt sich langsam.",
+  "лінивець",
+  "le paresseux",
+  "تنبل",
+  "xayawaanka sloth",
+  "the sloth",
+  "përtaci (kafshë)",
+  "ленивец"
+ ],
+ [
+  "🦇",
+  "die Fledermaus",
+  "Fledermäuse",
+  "Tiere",
+  "Die Fledermaus fliegt nachts.",
+  "кажан",
+  "la chauve-souris",
+  "خفاش",
+  "fiidmeer",
+  "the bat",
+  "lakuriqi i natës",
+  "летучая мышь"
+ ],
+ [
+  "🐸",
+  "der Frosch",
+  "Frösche",
+  "Tiere",
+  "Der Frosch lebt am Wasser.",
+  "жаба",
+  "la grenouille",
+  "قورباغه",
+  "rah",
+  "the frog",
+  "bretkosa",
+  "лягушка"
+ ],
+ [
+  "🐒",
+  "der Affe",
+  "Affen",
+  "Tiere",
+  "Der Affe klettert auf einen Baum.",
+  "мавпа",
+  "le singe",
+  "میمون",
+  "daanyeer",
+  "the monkey",
+  "majmuni",
+  "обезьяна"
+ ],
+ [
+  "🦘",
+  "das Känguru",
+  "Kängurus",
+  "Tiere",
+  "Das Känguru hat einen Beutel.",
+  "кенгуру",
+  "le kangourou",
+  "کانگورو",
+  "kangaroo",
+  "the kangaroo",
+  "kanguri",
+  "кенгуру"
+ ],
+ [
+  "🏞️",
+  "der Ausflug",
+  "Ausflüge",
+  "Ausflug",
+  "Wir machen einen Ausflug in den Zoo.",
+  "екскурсія",
+  "la sortie",
+  "گردش",
+  "dalxiis",
+  "the outing",
+  "ekskursioni",
+  "экскурсия"
+ ],
+ [
+  "🧺",
+  "das Picknick",
+  "Picknicks",
+  "Ausflug",
+  "Wir machen auf der Wiese ein Picknick.",
+  "пікнік",
+  "le pique-nique",
+  "پیک‌نیک",
+  "cunto lagu cuno bannaanka",
+  "the picnic",
+  "pikniku",
+  "пикник"
+ ],
+ [
+  "🥪",
+  "das Pausenbrot",
+  "Pausenbrote",
+  "Ausflug",
+  "Ich packe mein Pausenbrot ein.",
+  "бутерброд для перерви",
+  "le sandwich pour la pause",
+  "ساندویچ زنگ تفریح",
+  "rootiga nasashada",
+  "the sandwich for break time",
+  "sanduiçi për pushim",
+  "бутерброд на перемену"
+ ],
+ [
+  "🧴",
+  "die Sonnencreme",
+  "Sonnencremes",
+  "Ausflug",
+  "Sonnencreme schützt meine Haut.",
+  "сонцезахисний крем",
+  "la crème solaire",
+  "کرم ضد آفتاب",
+  "kareemka qorraxda",
+  "the sunscreen",
+  "kremi kundër diellit",
+  "солнцезащитный крем"
+ ],
+ [
+  "🎟️",
+  "der Eintritt",
+  "—",
+  "Ausflug",
+  "Der Eintritt kostet sechs Euro.",
+  "вхід / плата за вхід",
+  "l’entrée",
+  "ورودی",
+  "gelitaanka / lacagta gelitaanka",
+  "the admission / entrance fee",
+  "hyrja / tarifa e hyrjes",
+  "вход / плата за вход"
+ ],
+ [
+  "🎒",
+  "der Rucksack",
+  "Rucksäcke",
+  "Ausflug",
+  "Mein Wasser ist im Rucksack.",
+  "рюкзак",
+  "le sac à dos",
+  "کوله‌پشتی",
+  "boorsada dhabarka",
+  "the backpack",
+  "çanta e shpinës",
+  "рюкзак"
+ ],
+ [
+  "📍",
+  "der Treffpunkt",
+  "Treffpunkte",
+  "Ausflug",
+  "Unser Treffpunkt ist der Schulhof.",
+  "місце зустрічі",
+  "le point de rendez-vous",
+  "محل ملاقات",
+  "goobta kulanka",
+  "the meeting point",
+  "vendi i takimit",
+  "место встречи"
+ ],
+ [
+  "🚋",
+  "die Straßenbahn",
+  "Straßenbahnen",
+  "Unterwegs",
+  "Wir fahren mit der Straßenbahn.",
+  "трамвай",
+  "le tramway",
+  "تراموا",
+  "taraam",
+  "the tram",
+  "tramvaji",
+  "трамвай"
+ ],
+ [
+  "🚏",
+  "die Haltestelle",
+  "Haltestellen",
+  "Unterwegs",
+  "Wir warten an der Haltestelle.",
+  "зупинка",
+  "l’arrêt",
+  "ایستگاه",
+  "joogsiga",
+  "the stop",
+  "stacioni",
+  "остановка"
+ ],
+ [
+  "🎫",
+  "die Fahrkarte",
+  "Fahrkarten",
+  "Unterwegs",
+  "Ich kaufe eine Fahrkarte.",
+  "квиток на транспорт",
+  "le titre de transport",
+  "بلیط",
+  "tigidhka gaadiidka",
+  "the ticket",
+  "bileta e udhëtimit",
+  "проездной билет"
+ ],
+ [
+  "🗓️",
+  "die Tageskarte",
+  "Tageskarten",
+  "Unterwegs",
+  "Die Tageskarte gilt einen Tag.",
+  "денний квиток",
+  "le billet à la journée",
+  "بلیط روزانه",
+  "tigidhka maalinta",
+  "the day ticket",
+  "bileta ditore",
+  "дневной билет"
+ ],
+ [
+  '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMTQwIiB2aWV3Qm94PSIwIDAgMjAwIDE0MCI+PHJlY3QgeD0iMjQiIHk9IjkiIHdpZHRoPSIxNTIiIGhlaWdodD0iMTIyIiByeD0iMTAiIGZpbGw9IiNmZmZlZjYiIHN0cm9rZT0iIzMxNWM0YSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTM0IDloMTMyYTEwIDEwIDAgMCAxIDEwIDEwdjIzSDI0VjE5QTEwIDEwIDAgMCAxIDM0IDkiIGZpbGw9IiMzMTVjNGEiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+PHRleHQgeD0iMTAwIiB5PSIzMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIj5GQUhSUExBTjwvdGV4dD48ZyBmb250LXNpemU9IjEwIiBmaWxsPSIjMzE1YzRhIj48dGV4dCB4PSIzNSIgeT0iNTciPkxpbmllPC90ZXh0Pjx0ZXh0IHg9Ijg0IiB5PSI1NyI+WmllbDwvdGV4dD48dGV4dCB4PSIxMzUiIHk9IjU3Ij5BYmZhaHJ0PC90ZXh0PjwvZz48ZyBmb250LXNpemU9IjEyIiBmaWxsPSIjMjYzYzM0Ij48dGV4dCB4PSIzNSIgeT0iNzgiPlUyPC90ZXh0Pjx0ZXh0IHg9Ijg0IiB5PSI3OCI+Wm9vPC90ZXh0Pjx0ZXh0IHg9IjEzNSIgeT0iNzgiPjA4OjIwPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSI5OSI+VTI8L3RleHQ+PHRleHQgeD0iODQiIHk9Ijk5Ij5ab288L3RleHQ+PHRleHQgeD0iMTM1IiB5PSI5OSI+MDg6NDA8L3RleHQ+PHRleHQgeD0iMzUiIHk9IjEyMCI+VTI8L3RleHQ+PHRleHQgeD0iODQiIHk9IjEyMCI+Wm9vPC90ZXh0Pjx0ZXh0IHg9IjEzNSIgeT0iMTIwIj4wOTowMDwvdGV4dD48L2c+PC9nPjxwYXRoIGQ9Ik0zMiA2M2gxMzZNMzIgODVoMTM2TTMyIDEwNmgxMzYiIHN0cm9rZT0iI2Q4ZTFjZSIvPjwvc3ZnPgo=" alt="" class="vocab-image">',
+  "der Fahrplan",
+  "Fahrpläne",
+  "Unterwegs",
+  "Im Fahrplan stehen die Abfahrtszeiten.",
+  "розклад руху",
+  "les horaires",
+  "جدول حرکت",
+  "jadwalka gaadiidka",
+  "the timetable",
+  "orari i udhëtimeve",
+  "расписание движения"
+ ],
+ [
+  "🔄",
+  "umsteigen",
+  "Verb",
+  "Unterwegs",
+  "Am Rathaus steigen wir um.",
+  "пересідати",
+  "changer de transport",
+  "عوض کردن وسیلهٔ نقلیه",
+  "gaadiid kale u wareegid",
+  "to change trains or buses",
+  "të ndërrosh mjetin e transportit",
+  "пересаживаться"
+ ],
+ [
+  "🌧️🌳",
+  "der Regenwald",
+  "Regenwälder",
+  "Natur",
+  "Im Regenwald ist es warm und feucht.",
+  "тропічний ліс",
+  "la forêt tropicale",
+  "جنگل بارانی",
+  "kaynta roobka",
+  "the rainforest",
+  "pylli tropikal i shiut",
+  "тропический лес"
+ ],
+ [
+  "🌙",
+  "nachtaktiv",
+  "Adjektiv",
+  "Natur",
+  "Nachtaktive Tiere sind nachts wach.",
+  "активний уночі",
+  "nocturne",
+  "شب‌فعال",
+  "habeenkii firfircoon",
+  "nocturnal / active at night",
+  "aktiv gjatë natës",
+  "активный ночью"
+ ],
+ [
+  "🛡️🐾",
+  "der Artenschutz",
+  "—",
+  "Natur",
+  "Artenschutz hilft bedrohten Arten.",
+  "охорона видів",
+  "la protection des espèces",
+  "حفاظت از گونه‌ها",
+  "ilaalinta noocyada",
+  "species conservation",
+  "mbrojtja e llojeve",
+  "охрана видов"
+ ],
+ [
+  "🌳🦌",
+  "auswildern",
+  "Verb",
+  "Natur",
+  "Manche Tiere werden in die Natur zurückgebracht.",
+  "повертати тварин у дику природу",
+  "réintroduire dans la nature",
+  "بازگرداندن حیوان به طبیعت",
+  "xayawaan duurka dib loogu sii daayo",
+  "to release animals back into the wild",
+  "të rikthesh kafshët në natyrë",
+  "возвращать животных в дикую природу"
+ ],
+ [
+  "✉️",
+  "die Entschuldigung",
+  "Entschuldigungen",
+  "Ausflug",
+  "Meine Eltern schreiben eine Entschuldigung.",
+  "пояснення причини відсутності",
+  "le mot d’excuse",
+  "نامهٔ توجیه غیبت",
+  "warqadda cudurdaarka",
+  "the absence excuse note",
+  "letra e justifikimit të mungesës",
+  "объяснительная записка об отсутствии"
+ ],
+ [
+  "🦌🌳",
+  "das Gehege",
+  "Gehege",
+  "Natur",
+  "Die Tiere leben in einem großen Gehege.",
+  "вольєр",
+  "l’enclos",
+  "محوطهٔ نگهداری حیوانات",
+  "xayndaabka xayawaanka",
+  "the animal enclosure",
+  "rrethimi i kafshëve",
+  "вольер"
+ ]
+];
+const help={
+ "welcome": [
+  "Du kannst jederzeit oben die Sprache wechseln.",
+  "Ти можеш будь-коли змінити мову вгорі.",
+  "Tu peux changer de langue en haut à tout moment.",
+  "هر زمان می‌توانی زبان را از بالای صفحه تغییر دهی.",
+  "Waxaad luqadda ka beddeli kartaa korka bogga wakhti kasta.",
+  "You can change the language at the top at any time.",
+  "Mund ta ndryshosh gjuhën lart në çdo kohë.",
+  "Ты можешь в любой момент изменить язык вверху страницы."
+ ],
+ "words": [
+  "Schau das Bild an. Lies das deutsche Wort und die Übersetzung. Höre zu und sprich nach. Markiere Wörter, die du schon kannst.",
+  "Подивись на малюнок. Прочитай німецьке слово та переклад. Послухай і повтори. Познач слова, які вже знаєш.",
+  "Regarde l’image. Lis le mot allemand et sa traduction. Écoute et répète. Marque les mots que tu connais déjà.",
+  "به تصویر نگاه کن. واژهٔ آلمانی و ترجمه را بخوان. گوش بده و تکرار کن. واژه‌هایی را که بلدی علامت بزن.",
+  "Eeg sawirka. Akhri erayga Jarmalka iyo tarjumaaddiisa. Dhegayso oo ku celi. Calaamadee erayada aad taqaan.",
+  "Look at the picture. Read the German word and its translation. Listen and repeat. Mark the words you already know.",
+  "Shiko figurën. Lexo fjalën gjermane dhe përkthimin e saj. Dëgjo dhe përsërit. Shëno fjalët që i di tashmë.",
+  "Посмотри на картинку. Прочитай немецкое слово и перевод. Послушай и повтори. Отметь слова, которые уже знаешь."
+ ],
+ "quiz": [
+  "Welches deutsche Wort passt? Wähle eine Antwort. Bei einem Fehler darfst du es noch einmal versuchen.",
+  "Яке німецьке слово підходить? Вибери відповідь. Якщо помилишся, спробуй ще раз.",
+  "Quel mot allemand convient ? Choisis une réponse. En cas d’erreur, essaie encore.",
+  "کدام واژهٔ آلمانی درست است؟ یک پاسخ انتخاب کن. اگر اشتباه کردی، دوباره تلاش کن.",
+  "Eraygee Jarmal ah ayaa ku habboon? Dooro jawaab. Haddii aad qaladdo, mar kale isku day.",
+  "Which German word fits? Choose an answer. If you make a mistake, you can try again.",
+  "Cila fjalë gjermane përshtatet? Zgjidh një përgjigje. Nëse gabon, mund të provosh përsëri.",
+  "Какое немецкое слово подходит? Выбери ответ. Если ошибёшься, попробуй ещё раз."
+ ],
+ "letter": [
+  "Lies den Elternbrief. Suche gezielt nach Treffpunkt, Zeit, Preis und Dingen zum Mitbringen.",
+  "Прочитай лист батькам. Знайди місце зустрічі, час, вартість і що потрібно взяти із собою.",
+  "Lis la lettre aux parents. Cherche le lieu de rendez-vous, l’heure, le prix et les affaires à emporter.",
+  "نامه به والدین را بخوان. محل ملاقات، زمان، هزینه و وسایل لازم را پیدا کن.",
+  "Akhri warqadda waalidka. Raadi goobta kulanka, waqtiga, qiimaha iyo waxyaabaha la soo qaadanayo.",
+  "Read the letter to parents. Find the meeting point, time, price and things to bring.",
+  "Lexo letrën për prindërit. Gjej vendin e takimit, orën, çmimin dhe gjërat që duhen marrë me vete.",
+  "Прочитай письмо родителям. Найди место встречи, время, стоимость и вещи, которые нужно взять с собой."
+ ],
+ "train": [
+  "Lies die Tabelle von links nach rechts. Achte auf Abfahrt und Ankunft. Alle Verbindungen sind erfunden.",
+  "Читай таблицю зліва направо. Зверни увагу на час відправлення та прибуття. Усі рейси вигадані.",
+  "Lis le tableau de gauche à droite. Repère le départ et l’arrivée. Tous les trajets sont fictifs.",
+  "جدول را از چپ به راست بخوان. به زمان حرکت و رسیدن توجه کن. همهٔ مسیرها فرضی هستند.",
+  "Jadwalka bidix ilaa midig u akhri. Fiiri waqtiga bixitaanka iyo imaatinka. Safarradani waa tusaalooyin la sameeyay.",
+  "Read the table from left to right. Look at the departure and arrival times. All journeys are fictional.",
+  "Lexo tabelën nga e majta në të djathtë. Shiko orët e nisjes dhe të mbërritjes. Të gjitha udhëtimet janë të sajuara për ushtrim.",
+  "Читай таблицу слева направо. Обрати внимание на время отправления и прибытия. Все рейсы вымышлены."
+ ],
+ "nature": [
+  "Lies den Text. Nachtaktiv heißt: nachts wach. Artenschutz hilft, Tier- und Pflanzenarten zu erhalten.",
+  "Прочитай текст. Nachtaktiv означає активний уночі. Охорона видів допомагає зберігати тварин і рослини.",
+  "Lis le texte. Nachtaktiv signifie actif la nuit. La protection des espèces aide à préserver les animaux et les plantes.",
+  "متن را بخوان. شب‌فعال یعنی شب‌ها بیدار است. حفاظت از گونه‌ها به حفظ گونه‌های جانوری و گیاهی کمک می‌کند.",
+  "Akhri qoraalka. Nachtaktiv waxay ka dhigan tahay habeenkii firfircoon. Ilaalinta noocyadu waxay caawisaa badbaadinta xayawaanka iyo dhirta.",
+  "Read the text. Nachtaktiv means active at night. Species conservation helps preserve animal and plant species.",
+  "Lexo tekstin. Nachtaktiv do të thotë aktiv gjatë natës. Mbrojtja e llojeve ndihmon në ruajtjen e llojeve të kafshëve dhe bimëve.",
+  "Прочитай текст. Nachtaktiv означает активный ночью. Охрана видов помогает сохранять виды животных и растений."
+ ],
+ "wilhelma": [
+  "Lies den Text langsam Abschnitt für Abschnitt. Nutze die Wörterhilfe und beantworte danach die Fragen.",
+  "Читай текст повільно, абзац за абзацом. Скористайся словничком, а потім дай відповіді на запитання.",
+  "Lis le texte lentement, paragraphe par paragraphe. Utilise l'aide de vocabulaire, puis réponds aux questions.",
+  "متن را آرام و بخش‌به‌بخش بخوان. از راهنمای واژه‌ها استفاده کن و سپس به پرسش‌ها پاسخ بده.",
+  "Qoraalka si tartiib ah, qayb qayb u akhri. Adeegso caawinta erayada, dabadeed ka jawaab su'aalaha.",
+  "Read the text slowly, one paragraph at a time. Use the vocabulary help, then answer the questions.",
+  "Lexoje tekstin ngadalë, paragraf pas paragrafi. Përdor ndihmën e fjalëve dhe pastaj përgjigju pyetjeve.",
+  "Читай текст медленно, абзац за абзацем. Используй подсказки к словам, затем ответь на вопросы."
+ ],
+ "write": [
+  "Schreibe eine kurze Entschuldigung: Anrede, Name, Grund, Bitte um Entschuldigung, Gruß und Unterschrift. Vergleiche danach mit dem Beispiel.",
+  "Напиши коротку записку про відсутність: звертання, ім’я, причина, прохання вибачити відсутність, прощання та підпис. Потім порівняй зі зразком.",
+  "Écris un mot d’excuse : formule d’appel, nom, motif, demande d’excuser l’absence, salutations et signature. Compare ensuite avec le modèle.",
+  "یک نامهٔ کوتاه برای توجیه غیبت بنویس: خطاب، نام، دلیل، درخواست موجه شدن غیبت، عبارت پایانی و امضا. سپس با نمونه مقایسه کن.",
+  "Qor warqad cudurdaar gaaban: salaanta, magaca, sababta, codsiga in maqnaanshaha la cudurdaarto, salaanta dhammaadka iyo saxiixa. Kadib barbar dhig tusaalaha.",
+  "Write a short absence excuse note: greeting, name, reason, request to excuse the absence, closing and signature. Then compare it with the example.",
+  "Shkruaj një letër të shkurtër për të justifikuar mungesën: përshëndetja, emri, arsyeja, kërkesa për justifikimin e mungesës, përshëndetja përfundimtare dhe nënshkrimi. Pastaj krahasoje me shembullin.",
+  "Напиши короткую записку об отсутствии: обращение, имя, причина, просьба извинить отсутствие, прощание и подпись. Затем сравни с образцом."
+ ]
+};
+let lang=localStorage.getItem('zoo-language')||'de';if(!langs[lang])lang='de';let known;try{known=new Set(JSON.parse(localStorage.getItem('zoo-known')||'[]'))}catch{known=new Set()}let tab='words',category='Alle',search='',onlyUnknown=false,qi=0,score=0,done=false,questions=[];
+const $=id=>document.getElementById(id);const h=key=>help[key][['de','uk','fr','fa','so','en','sq','ru'].indexOf(lang)];const tr=r=>lang==='de'?r[1]:r[5+['uk','fr','fa','so','en','sq','ru'].indexOf(lang)];const helper=key=>`<div class="helper" lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}">${h(key)}</div>`;const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setLang(v){lang=v;localStorage.setItem('zoo-language',v);$('language').value=v;$('welcomeHelp').textContent=h('welcome');$('welcomeHelp').dir=v==='fa'?'rtl':'ltr';$('langButtons').innerHTML=Object.entries(langs).filter(([k])=>k!=='de').map(([k,n])=>`<button class="${k===lang?'selected':''}" onclick="setLang('${k}')">${n}</button>`).join('');render()}
+$('language').onchange=e=>setLang(e.target.value);
+function show(v){tab=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===v));if(v==='practice')startQuiz();render();$('content').scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){if(tab==='words')renderWords();else if(tab==='practice')renderQuiz();else if(tab==='texts')renderTexts();else renderWilhelma()}
+function renderWords(){let list=rows.map((r,i)=>({r,i})).filter(({r,i})=>(category==='Alle'||r[3]===category)&&(!onlyUnknown||!known.has(i))&&(!search||(r[1]+' '+tr(r)).toLowerCase().includes(search.toLowerCase())));$('content').innerHTML=`<div class="sectiontop"><div><h2>Ein Bild. Ein Wort. Dein Wissen.</h2><p class="sub">${rows.length} Wörter für deinen nächsten Ausflug</p></div><span class="progress">${known.size} / ${rows.length} gelernt</span></div>${helper('words')}<div class="filters">${['Alle','Tiere','Ausflug','Unterwegs','Natur'].map(c=>`<button class="chip ${category===c?'on':''}" onclick="category='${c}';renderWords()">${c}</button>`).join('')}<button class="chip ${onlyUnknown?'on':''}" onclick="onlyUnknown=!onlyUnknown;renderWords()">Noch lernen</button><input class="search" id="search" aria-label="Wort suchen" placeholder="⌕ Wort suchen" value="${esc(search)}"></div><div class="grid">${list.map(({r,i})=>`<article class="card"><div class="picture" role="img" aria-label="${r[1]}">${r[0]}</div><div class="cardbody"><span class="category">${r[3]}</span><div class="word">${r[1]}</div><div class="translation" lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}">${tr(r)}</div><div class="example">${r[2]==='Verb'||r[2]==='Adjektiv'?r[2]:r[2]==='—'?'Meist ohne Plural':`Plural: die ${r[2]}`}<br>${r[4]}</div><div class="actions"><button class="sound" aria-label="${r[1]} anhören" onclick="speak(${i})">◖)) Anhören</button><button class="known ${known.has(i)?'yes':''}" onclick="toggleKnown(${i})">${known.has(i)?'✓ Kann ich':'＋ Lernen'}</button></div></div></article>`).join('')}</div>${list.length?'':'<p>Keine Wörter gefunden. Ändere deine Suche oder den Filter.</p>'}<p><button class="reset" onclick="resetProgress()">Lernmarkierungen zurücksetzen</button></p>`;$('search').oninput=e=>{const p=e.target.selectionStart;search=e.target.value;renderWords();$('search').focus();$('search').setSelectionRange(p,p)}}
+function toggleKnown(i){known.has(i)?known.delete(i):known.add(i);localStorage.setItem('zoo-known',JSON.stringify([...known]));renderWords()}
+function resetProgress(){if(confirm('Alle Lernmarkierungen in diesem Browser löschen?')){known.clear();localStorage.removeItem('zoo-known');renderWords()}}
+let wordAudio=null;
+function speak(i){
+ if(wordAudio){wordAudio.pause();wordAudio.currentTime=0;}
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ if(rows[i][1]==='die Fledermaus'){
+  wordAudio=new Audio('data:audio/ogg;base64,T2dnUwACAAAAAAAAAAA2AFl3AAAAAH2RnpUBHgF2b3JiaXMAAAAAAUSsAAAAAAAAgDgBAAAAAAC4AU9nZ1MAAAAAAAAAAAAANgBZdwEAAAB1H4dkDor///////////////+BA3ZvcmJpcywAAABYaXBoLk9yZyBsaWJWb3JiaXMgSSAyMDE1MDEwNSAo4puE4puE4puE4puEKQUAAAAPAAAAVFJBQ0tOVU1CRVI9NDYxCQAAAERBVEU9MjAxNw0AAABBUlRJU1Q9amV1d3JlDAAAAEdFTlJFPXNwZWVjaAkAAABUSVRMRT00NjEBBXZvcmJpcyJCQ1YBAEAAACRzGCpGpXMWhBAaQlAZ4xxCzmvsGUJMEYIcMkxbyyVzkCGkoEKIWyiB0JBVAABAAACHQXgUhIpBCCGEJT1YkoMnPQghhIg5eBSEaUEIIYQQQgghhBBCCCGERTlokoMnQQgdhOMwOAyD5Tj4HIRFOVgQgydB6CCED0K4moOsOQghhCQ1SFCDBjnoHITCLCiKgsQwuBaEBDUojILkMMjUgwtCiJqDSTX4GoRnQXgWhGlBCCGEJEFIkIMGQcgYhEZBWJKDBjm4FITLQagahCo5CB+EIDRkFQCQAACgoiiKoigKEBqyCgDIAAAQQFEUx3EcyZEcybEcCwgNWQUAAAEACAAAoEiKpEiO5EiSJFmSJVmSJVmS5omqLMuyLMuyLMsyEBqyCgBIAABQUQxFcRQHCA1ZBQBkAAAIoDiKpViKpWiK54iOCISGrAIAgAAABAAAEDRDUzxHlETPVFXXtm3btm3btm3btm3btm1blmUZCA1ZBQBAAAAQ0mlmqQaIMAMZBkJDVgEACAAAgBGKMMSA0JBVAABAAACAGEoOogmtOd+c46BZDppKsTkdnEi1eZKbirk555xzzsnmnDHOOeecopxZDJoJrTnnnMSgWQqaCa0555wnsXnQmiqtOeeccc7pYJwRxjnnnCateZCajbU555wFrWmOmkuxOeecSLl5UptLtTnnnHPOOeecc84555zqxekcnBPOOeecqL25lpvQxTnnnE/G6d6cEM4555xzzjnnnHPOOeecIDRkFQAABABAEIaNYdwpCNLnaCBGEWIaMulB9+gwCRqDnELq0ehopJQ6CCWVcVJKJwgNWQUAAAIAQAghhRRSSCGFFFJIIYUUYoghhhhyyimnoIJKKqmooowyyyyzzDLLLLPMOuyssw47DDHEEEMrrcRSU2011lhr7jnnmoO0VlprrbVSSimllFIKQkNWAQAgAAAEQgYZZJBRSCGFFGKIKaeccgoqqIDQkFUAACAAgAAAAABP8hzRER3RER3RER3RER3R8RzPESVREiVREi3TMjXTU0VVdWXXlnVZt31b2IVd933d933d+HVhWJZlWZZlWZZlWZZlWZZlWZYgNGQVAAACAAAghBBCSCGFFFJIKcYYc8w56CSUEAgNWQUAAAIACAAAAHAUR3EcyZEcSbIkS9IkzdIsT/M0TxM9URRF0zRV0RVdUTdtUTZl0zVdUzZdVVZtV5ZtW7Z125dl2/d93/d93/d93/d93/d9XQdCQ1YBABIAADqSIymSIimS4ziOJElAaMgqAEAGAEAAAIriKI7jOJIkSZIlaZJneZaomZrpmZ4qqkBoyCoAABAAQAAAAAAAAIqmeIqpeIqoeI7oiJJomZaoqZoryqbsuq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq4LhIasAgAkAAB0JEdyJEdSJEVSJEdygNCQVQCADACAAAAcwzEkRXIsy9I0T/M0TxM90RM901NFV3SB0JBVAAAgAIAAAAAAAAAMybAUy9EcTRIl1VItVVMt1VJF1VNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVN0zRNEwgNWQkAAAEA0FpzzK2XjkHorJfIKKSg10455qTXzCiCnOcQMWOYx1IxQwzGlkGElAVCQ1YEAFEAAIAxyDHEHHLOSeokRc45Kh2lxjlHqaPUUUqxplo7SqW2VGvjnKPUUcoopVpLqx2lVGuqsQAAgAAHAIAAC6HQkBUBQBQAAIEMUgophZRizinnkFLKOeYcYoo5p5xjzjkonZTKOSedkxIppZxjzinnnJTOSeack9JJKAAAIMABACDAQig0ZEUAECcA4HAcTZM0TRQlTRNFTxRd1xNF1ZU0zTQ1UVRVTRRN1VRVWRZNVZYlTTNNTRRVUxNFVRVVU5ZNVbVlzzRt2VRV3RZV1bZlW/Z9V5Z13TNN2RZV1bZNVbV1V5Z1XbZt3Zc0zTQ1UVRVTRRV11RV2zZV1bY1UXRdUVVlWVRVWXZdWddVV9Z9TRRV1VNN2RVVVZZV2dVlVZZ1X3RV3VZd2ddVWdZ929aFX9Z9wqiqum7Krq6rsqz7si77uu3rlEnTTFMTRVXVRFFVTVe1bVN1bVsTRdcVVdWWRVN1ZVWWfV91ZdnXRNF1RVWVZVFVZVmVZV13ZVe3RVXVbVV2fd90XV2XdV1YZlv3hdN1dV2VZd9XZVn3ZV3H1nXf90zTtk3X1XXTVXXf1nXlmW3b+EVV1XVVloVflWXf14XheW7dF55RVXXdlF1fV2VZF25fN9q+bjyvbWPbPrKvIwxHvrAsXds2ur5NmHXd6BtD4TeGNNO0bdNVdd10XV+Xdd1o67pQVFVdV2XZ91VX9n1b94Xh9n3fGFXX91VZFobVlp1h932l7guVVbaF39Z155htXVh+4+j8vjJ0dVto67qxzL6uPLtxdIY+AgAABhwAAAJMKAOFhqwIAOIEABiEnENMQYgUgxBCSCmEkFLEGITMOSkZc1JCKamFUlKLGIOQOSYlc05KKKGlUEpLoYTWQimxhVJabK3VmlqLNYTSWiiltVBKi6mlGltrNUaMQcick5I5J6WU0loopbXMOSqdg5Q6CCmllFosKcVYOSclg45KByGlkkpMJaUYQyqxlZRiLCnF2FpsucWYcyilxZJKbCWlWFtMObYYc44Yg5A5JyVzTkoopbVSUmuVc1I6CCllDkoqKcVYSkoxc05KByGlDkJKJaUYU0qxhVJiKynVWEpqscWYc0sx1lBSiyWlGEtKMbYYc26x5dZBaC2kEmMoJcYWY66ttRpDKbGVlGIsKdUWY629xZhzKCXGkkqNJaVYW425xhhzTrHlmlqsucXYa2259Zpz0Km1WlNMubYYc465BVlz7r2D0FoopcVQSoyttVpbjDmHUmIrKdVYSoq1xZhza7H2UEqMJaVYS0o1thhrjjX2mlqrtcWYa2qx5ppz7zHm2FNrNbcYa06x5Vpz7r3m1mMBAAADDgAAASaUgUJDVgIAUQAABCFKMQahQYgx56Q0CDHmnJSKMecgpFIx5hyEUjLnIJSSUuYchFJSCqWkklJroZRSUmqtAACAAgcAgAAbNCUWByg0ZCUAkAoAYHAcy/I8UTRV2XYsyfNE0TRV1bYdy/I8UTRNVbVty/NE0TRV1XV13fI8UTRVVXVdXfdEUTVV1XVlWfc9UTRVVXVdWfZ901RV1XVlWbaFXzRVV3VdWZZl31hd1XVlWbZ1WxhW1XVdWZZtWzeGW9d13feFYTk6t27ruu/7wvE7xwAA8AQHAKACG1ZHOCkaCyw0ZCUAkAEAQBiDkEFIIYMQUkghpRBSSgkAABhwAAAIMKEMFBqyEgCIAgAACJFSSimNlFJKKaWRUkoppZQSQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQggFAPhPOAD4P9igKbE4QKEhKwGAcAAAwBilmHIMOgkpNYw5BqGUlFJqrWGMMQilpNRaS5VzEEpJqbXYYqycg1BSSq3FGmMHIaXWWqyx1po7CCmlFmusOdgcSmktxlhzzr33kFJrMdZac++9l9ZirDXn3IMQwrQUY6659uB77ym2WmvNPfgghFCx1Vpz8EEIIYSLMffcg/A9CCFcjDnnHoTwwQdhAAB3gwMARIKNM6wknRWOBhcashIACAkAIBBiijHnnIMQQgiRUow55xyEEEIoJVKKMeecgw5CCCVkjDnnHIQQQiillIwx55yDEEIJpZSSOecchBBCKKWUUjLnoIMQQgmllFJK5xyEEEIIpZRSSumggxBCCaWUUkopIYQQQgmllFJKKSWEEEIJpZRSSimlhBBKKKWUUkoppZQQQimllFJKKaWUEkIopZRSSimllJJCKaWUUkoppZRSUiillFJKKaWUUkoJpZRSSimllJRSSQUAABw4AAAEGEEnGVUWYaMJFx6AQkNWAgBAAAAUxFZTiZ1BzDFnqSEIMaipQkophjFDyiCmKVMKIYUhc4ohAqHFVkvFAAAAEAQACAgJADBAUDADAAwOED4HQSdAcLQBAAhCZIZINCwEhweVABExFQAkJijkAkCFxUXaxQV0GeCCLu46EEIQghDE4gAKSMDBCTc88YYn3OAEnaJSBwEAAAAAcAAADwAAxwUQEdEcRobGBkeHxwdISAAAAAAAyADABwDAIQJERDSHkaGxwdHh8QESEgAAAAAAAAAAAAQEBAAAAAAAAgAAAAQET2dnUwAAQFoAAAAAAAA2AFl3AgAAAO4GcXMfH52kmJeRnZyblpygqL+4uyAhICIiKS8v1cHHyMbJxnzIwbS71BAAYB5su0tqpyt35avRfTSMarWa+MyruQA6lvzc9m8jAICeJqYXSkIEAIAqDGyOr890gkb79ctCp0hdoV/56byMdprmVQQ0vlVECPuu+ZMW2bWhfmRXsUWxpuvRcHtzXoWtuH/LMOzt4bcRp+IdTOUE8ykOhcvs9RD7AgcLURlVsK9KkZ0HHJhzH4FZxf5BTIkQkWM0GOrH+NeC7pPmd859hULxmrxR76WySoYhfYaZUrvUA5wAPpb82vZv4QCA37OmGaMYIgAwvZGpvs8HMjkO0Pu4DnOIc/csxKXLsKxASHLFu5vYI8QJKhJKKvqSLkkbS6fiaRTv8SRXPjaYljFdVW5DuK0x8WPUpo/fLnZoo8Oet28SdYoAnLZsri2zIi18QswXEj6piNOWt2695Tc8he5V2SONdkqgFa4Lst+itvQq1vbG37569/0IJgMD0shmQ31Od/BWKA8+lvy4tG8jAIASY9rGOCEjGACEYrbReN2I72EwsfPtfKvsSb+c0nIj2wyjuiM/yCzJpU89NQVmDldvhf+07IgHdfYymtX3BleJY4hoNZ1WqgyCpb7YPdXlFYkQkSn8bilJddlvTsTbIklyN+LMXn0kl2KpYNkwSMqjaMDdPhxbDFvKkHH3+qzisGfETUGQiF0aDfe9CEEHDx6W/Dzbu3AAwM8wQyoJEQEAflrWKe96Xa2coLm+pvSTykZMDqrgbVs9Sh4Iy8OQsoE50iATTSpDE201G7fhve6tB22mc/Zf3O4WlNSqhIwvHw3DMGv5um4XV1nKmMrRRBmTW5GU7qP8xBSLYnKKb/UffmOFl5HWvkBro0kI+xVEBDM232VsC2bRLh9/gWPzZDrSAV1OUgc+lvy49G8jAABi9LxInRARwfBfGy/qvXUXG6dug0lfU7FkW6fv9omHkfQbN6sf2eWzrb+AIsWXvwaZHaJDw+t+nbGXIsdo7dfaUmVSoj15UV1GUe2Q+yvf/qhco/drHLFJV9not4rm8eBRwyN9ThdkbghiVzTyudvMuVZc0AQX0vesNjlPGQqdq3U1HzrWJQALPpb8vI4fcADAz0zbixIzggH9Um5hI9mO84o7h5cD5wsLXDcdTXDRl04/xGKjpqwotvg3+ZwP8rdHQiI+2CfUBinPGxuDiGN3hKhwaOzmt+ae9x73176TpkaXpg+TUGjHOY2nX2XkXZWnbAOiHMklo9nIRC0JT6WmhrhGiG+9PHsDsmaz3Baf7BnEDK3MoBx4aEdJZOyvA+sCNtDBAz6W/Lq2DwQA4IeZqYRiRADw1jXpIybD3pqi1jwqxzmk7Zt4Q8bmkJnd7f1N/tH65tGrZypOujGStXaMh8uKucFZcNumnYGe2eIEkKTBnfwBUFMIaIqGk8J3ic1zBt/FN8w/f2RpxikWfEeqUA5m64NMiRYfs7SiWa2Y7QdBPxR+/sneZ+7Umi4/YVaj9mqxudu+9SbMLDpzTh5aBx6W/Nj2d+EAADkzTYxRyAgA7FZM9whhGHQ22y90H7Xu66fjS4vXGKJMOoPZcCEPXZdDleenaF72u3/ctAqx7uT26OHRGK7lfsAa1uIegxx/Sp9CExlGnJfqtoh6YnbXwr9teE84mzsBPXoJLpXl1/YKWcie6QO3KC7Lunjhna0Rdk0xM+LM1nppGaGx9WCz3aXKKc+spotZCJAA/pV8XqY7OADgZYTGhJSFCAZ0lz6qbjSV43hTJny73vI7zri9fd+grhEyB7t28Ka8KCkyDsMPtyaYrKdLlXFlaqN9s7zbpmRnbLscZ9++X9Fktdq1ReTz1ssDPIKuuame3ZCJPR/Dxjyexj/TnOmsO+1SPFA08TbL2Vz6LaBfpTX8OCBhSTtH7bHJWmXOYBIxw2mAuKcBPpb8vtYPJkAEKSUWahKyQ0RAOzCI7f5V4z2kPWs5VPZ8ksSrNM9JmCloLV1JSKOeMopAw6gFgxFHl/qlenqV24wbMKIeBNnaBGfFyXR0/W27hfm/HWGvH3Shf1hLvFgs2Nju5N3Kd8lZZvN/sF0kKnB2NSEVNltEfexk9sFZjF2pYlfqN3Wa7S9Czc4/on8/mVMyEfRKq3XTgRkS/pV8nuPdcQBg9DAqNJSFCFwB+2LWHtxW67lP9rKeF08OV9N1YKtrta2qx7KESGf6lo53gwsgZV9hZzNQXZ5id5l75MlgmhIQIUCIqFHOk3dfd/TpRfcVW/3kRnRSL4a3+bp8ZDF1KjdqPXniO+mP7FfEqMakMO7f13wbZCLZ4fYMlco+pItFcN7+72fh51EeOVKBn9xR7Ans9eX3AfDIBl6W/DjLQqSBBeAvCaRDsw6bsECdYWgkFESwOdTRSnti/qe4O8dIclL7t6evqTg1vmlujhetlGibKMlnyqVg6mYuszsrcmZq5/J9v2YUH7MWY945EoWE/uJqnKC7w2yOz5M8vmGFkc7aPkNvpKI4Jgkxk7wUlVRtYq0yidFWad8AmYeKYIR1Qlb4NkoLObHOPpvbHZ0Ei2Gluiz6AN8OKa0gKH6pY/R5AD6WPJa0ID0BYPEhkY5hj7R1713ElGKQwawBHzdYlySReeSrfw8+3rn4rqIwXp9BV3oxBUa/t8aj7MHGqNGHOEZBvG6eCemls7W+RU3VDfdWbbp6wxKelJFWkQ7+15LaZQvR+zRZufNzvJ9uBAbldPa9xG5rqEnlBBa3j6jkCThiERcNQ/jUaZJ2jd35cqq+B6XQSZI6lboj46VnZeCPoSaVcTkQa77+XtkVS70KNBsnDwfws64ZoxEUBi5wRQABHobcl7RQBzWxho+FXrZrMa85FtQgxjB60ckJwVLXtt6f1pb/+rN4+HeJke+0e+n6PyW9k9Ph0F5w1qjeR/BFu2deKzBrfLeQXdIbYV+ZzRFlYVNUt/x0q+ydMxw+YbqqmJMKtFV25CCOrORdseCJWNRpJP5wJOu2X0Yvpo//Hq1ke4vsvssIjtFxRLtHZBohzZx996cxXnVkxCMDSmxWaPGNjJyo5ky0rD7OomEIx8ZyhuGyFDdIOjaWPC/xiwjQYSTlW9+6zqOO+67rytKA3m2xG+jF2ZxBOwYRbMnXr+dcanfb1teZ5z/xEGf48VnPW9qO5gxuDzBTJOjWCu/paYZxnjMzuJAYI+2PkCPDqRK+z9i5fYqlESNAVobDBpcffrKurMp9ebX28Ye799u2PaLVP+i1ivMnllAmt0eG2oo5Erfj0ZLgjj0Ej7WMALxws78caquiIH+S2/Qz/V7Xm9kknD9Zw3uvoLwbUwuD0hAPJACcxEie6w+ACAAUgA/mtYV0cCb9hcXbczduu9xyM+m9NpREDZd+AAgBrAB+6l6vOqaIXF/LLFHB6o5+zkg+t68IFpzCIJkXHwARACgABnZ3eYgQqH5iMWWaFwxyQv7GheWynEQNd/0AUACAXoDH9UVKKc2KVyyOVO5RG5wicr/7JPZ9eJREYkuwB4AIAPQC3OmlWJ3qR93F2Yb63xGX0VZWBsHrmgCURju9ovefmIEaUAYApCah13I96Z4SbtdfYU32ZohPqcNaHvzBj4+sAaTEFqNc5K7ay81AvTZRBeDYM83Ib/0wSSOeG838AN7e/AkFZfZeI+41dmWS5PgEnMZavfVjgJspSXArNjDGAASATYDvM4JVkntRytt32qD47fGw3rAovkmGNx8DGQA6ZjQlnebS7HTJ/xZNulI9rwAAoQYWyMz0GugyCuwakGkTkuTfS6fPZBnt9WTYM+eqT/WetH6Gxb85MExXZo82kplbA8q9tAJ/6LDJ9nPY5CjCA3miI75D5S1bvSTaunZY1U6pEZ7AAocQlWlLVA1v8reBt4+ZmzMkttP61cPDwCOFHfPo3Q1FlNmWwlrM/eZtnEX91suWnrwYcuyY+z8X962MsXj677eQu7Vt63u1HKyWePMASyS6rBa/1VRm0lQDh7xvxWnhBsWt8vMxy/uK6SuttwVedhQGo2pfd/ngjtzm/R3YufURQs+YRoYyC2x/2qrP+f2uu9bllBv5Rum/HL1ch96KV7my3aKrb7pdpxfVPtyQJTD35y979rv7f0QDn7R65XHcdjtDdKhajvKt3766kZ1tVDg6vvTxz4cH/zSXb4NITK51k7x6CY/kjqtG5OBOmkTa+325m68J2tP5CeNkU+mAiccLbZdbRP/XFXVJ6Ha9oLL1cxS4oE6Yvay6nagAY3ruDm0CjGr3qxalPmmQe1sAfvYjjQpCTMKnjPXHz2sgbR7BJhAit8mMSY6SJFDePynCPe+ZDpmpqXYGnaHnbtt+rWfKowc4HF5rMT3yoJ2jNofM54pLH2dNKg8HxJSSHiWI1h9i03GDn/ydDM/PH8QYiCOY/1D930HcezvYI0ul8npXAXIosQMFlBlHZITxDv2PT8qTiIz4Owr2d5zu6KeKvZhzsOjWEtf++C5M/THdPN10k7tCUNlsnwd8aDTj36Niwz9bRzoIuj9lMeJuon221W3J/3vcAH4WDGQAxizSh24yz/wI8IzaSIn6SNABGZUxDcsSqEnTeMbS2P7km//s4hVGEJ/eMiE0prZp4KvzN2Q6xqMI3RXqTlnJByNwXvbarmoidZYON4ye/qjcpkLf+cRKyuOTqd+f9LfMMGQ/KgJZZKqEMFmwnDyp2NrEzbRkAa53lYg2E3PioqP1iEslOLgTC5/fN4QmMZ0ZORxqAh2v/m/zXtgmJml7kmXFouMeRo/8ye+6tZvDgk9T7Yev631hvkdylepHw9o7yyEA3pYMCR66qQpAW8D9OsTYKI0Q1tEkm4DMTJMmQhaYeldZ0rBHiDGi8ov4uzNJ+vJJi7ll4SdorkxWKR3nNZC3vJzfVSe8WlVVNQEXNLr8wc46y7Dncs+O/ubtf51KyPA9s2J+L/nVMfdUqyTzlM6MxzxbIH5zDwfdr8R/Ik8Ag3DvMUb0feWwo+rfmq5wjv9GJjsQO4xuiEQuLm4QDpWSmSPCXcFXuEoAvv0B2203Nyrvn4MD7rO3KOtzz6ZKjrB3C3u396UBvkgkJQ9hof3GoACe9hC0095cS0ADHWNGk54kgXGq6xG0x3GXsfvOa5PYw41Cj+GN0wgLu3w7/eKkN6Yv8a+NWqkh5tL92bawGsT1t6fuO0gG1VTe/meSPv7gx2lyVHH/qEEfmMPh2hs931pb1KCkuXsJsBZPXPFwBnstsEG2H/FZcJlq4n4kfvtwn881g2r1N4+0guavyif/IWdd/2DRjevvERF5nJ/KDMRLsWL2P8VbkbVfskO4n+yY3exWbaeYLs599ZVtJeQD/vjETpD6+LF/E1NP230+dNf1+SMFlGlJgNglxRgZCpQaWjPL0ue312VrrjEeUs2zpvWFGF1516+PPf62/r0NPk/e/dEn8br0ZsPqzoOt7UAgq5CzH3ayMLAf6yJpXlpcWOZd+PmPj3m5cD9qy9/xt94XzCUkpl1f/0hoycvkbJXqz//kEYunRiSZHL9eDS9sQVF4xLKZwF6wLv/0TE1Z3QUSlpN5hBh0J4CLEO4MLWi0ZARx5rY/bs6yLjXTz8l5cblbVmUZT2dnUwAAAJQAAAAAAAA2AFl3AwAAAN/K6z5Uy80pKysjKi4rKCsoKScoJi0qJS8mKSwnKCwoKyrJyCwrKyIkIiwoJiktKSgmKicmKCgoKCgoLSsqKigrKisrKi0sLiwqKyoqKiosKCgrKSMoKCIm3rtd0zj9aeT9aU/OJsGxaZvOC0k4Ssk0KYkFBmvWOSqJN+rxeLMfResu/UNq3R/3Rj/OJLFKdFLlebSlPUXyZHbOq1okVxp2braPHiO/BuEKOe5aKC0w74hV/V9+WNs7VnYE1pRNDVa/GLGmZq9m6HeTeYEd/Y3mVAT1qSmgVu5pLnpz3iA8JiHDZqYzVo9o33MT8dUIS1kJbsZKJPfoquOvjDVnvza3tTJ+LtHAeQ+wuFfaR285a+U6yCsHuebK3PRyEt5a7Ru6BAC26sXp2jz1aI/wn+YBxwbKkAoAQA7A9gAQO1lMa2aAtB3KMKBJ0LDfadRBXEaN+XWsVW9kvluq56utkafCBbI0+W9rqlfA1n5IbCf/3JLf6k1cSdiXnFl6txefbjLvO6msDGrjxOMxOd7XpZi2tnTOPGxDvnPbZ3vZIdREqrS376ghLtTD0EtpYgay/vG+0vux8Fq3mfwVOe+ESfLmxqCcDBmo31WfKBE57G1O1Lp+4JUU6ppBRVgbpBXGer5/i4koofh7HEBH/C1aTwXwZN9zwxscA/CQiAAA9wD3BV9jLP2yYih6dlriZIKNtXhLWKp3cjAUbgNUVT0nftVmMmxiDdIxdQlv+PWorbaUZygi+kt6wPcV6lV8K7l3f/9+v18AZOECrvc+gITaSABYBhC/w8zfuv9eslSNmcpxZnkPD2dJBFrz0h/1oYtuFnzfgbKy3v1RTViwgEAAjzMSzCNylcVGF16sI+pdczlOBucBdOFJzVv03qgIG40PSWNNALMZLH5VuC7+QySNZlIlfN//MAPeh/bAoxAAbOVAp3kfgIzgRQcAoAzAyt22bPd/4TPOde+uWPWXN/r6X6NnT3yulZqc78mBB4Rlv/ycFwNwIBVYZOcNAIAtgoXS4W7q1bKsqXNpGoNknl8RIkm/nPTEABh843HMA/K+qyYYizdSJwyxmwAAIRuPwQETOVdJotqdaCFliZ2YvBIBhOckeY03ZapgE4mlFIDiqSf7s9I9hrCtonMvYNGqrKvZewQFnvQbKkowAYRnH/QjwmIAZhpWDeAWgGKU07JpORnniawjmZuKBjCnN5SfM8g7Ag+E40n0EXr31QQP/JPQSA0AfL9US1wiJ8eRdiqxwL2jfCxft2+lFLV6HZTl+nD7Pk6FGjCA1AAAlVRcTBfFNdxb2GiObcuHHNnYnGes8J/iq2zlDH48/1dXu8Fp44WGDLEAAFgLCV+smRankae3DRAREyQact49yQB04SZ0/e6nDWaYGABCAwAvtSq3Al/dX+IwJKlHs5511/Ji6lHZLoxpP+mDsBiAA1gBAFdg6OUezR/qjtRyhl5MlnPK/sv9/fa/H/nZ0/yURWMDAIRnP90P5f3ddByBIjVBC3AAgDRJipZV6zN+sxyK4KHTR1NfqkfiE5ZHCWRjPX/A970XzHAbUAEA3luk/ihdF+/0v9rlO5kRNf/R8NxwuACUab+eP2oMwBEQBOZRAMCUgNRazUdoBdxsttzoleoXKaJ6DJ/IOViwgd8j7Z5LAIznkf8HeT9XJiPwKoEUAGBmJf6KyDlKRaj2jrvHt/LRmj2NrJuqhOVMeXJzr88kD9YAQGrbbH72WW+JrnaWAhMDcTepes+tvja91tL/aQCE6WT6oXBiAM4TSAMAW2Jh+ZLob3zWUztEX3XFQZhjcK310MTZpjff/KAVAIRlP8wXCbtimsmVqAwoARCab5ciMs0M2skIdMjGotZvFdqkoj9gAnTjIHjT3lt+oOtAAHMDAKQ3felRGkJSZ+rUuV8ioEvkbsX38Kq6TACEZz/XH4TFAFSGhVUAgKdA4n2B1cqMMnzi+FCNbD1zXVepTD+d9sejiN5lBYTj+vIX8f6oHszwvwAVACDpqvV9xc0HHqxWWPpzXr4qZ8t66URDHwCM5Wx6sfe3KshGDVgTpP8l8dpB2Nnyz3ZIcFbevMj1auFI9Sr5d5swZhoAhGk/3GPD7uezBSeL22FRGkBbscpXEUkziQhVQgsbJaaF+kryMQ59zKYGOkq28bbd26jf/JxVn2wR6NykAgBki7mOeQG6T5SRmAGusIX3tQHv5mX6WhIRoeU31NxSLX3eg1ee/7Gjd5/JIz3/OO+PvTZPbszUeg7S1uZd3MFO/Dcp4CAFtRsfgsQwGkAgBhLmjr3pW11hjPR2TTr143JDUtgoOcktRk0A6O2wT7Iv/nzh5Y5zdeLRyDYn63TDc7RrG3/k1UKc9/zEp3tzXl2j97atx74CbGR5W0grUzR5si15aTsQuSFP5EVbDfDiVf0+UQkANtp1+mieNq3zN3/lkkNK0odUAIDSYiQNkOmxiRDBAW5Cf7XbCd43y8j8D1prrTXRPuaR8ZK/aK822dvNb46OFM+Tv19v/3EjyON6cG9lnesX1gVrqvtkhq3THUNWz7zf3fUuANOpaDSwZtdXX9dZUSA1FQjVyyMtaGGhJFeR6AsNAMDMnPRjhtBXz3wh4RrKp2/5ve8cgE1+RDN5HABYsy/l053tpuc0VlhrAEEyzOZgqgBY0ndB6mdMQbmhgbNzn/2Fo5pqDAA8USa2le6tJ4Cu6zpAKUjL0v7/7/6lp245Uzfy1Zzc9v+6E5OO/7c9h/jXBVxdPTX8TV2dYCMYDS0Al0/+Q2pJ+9yf5ijgfaMq1QNp45PPQ9Mfpga3SABcU5GWue/VtATMWxNoAlhL66kkcW93a6JfMDpy29dq2sQoa866ZFpU1uUSZN9MyvwfAJAAAB5A0S2ZturkiF7gr2Um4piNu/u/bya3AXznSH2i/wEACgAwJXD10oTotAPgwYnGDePqVWbsJcTGvyUxAWzjiPOv8oq7sho9AQARAPiS6IdcpeQzDzDyKiTu9nUXwVp050RzMIkBdD0RUAIAvADCS/sMHrrtJWdos8Zcxd0l1pQCRIr4n9rq79/CA5TpZH2i9ua7YS3GbCkDAKka17Y05t1DxC0EaqovzQvqgYT1Ro9sKDF05wh/oudN/IcGPy6AFABgDYMWF4tf9WbR2OK9CYbVVl7oQETgAYzlTH5i/X48kRb0BNACsF5sR1xTeri/So+C6pFLy9SQfFde+aqvcWEShOmRz4k/jgFswQIyI4EEAPQGIH4EARfTgnOnj4rQ0ukQISejzhPLL5FqUasBdOUEfaLm/Wukg2ArjoQWAPDmElZpturaZAQGkYOrGBytW4nb9/bH2AB0a7t6i9DnbgmCXAlJAYDzSOA4UyGMNRlSWl7V2LBqzzPte9Ouf4QDhOtm+y3zijeR4ACUAwDs26OVr8d+fOkdSJPXXjjzzQz99GaihwR0aQ/m2+addQPYXYk1AGDMEpJlkdr9+D/VDII//GnHi/OyHMXGcrUrLhJ07eR5MPXif5CwuztDDQDU2uOTw31d1sRSOFTOpgkJWuzY9UZwhQFs6YH1W/MqfpkanAO2AABdkhL9wOo90hExxstt5LsKg7S7gaNoAITpxDgR4j7epwXlAYC/UzEmKbdfIz/sJ+ZS+n9qCLGmxRpCYJNEFxtk60HoDJmEXfyDxkYywyoAwHK9etzMe+Ptg4ESiN83lJ6n1MzOZRMHZGU/6zfN+3oJAeoSqAawVmnabghpM2b5tUcyiGbuNKot77YzapKnAHzpoH20vb4zpAa9gPIApr/I984uax5n23qMen7dqvK0gChrNNg5mQJs5/Hot/MVf4SGjDAAKgCXJW1/by9mcvQowtDz8VeF33O3fu/pLPAAfOPid/m+dxyrA6gGAOjrsXxH0BXzf+H2hO4T2PeSio0FT+NnmZOXPWzn9VEpfzG9lBD0sVi5IgEA4NQwha+Fs2Kfa2vf2sWVlFK199/WWeTrI7oFAVzf8ZKVmbuprpToH6mjzIYmADB/jYnifxJFvPcsKTs534ow7q737QuoBgBsZS/OG9hZt2oNMgGAVrLeVfr99/VU7LZEkUf6etBmreW1vC3bE60ddeZMY+/SWf5VfCuapGI5ATQBrJFq+ereZ3v9a+xQP78tpenfWplDzyI/ow5c4eJ3lK+aORrG3T4cgCABAHazIxbrnfY4UFRRASe/+nX6bvGH7sAGfOXod/HdLo5s2EMdgBoASH01LzlT4krMlQ6wuv/eLllGxen+l7rv0uAZAFzjm8Waf8WNDewNXQLGSKAAgJ0tKVunhZ3kOMOasVSdPFUWnz179ADYBkzhqP8WjQH2L4o0AFEAHgHJFrlq2ax6rOYQh0m5Mc+s13jNl+/b0ZYQwAN8aR/eYe/2Cwd0iE1gbIIEAPD4LeGMJdYejLAsPRHpjLAVsebVwi812zgDVF/7Vwl/055kg1f0JACsExjAbJaQ2eqLu56dbUcjOk1flFOX/i3tjk0ATF8vfti7v+gY0Lcndy/AdA02AQwtlkH9j7IehZ7NumubUkXVGM37hUgznSgAfGc/ztG4mzKSoMMmZLAXAABs6l+i2d6z4nImamakxUYqrPd1yk2xRLYnMgZcX7/yGe8qTmIGZ6ttw2UlFADw/b/tYL7vp90YEEyPzja7nAWE55e97vmyqOoAVOPMcwbsGwP0nTchIA0APIBrwIwgCh9HpjSyIlA7XL9uvRbbw1MuVj6ACEp85QE7y7+byWhwMGcguSIBAKDtXs3/xjk1Y6P1ASgeVq6ffwRyVhUW2wFUYR/+wfRVOYmF/cjckDyA7/beHEub5r87DlCuu2ZKV9dn4Q3H/2L38jUAZOPm/y3d78xI+O5+BawKAND/Sw2bm8/5/1EunlfyLrIWUzniRSmPqwgQfOdx01G+m8locMoOQA0AjOWkyd/qW4/6m3aOG801uwH4Zkc9f7U/EYQCVN9B5Au+Kq/igee9PSA1AHBmmzQ0XZMiMa4juB1ebwJJ3zbL3+bgDdZNXOOm72By/85s8PneFoAWgJ+01LI78zDexT6uN7wXoZQb7Znvmy6gRSUAfOfxyMvvppyT5RgcBDcjwQDWPpZvZvx9tx2JrquLuNYIEjWNonxPecFsxwVk4UH80+/klQLcZhMlAM79bPCtN9uSQ5Upyzqj57jZq0uN+jQrRu8NXOEjKunfrw8L3jjxnCdQCgAEM0cj8uxhpxo6V+WrOWkmW9SFyyd3GHTlcc7h98uj9eLAEqw3A3gAoP3hvDNXCMdNVcNfISpOGRA9uhSQYJeOZABEW7+Yh/TeNAYbDKKEHQAAZq59w9/c9fujCsy3uamtA8u10QuHfepcAFThXv/uMYCZLgGFAEABcDXWXXngsW7DzIqQBdmKKjF7Cs8MbOczxPUYwKZugucACACUAN9Np5SW4ezuXDrfiqGsqEsA8BWeUDTqAWzj08VRv+/vJoPmK1DcAIBvLm69W9Li9GoI/u4F8/r4AACnCzR6NwFc3+eME3S/qu4Ey+eAQgAg/VlSrNSyoJmCPbbJKBF2dzoJdOdzxv33V7bpGm3rUAACAPmoZX1/Esb5V+8lgDyK5fv/2muZ3wBPZ2dTAADA0gAAAAAAADYAWXcEAAAAcJP0QlAkJiYqJSUoKCQoKCkkJyonIykqKygtKiQtKyonKyopJConKyUtLSsrKSgqKyUqKisjKSkqJiQrLCIsKicmJikoKCMnJyUkKSwrt6u0r8PJyWzn48dJ9qYqhV6aKwDZHAAkAEBJGxUMv1ur7M/2AaDw9HvN2Uzd59RRv7/VD40lC0gOALBcbZxda7gEY2qNFl2/Ty2Gz1uMoykAXOMLh+7HAGD6KgABgAfQl9tunDQbtbQozmc1QGoeLE5vz85BUQBU573i4hgAMiiwSQAA/ABUbtIjkXYNRDnZkVeKjn7ZgTWR428/72PrQAFU4efUK7/vzUsnM18BBQsAALMyVNeM1g22YbHTJeiLAIvO0c0BVOHTd+TFALrjAQhwAKAAEH+mDf7sBAc8bLYCTvPiJoMIN7JsAFzlgn/bGABdB6wcAKAG1KmfTPzu7kMpZjQqEWBY/ffwiaIBuDSmAwF045PWSfi+b5NBMArA2ABgMwAAkNaqlhs5dHqXiutt7kCZAyQK5mQmVN03xPt8v9BJkmwBKDcAIFmDqyfMxVBDnC2f6bkAz1+yGFQCXOPzVpCPAahTAeUAAC8G9PNfPhOk+5KfiWVHEBRbc2l+DfDgHs0fBFzneueyMYBmBKxgAQDwDqgrbwSJnvIFOmLzs3LI+M3NPx4uDPCJSCtM4efh6vx9b95ZJw9fBQDcC3AAgD77lrlYaNerya02o0Ojsr8EbC2bAEzfN0T1fgxAHzNAIQBQkID5JR3wpN4rBjiRSqK+FxfB/kPjBWzlkwjj9yOyG9gEAND/dtd1Sea2+eBHm9yqAPeE3Wgzv9MEKZ9uAVzlo+roxwBq6gRkEnADAIoEOIukI/HwGKPS5SnJJyeaKhzqRZhnU+pgHUTdI4f270fuLzoZ0f9ISAgAeItnqEHcWmOlTct2rmlqFSXe/KhJHVxhJ88x5vvfUgm23g4AEAIAZzNJjykVU0fpT2Es5q16twUBXOU96lYMADVKAwA1oM5p4mC5cL66JLM2ShaB53v4u1Z0EJDlxEpmHAVk4yNmjr//JdI2kW4CFdIAAEi/1HX+mTJ4DxC1SysngFob2zg+tU4HowA83ZfEY8QA3g9bwCoAvhsQ031tF/1/6oVWqi4LqTr5rOpmhTpjJsEuRAoAXN22Zfx+PQRQEsD3W1q63jD1y+d+2+oX7GuXMk0957dHQ/lkue3wGnzhZs+/fZyTBsy4b6ABPJKb9DfiO9LQoT7NH/nw3r53sdazNuN91K1Mfl4VAGThe+Ha/82TT+rkVepMZAKoVx53geWkEket9Xt0Da0R/kQOtdZqHU5UA1TfQbnYv7vMm+DjpAbQAIBKUHVl/m3eRmHTvz5DjZeQTFsOCExbUpT8S+5rHANWhAVkI0FDNwCAHOvHku28f8nxp3E1FtBST0wLsMv/zTknlnRjH8vnv9svalCHOGAtAGCd+/ZwOnnbnmzYuZbNl4eiAGL3ufk4GXzfLgBM4ZtFP+BeFVmAP9G5WDUA0Pp6DVsj5c2swxJ/dbfxqjEAHJrmrS2ehAJE3RuG+L+3muMBxaQBqgFMkzUqlnueDI0q4PXMNG1YwDS/iIJvJQBU3QWKznLI/ZFK6J9yNiA1gIuGVTuBqwvdWHBvjc8JlcKS9GxNOrlPRG0AbGGf4lf7ZNUARi9IACBN7Vmz2Zpi8cbV/OO110gj3scnqj9+r5pNQ5EEVF+P+KL077vCCXjjQCM1AFDfESVG5JitzJntnov3o6SrGvKH4K7rcZBMXY9y5d9/v9AH+FhaABkAYF29WZAZLGtLwZyYtAf+1JSjsghU30mbY2rvL4bJhDEzJ1YEcN7YE26Jsd+M4kr+R2020FC0MP4+3Fa1GQV04aJ6Qe/OW4GGdsCqAYD16//v31AJn/FEgT80xS2gQJInbiknJQJc4VuB97uTG1PArx9906QGAPIZv8iTmddqaY4AkO9e4Kpr6Bnl1MNBX/4ARF3P+LOq835R7wA/LmUADAB400Ip4gChsPr9+vPbOyg3IddTADzf8eqvaAzgo4gNAFwLoAHsRYBbSX+/1j6FduWS/qU9BKaLuu1t+nxTT3gyHVzj6P6m8QOUBvAE+Lhh1UiiVpe4fV8/5Cd6BAkqv5yCozhZ1gJ41T1p9zMIAGRlr8hfhN3J/Q5wq7GRBtBr/aJurbQTSTpkhcOvp3q2ZzX7bivW2cr7xA4sXauVZ0nFy5MN8JdViKUMAEhnaYWZqXiwicrSUsexN6RehvusY7OTszYATN9J+nFnMgbwx5wWADgDYBEC7gyrma6H649GCaS4NS+yTg3Ctj9e0ABk4eZxGffD2XOCzQNo6+UxTerIgx9447EA77XlqHOBUaZRFe17hUEAXGO/pcO8+togeGHkRgqAJp3H1jTqQXzrTCVA+WbzUie7k++zeTzeC9QDNF+PdcfY3jG5BfhFWqsCAMDpqx3ufhfRrUt1AeSbzf56yWiJteFw4RyJB0RblbGzECbGAD25rQFAQACgANSa/WtDt5X2nVAg+IH7V/UUDgxM3zniTfL+p7FAxX2IJCmAh/Slqyeh26yUofHfbr69Uss3/SYeaL4/KABsYb/QtXdz2sBBL4UABjVjn0vdY+o5EwvQkze+3uxNIqsYf/OP1aUXrQdU4VWBr9O7v2+gIi2UAHiY/bX2+JZbS9xih78/j079vU/teFD7xcQf9zMBRFcf89f27sZY6F9hAQICAOadixf0f9aMp2LoGS2VzAkUFwBE23HzV+R9zhr4HC0ALQBPz3/1hDGEaWPG9amtqz0oeO8dJbkW0VXhGmxjv8gHe5/MB1ATFsgJoACqbdb0pU0Xjb7tH553UYXDkyjl25oX60YNPOO7Rf/dm/7TluDuYYYiAYAkbLEM4rTsuBtA06k1m1M8zMKyfM4bgi4BRF2f+id3sPS20QMAKAAEALxlLQAFcHkta8Zx0ITY3rwCGWZkkgBE33H6kfE+PQFXZTMHUASw4u+Cc89U5ejK/HxZTmcm03BmKABs40H4bdjunKgD2AoA0Pnn6jH5/P//jn+8kQXe9uj/HjO7Y6S2405AfxgAZGU/u4978+kG7P+5Nh1FAYAlB6UafqbsTAng7eD4Ld//eO4BzMnBksvEgABUYY/47xyvfrUHuJ+BAQGAky9QQvi3awwBwN4M2BwN1uomPF+fMl8hYwBTpBbsBLCXAUc75rTY743X9O7CIuSGlq2p5r3uJUuK1o9OYglk4/Z10Tv7cRxpkz0sigIAv6zh68eovuU/fkXy4tf2/K+d4+wIdqPvchB05+zzdcMu3ugEJ/tEJFaAAMDLd602apkHa0+A+Gc2rrcD41pFlQBU4xvmc/zl+ZiR6JFOAhICAEcqacKmW+XsSYTn3f06rcZU13oGPEzfQczXyhhAkiARACgA7mINqVnrsOuTXDYWymXz7zGk39coySMFXOHm+/p+RDZQJADwX9VfQ/Jp/hms344CgEvLKvHOf2GRFPVJMPebWQBcZZ+Y937FJ4u0bTUpAED6pDyOtyzM9bAF8P4qX5hk5X1raX0/qSU7TON71Sf7+dwN5nmLJgQhCQDgM5xdRm9h9XstAHXjUprd533qlScrC1TdSeuT8E118yCJDiAEADhD/Dor6GH/UAhysRO8UwjonTwFRN0Z0wnM+7M6wRrdkDyAJal3zheTIBfH8lXyRNFMZ7QrzpkTByQAZGM/yxMedj9+DqAJkBQAIEZPWxr6kLla/5QqoClwzx8Zj3zFzRUKXOPpcge7t7cbwRY9nSYhABAkwdxuceG8nCYDOWrBvB0nR2dDD1Tfgc3Xijdx8gCyToBgAID2zaayPYpJ7e3V0A8Hv1dHPGOTJEzdGepghN0bkxcW7uMEEBoAWN7No6aZ/ZX9rYTpOwksjbZZI8haubpVXGH1tiNkDJDbMlNRAEtAQhdjHq8uH6qLYxTAtN8Y6j/fM3aqdDdjd4l+GABc46L9tWMMYMkmyBwAAgCIYsBbeyWaY331gPiWa6gjhGERMP/GhzRLs8UAesntWR97MWLapzi6+ouHyFsBAGzfCwBKZrBKQZKIDAZ4lKx0sIjJSfPQRIxLaBJ3S1//Zp8fb5hB12MnvtRaLj81OU2VKsmMx9nVS9NjlkrCyo9P9YfHKoGoEWlRSGg8SvGwkoTDSxx1k/EkALaWiff/fmkZyKG5AByfv36O2q3w7fr3R+83eVQJjHlsNCFBpi9NLny1DXRq/txUkdz6hJLI1+FzuGFy8ASAAmDfX17zQes3fDQAnrq9BC7y4mEoedhU984Eu8hCrFX9mGwwek4ApSeoagOFDgDAjIqFNLvenqdG6lxGdReXtCl1kcJ8BO3MQZkrPy3ogOgzZ63zOR4LYZJhG2gsurGjKGDHepneDTSyvRsq5cm68E3ZYL1qGX2tZs6B2owcsbrdEf95YtLtZXWfSsW5Aj7YxGOwAYA+/8z+t9KiDXReSOodqkSURzKnNj4HSYC9rz3NFQHTDEMAnprdbRq5/ceeYtvUT74LjLZLKVY73bptibFaTRQ4A4DHmC5d4stGorZD/eO96Sv21/z/pWDlQHVP4TnF2HHUu3vW5vfSHce5fe33+/8jLWJ0B2SGqmkvNDOH3kp8WeJ31aeGfsq/PObKyZIrMaUBJ4QHXb21v7697+mk+cEmSmt+pwK5+dIPOKDCHsh+qFDxVQdtdACzEOSvb+XpO5+lChwR3Of49cbdJALxUO5Rlu9CojcAPpu9ETBi+MdexdJ53da6yp+Ce6Ju5PZTiJqVYKyDHNWqSwQHSQsA+NPv1rXG71ln2mPJTipsnS+vawUYyW7xWgmc4HONHypxvMNoJ/awJvxHa0gGw9Bh6ou7Ns5eLqXWdT9BUDGz+JAMvsWe3IiX6cuJPHEtwqyW5EmP85SsaM8upfWEMy/wxPm7a3h8lXs0e5FSBgH4BrQ6XG+2Bn4EJeqGE1guS26i21w3cBfYAP56PThWfPzVHYS+qtRZvGNbhySOYmOJMdYxWRKDScssSRJ/kw6d5j+qd/PZnmObr+271R0jazIqMx6I1mPx3X1qRaL4L4fHveS+m11h8Pmt152py1sRenSpGbrzUbX8Xxk7vQEwupq5e9UJQQDGtGLIAJx+02mJMZC/n1Vzc80rv/x7JN69unZeQfNno+CUVynyoIrtYAMU/oPkW8LkXfjy5vXH79sVaML1d38n/v/efvr2MB6PB9qoAJWzURNwORssAJ4aPSgo75zrCVKOnvn+6+whzScznY3GBqDHaFRLEoMSM/Tba6r/4tuGP/agTV7yD1GVncO+4W1NQGt671aE7JvDZP5Hj/z2aI+LKT+/460aoZubf1DLL3yvbbN8/29r+p+rVVZXr08zTa3zr6KNeCjO6qyYEK1NahVklzsKLOfjCVguSclLE19z+um/GayxqkD/ymeU/iuV740d8bYP5F8l8vl3gvzG5jYVVJbrPXI0VIueT6KUWkrkS9RdddQkVEgOtyK+46LCCH65Sz4PIcGDjmEJduc8B6tL80z3MhVlYmRQnR75WZYmxt6ctHDy72Pf1rHbWWqt3Xzq6rc8xDFkDZ2VhRfMT1pHsNZep6B5y8HGBMpOyvq3/Hm4P2c4N35nsdaqdYABfne+G7yT8Bw2H//AiYfWhSmcbXitlGh/z6lWeGwthHLS998l+Bv19tpPfvvN0amfVYNeT/VAkwb8Z+fOu8MGa2HILrquwE6TQo6KxKtfHN6fwzoGo8OFSrYmWZIZapu3z1xPJIq7oXeFAU9nZ1MAAMAqAQAAAAAANgBZdwUAAAAst0GxFr/BxcXP0cfIwsm0tbXUxq+vs6qZmJ0ex1OJLPQkGZ9S3zEMzzUyL26S0IM9IICRSkURWAzKWgIh+UNMvpASrjR1M22iuVdLC+zHI2IzWQMz7yymQ7r73OnMBhsnGCFo60ezHycVZG3WHp0YcTNpOOXkb98TQV3lUFEMzGYfvO7GrF/FCCeghG371CLuA7+oQjVyocI1c+1iSEZETV7Wrt6l98H4z1gQ7N5Wv31ilNeR70ANHaE3pKy0DlG5S6nGYrXv0VzxlaodbYGRy4iRUiB1+iq23T7XCwgbmoB2Sa/FKEvmHSx0ZSfaojWg91hMI0kCW/AvJunyu7nLXT55dNWyN8RmpCG6Xw69FIuehdzMPrz5hwjDqix5uegz1srhv2oE4j7I6YO9B3hzUqmdjLErY27vEVh8dyKklzJ2570AA4D4STgFiEP4kZWeM71/MUMhW6xtTWcElInMdZro1UQq1gsb8Ya8F4Pdx2WbVnmPzNMkW69pQFRhGqEhR2bu8913J835xkw+kGBfjUcqfT9fNnD31Tz+1rNgCGIAC+sqg5fA/B5ixTrITEsSDWQqaZckgXLVmEMaTl+M7x5a1p32cYb+I5XOnu4lj0Gg31YUMkilYoapnphSUvZl1epkeF39wUhJrge/1auuKO/noEUmm5o0eQT38QGuK3PtdP+26dQM9LuIAN5KU6+wHp1itpPqGA9FK0pNO83Tw8HZTCDCvCvZrKNM3DSvtxDGuz/tK2GoMi/1xdq+9bmUO/16y9sj0cNk7q6oFB6t3o355GRMGs6WhdztL9GeDR7Wy/NZ8FzgQ7l6KdnjmeSi7I2t6Q2rsTAyPfAoaEugnNsZOXdpZX/7l23bz93/I+YdpUNeX55VJ90Awm5nzpLZA7dK01uoQoxZncXtWb89pmAGaKW9qvRFacq8ndeWdO/TEqAO/Du6To5KM1zYj/BYtWHQRRcB4ZFJUWayEBXC6ZeaZcn9Tp+nxI8zcS6X9TgVDv9WwFWYXFlzYWPsxzTxpFHQfLFYHRWZ5Xt4zKNpmtdf+UZEiz3HumtCRx4vW7aay0JuvsXbUMmAJ/BSVtrs5onInWPMnYTYJRoN3SgVpSiBctxwF99pt/tb31OtVUN6nJj60tCBz5oaV5056skUi/vwD+hOPW5vh5Hdrv78e++LHdZDAT6Pjr/uV3+m6fFvJf4NjYHR5mNnVq1y/NbUbgLMylSCnlaOmLpyypzeuV0zEu6TW+39c3I+P+fdU4zMqr1u7po6P6jWbp9L9ZXbNHnt5XqD/Z5O1WmPLxZlwcL98dsfHvPfNoq+7f7O/VbFEsaS1fRLEVurNEvAcj3qM9IsPsbLkzmIDOaLB5e4Ly8T9BUjhGXNmwmQJY2GJAmUX9hn1xxzMlIz8d2P1ebvY43pdxsjF0JeYT24Q4XL0SsiQi8KzPkmmgpk8h3yX8pelLJHC2JyZNVafjq0QqCy1rzVJqtkG0nradUZtCoPMf6q+Omw9Bo3mkVfKt3XO15LNf6AtZCilBU6q2ZYriv5jazTn+XxfozTatHD4rMwZUf9jjF9juoJ34uKXZ/j/zUn+EiezWkiq3spzGe+N3+ybHFkRWy/lWHfbNr8Fk0es+7DoQE+5suBDGim+KSv7HnfNNCbK2JjFqNaihIoRy2GGHZIZk58kfCfu1+bzo97fHv3XqoJH22lU+EEQ+oe/dI3zYrWvs6ToQKPWXUhxgJzxlRBQhZFeEz2LF9bvBWeCXvJJkEH1pj8rb9i8mwObFRrKDXScWDIpOm7ePNa0d9Jp+lelZUrUov7Wvc3Dvw7N+07VmsObRhW/bpDDdkIaKLrGeShh1Rqq6NZDkmZVb6KojN7mn2D2Mm+FNKiNMInYamx0sy99ONpS+0LvldUEsLkpmMVZG2vp95jj6xryK4jOSbMwEJm1krHMShQ4jL+o8WYmlMLTRaJvXYr+g69YuQB48nxnjqjI2s26WoTAbuauB+e0Nf8XQRHk1kn8USa+RplbFwQCFFBsiqWaor3nNUjKuxhhk/7SkJt+Sx7s6TpiygTtihfbry8xFoc9D6s1WdhrS1ricsUc8BmREi25lvXZVsjgZJYiOrCqaLZ8vGVBmKUVrbkztafsO/H+irCQ8wI1aasOaKQwvsXrHgXJM4mKgGedwSaJbNIehANRjm2vbRzoB40jDgEgJ5NKkPRoEDp4Qmq6Tc1trSbYkT1Dl3iHwVWjays0+skjHyuQlYVzFwVu7ehFnh/ha5VkwhlgnPWQid7d6/1uFkBpHKhZP6tMwitFwOrszTRdexpKVjgBVjo1ZZ5zx8fB+v24hQZNMNSqJ/bhQ+NQzKRJOHP+chyh0pXxCGztwTM7CXEtV4z23K7k8ktO6RwUmUM2x552ow+wvlWE/+ld4AElpbt0xR26ksgBp5mNNrXISvCLx0W8fDJtjuDMmawnUAjZnbXo6IESvPHZZlBqPAVa9o8xjgakVhnVJYywepySUY793+sz34suGxZw99Xkz3RUqsyCuTm1r/9p7pqPfzOCz7FX94yWpKsBO7T39dUEqVisTrx4sam+F6HpGc62m1OenWBpNXaff6maXHc6OGbywcLb0dnw6g61tk2CkyvLEP7gIVkbC7Ducu7rzc6JwLkSjGwAyFfUJvsOxLOr28GJU8hDxxrRWV3hfmt1JtVsLJuAh6GTCVteIH2ADwxz8FGJ8Mc84wA9DQmGISSBBbb0VKPre/zxaDjzOnxesU0ViGoTh63J9WqUDPTRUiEGGpMGfbk3Y+Lw7RI8XRABcGTsiZfa7c/VxyPzbOZH9iA50vFcK2JP7M1C/yRJqISugNUp87idUB75LOySZLbL7vbWvvZ/Ny2IqEU1vfRzC9NZsfaHexgC93ai2CZ/ch6xT19RMcoRG8fj9BKq8vRv69Ib0xsNKauNf6VrFMNskABeIXYINfRsTKzLyMBpCkZWowSg921bxt7EnMwh7lrYglWZI/5oTRm9KqTF9nmgaB5NdVWg47VT7Ew9+40uUrdOcntGc2suCtBVhGfeeQZZA0Pw06vwcjc8vMXquVVdG72L0/c89qLRxSFhaj44djT7/Bmlwh6JW4ervg90EvTOmSryRxmvdnDRP2PvlA1RKPe4Cbirk7st1Tm2O/jmUJ2I0Ru29tbDLupMW+zCwlellzHEmhnEgD2TbBh6946HJlZuh0lKARbelwW/ef/7VyFhGyDev/LVSL19wvsMVEAtS6osCnzx11cf/f0lB8ySSc+T+wouS229rFWCP4Y5vwotn7PbIS11Hu8Y6YjndcaTVPH04nrqYimNFm/hPaQX51iLSrx6tkW44qJHjhfTNyO8UmZ2RfQTxanct1YiSNox74DcPxEUS5ODkdp9KbtzbZeLomEHQAFPeorYsT7obm0oiwAPobcWy00uYmTociuA7pOERt2mJ4yMSoFFkVlSd49JV2CTahfz/bP3tSPvhrtK2trfV1fxNMiEIVJphUYemmqs2a6deONSJ6YyH1uxbbhcblZktxuTxzFxksc5AW5ECcAiLE4Kmoo6XGKcTm5K2KijOK9dREGDXBswU/1z+L/F9E3ihqlekPrjLnCs5V7zzh3cgucm5s+NtbTxsTYWG5uOkhFgTljkbGJ1tOkkAjRSR8ZRUWJyBs9MjfunplcZbpHuZGIjERiMioYRY1FZH2iJhAC2AIelhynErIE6WbOyuz7GZLebuaeYXQZYUYGkyPUcs41/Ge1Vea/3x6Pa3OKNhpTWmEdUqc2nFQXq4bV7sN3MUTj7dXVT1tdyOrqOqsaXWXL6mo7rbzoMSLULruoHeYybrHq6jpttTXp/XJqj1PjMGRtb80oSansNZN7m62uS53VVVW7srtymWBtrbO62gXE+8lKjbclOdezzMCWUiVnInPOZXFZhuLoo8WPXiuLE7wWqqvt/kmMQydpZklHLrVllXlu1tzdlAl+ljz7uDUZpBeEBS+FVh8tNjgC2QEEWZRRVBICbVbdOs2pN9oWFxPOa86sqS0qt167GTXtTRWzWweZKZ6wsoRwxy5SgS1h1c7EtivbydFKFmZoTZtO2UBHjSd3pwWLxUSsoH0IqxLUWqh3rN4s2tR/7B3+y8x9Kk0r2FPqRURH1qmp4Iqmk6+XQw3f/civiJGt1rWK9W7qZ6n1ebuLhIoiMv3vDc2PkDbRDRVpzIwC/pXcjnWHAgD2KcQYMNLGHkMlhU4ItjZJW/pVVd2hLZymtv7eadHfI/nafYasx7HzNZTT9eschteM3GfKLtZ6oeQtMXGXxr+LlCBNNPctEklkwlN3EoGivJXeg9vS7KVwscvur1kDG+Jg5lr4k2+G1m0SmUoDGXQucUidR/I7BIdt4GeDw5KsbUdiNuS9mgh8bu7j7zrW+xyOSztcosqPkTHdWwzS7shS/40Z/XI7Gh6WfFzb3RAAwJvMWK0hgAbQ06V6p0YI3HSuM12/lqeTJY9WuAtCIKezN6TY4WaU1q5Ax/bO7VLRqxeby8vbx+EsXBVf4XY+EuWZ/YcPhcVM1vndzhJcJBtso7blZwdSsYrCBifH78z7D4cmM9wLPDDVrHeBFTFpBZ/BHk7Ot9Pajw++u2Oyir+Bhzhf4JKs5fbCbhHxDmOrnx+t9wnKBNcRC8SGMr8L6T+ayUOvQF+z3wAWPpb8uLRvpQAARvYYM7IgI5hIaK7FPlK/92NoDqXRml7jr6oz3D3LWI6dbRO+TdkQMzSvCqtFaT8/L70xDkKiYnElJU0Kt7IH6IqpWlsPdROO1OrQIVSXzf72sY/B9Xr6AVIimFtTL5sOFkfbRT9IhyqNPCPvSTyMVvq+QVOZHH04LRXZOSium5h9iY34CDFmq/8Ix6a2RWBpnqE4bQ25R0RLBBVGuIMkgQb+lfzcljcmAICSmQojixHBAJijjssufZXfAhOcc4rie2bul/royvkJV8YFF3gclLdTu65tkbagfNZjQlB7E8DMsBMb8WAzdgwSx4cVrvUlkh36f514Jia31JPZvY2TQGIeb++dgfpY2k0JzYfwHq9dPjDa3OjLKnLl7Iy8A/bsnm3s/I+yhWwyLOirIma064mHHf4ExhOl6QD+lfw42z1wAICcWaIxBDEjgPcVIupTNYt6YW6+vhLVCwg/R8YUjSgWM1R7+jA0XPJloHCaGCKHapngeJ7cV5tegForTHqWBR9yoJaz2KNYraHD2uVgJ4kXGVkRc2EnJOF6m0rtJeeo7TqzkTMXjyfbXcVQw2W7QEpdjtJg/luWe04t40TYUpTK9jfhXllLokQvfJEs9f6BBz6W/Nz2X+AAgF/H9EJJEBEMOnJ6iwbFnR3WrX18cfK+H9aPS3DOsbJYNY54zsQ31N2KrPKHOzHRgLEI08ppGAm4Ed4Gw6zjGyvA/rZyYD27Mt0xk84KKagZljwxI+KnMFdkTVbnVWmr0+3jVlZuoyolTXbjlafOkUNWv15v+xFnNqlsnNAqBrPSRH9k32xQI4vpukqD7T8RHfAd0AFPZ2dTAARORwEAAAAAADYAWXcGAAAApBdzsAinm46Yk5OYAT6W/NyO38IBAfCzx/QUJUYACIVqzr8/K2WvJf6jo37urTM968Em+CFpY2+3VWv9VE5j4wglWHlMrjhPihnIwuXnqm4xs0pr6XWviLuN/fEeuTs7hXZtlRQHGJCLvHJsUkiyTLQuN+tUHIojZrR7M7Tt7w1/N9JXoSz0VgPDTdxa1kTaYpphI5XO3PlOL39fcOu3v1T89o63T65kaP516wVRhE5rmK8APpb82rZvwwEAPzOapLKECADd+hdN+j3vbrfzWa/3YOWcU304n/J0COxLPuswDqYXk9VNe/AxcfTG9y6FuQ21H5kuFt0ThnXKxgz6x4puFBcLRXG9zhyzSGeG2Tuj/lGtdudZHgbQc7orRWqva1qRG9/4Nmn0Y2WKu1Qqxd5gmTBiwTT6+6+/A/wB9l8vE0xeESUWLYSmQZcSBRoelnxtx3fDAQCTJowSZUYEAP57NNxwKf/fDEHfHGcOvQNfjsSQ169QLqMhsb2CuCcXWyYy56hQySfFJAE7MJJ+MjU86F2aC0w+i6zENBFQeUaf/60utf6aV+PWXSHqO19rk7VIU3r7xRGym5fHD9YSRuAN/pWBmZRok9HOrWIj5CDmSrPK2MzZZoOA1tAAPpb8urYPBADgZabLCB1kBIMsklzarDDRKQ6lJRXmLnlAXGt6434GgcbEJ2mG/pjsDL2M8qqsH/YA2HZh2bvVho0WeDyP+13cqFiJsNayesN8eWmBsusjeHs7zgP7ljKmYx6jqmVx0MPv2c0vFRy5xcnh862ynYDths9OcBLr1tx2bGL8I9ZBrcc3UJyXrnExd0VCn10BCwAelvzYtncRAIDJaGIYZEZEAMBZ748n4lvNCaXN0HmdL0/x9beCRtqnIHq7vLBRpc9ap4s/08kMvGx3wb0OrUp05ouxNghHYk3aAzWjgXo24GHZ2riddqT7nYjr0AWrvJvCnkSA2TVSAIYYdRw0lw872vKyjc79PU2bCiVNVcsSxbzszYUKTbkn+Tflci3JzVbEBmg+lvy61g/qoAJ4mUmOToyIAMDAcP6GqO7vPPDgOAryjclfXSL3XPHS2OiWLLHMcGKRLXPufev3aE+EsrnfnJDsq3k5ozFfNXtExFAl/02PpPpUAkRy1qDaGMIlYePFccVVSCyWsAtjfK1gZbYmEELcts/yGbphl6eQTcapBKx7VsoLXe7fwL3vNI2WDfEu0Ca0CSw+lvx1KR8wQAK3yczoXFBiBECJryTIxkh5yHBUcLDoa7V4cGzpy9aKuXnA9ikYDal78eiCiw17hVnvExpxIgktcNwDsxCSzfY3jNgeEav752kFkJy0wI8fS86YLzIMY8zWWrsg0SE7gWbNq9ZBM8g5zi6gOP4oZkjG2yxee8MNM/tpzRz0klNDd0vFs0yzL747JjtnE0gSAA4=');
+  wordAudio.play().catch(()=>toast('Die Aufnahme konnte nicht geladen werden. Bitte prüfe deine Internetverbindung und versuche es erneut.'));
+  return;
+ }
+ if(!('speechSynthesis' in window)){toast('Dein Browser unterstützt das Vorlesen leider nicht.');return;}
+ const u=new SpeechSynthesisUtterance(rows[i][1]);u.lang='de-DE';
+ const voices=speechSynthesis.getVoices();const germanVoice=voices.find(v=>v.lang.toLowerCase()==='de-de')||voices.find(v=>v.lang.toLowerCase().startsWith('de'));
+ if(germanVoice)u.voice=germanVoice;u.rate=.8;speechSynthesis.speak(u);
+}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',4000)}
+function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){const pool=rows.map((r,i)=>i).filter(i=>!known.has(i));questions=shuffled(pool.length?pool:rows.map((r,i)=>i)).slice(0,10).map(i=>({i,choices:shuffled([i,...shuffled(rows.map((r,j)=>j).filter(j=>j!==i)).slice(0,3)]),attempted:false,solved:false}));qi=0;score=0;done=false}
+function renderQuiz(){if(!questions.length)startQuiz();if(qi>=questions.length){$('content').innerHTML=`<div class="training"><span class="bigemoji">🌟</span><h2>Gut geübt!</h2><p>${score} von ${questions.length} Wörtern beim ersten Versuch richtig.</p><p class="sub">Wiederholen hilft. Deine Lernmarkierungen bestimmst du selbst im Bildwortschatz.</p><button class="primary" onclick="startQuiz();renderQuiz()">Noch eine Runde</button></div>`;return}let q=questions[qi],r=rows[q.i];$('content').innerHTML=`<div class="sectiontop"><h2>Was passt zum Bild?</h2><span class="progress">${qi+1} / ${questions.length}</span></div>${helper('quiz')}<div class="training"><span class="category">${r[3]}</span><div class="bigemoji" role="img" aria-label="Bildhinweis">${r[0]}</div><p class="translation" lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}">${lang==='de'?'Wähle das passende Wort.':tr(r)}</p><div class="answers">${q.choices.map(i=>`<button class="answer" id="a${i}" onclick="answer(${i})">${rows[i][1]}</button>`).join('')}</div><div class="feedback" id="feedback" role="status">${q.solved?'Richtig! '+r[4]:''}</div><button class="primary" id="next" ${q.solved?'':'hidden'} onclick="qi++;renderQuiz()">${qi===questions.length-1?'Ergebnis ansehen':'Nächstes Wort →'}</button></div>`;if(q.solved)document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function answer(i){let q=questions[qi];if(q.solved)return;if(i===q.i){if(!q.attempted)score++;q.solved=true;$('a'+i).classList.add('correct');$('feedback').textContent='✓ Richtig! '+rows[i][4];$('next').hidden=false;document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}else{q.attempted=true;$('a'+i).classList.add('wrong');$('a'+i).disabled=true;$('feedback').textContent='Noch nicht. Schau noch einmal genau hin.'}}
+const exercises=[{title:'✉️ Den Elternbrief verstehen',help:'letter',text:`<p>Liebe Eltern,<br>am Donnerstag, dem 12. Juni, besucht unsere Klasse den Zoo. Wir treffen uns um 8:15 Uhr auf dem Schulhof. Um 14:30 Uhr sind wir wieder an der Schule. Wir fahren mit der Straßenbahn.</p><p>Der Eintritt kostet 6 Euro. Wer keine Fahrkarte hat, bringt zusätzlich 3 Euro mit. Bitte geben Sie Ihrem Kind Wasser, ein Pausenbrot und Sonnencreme mit. Wir machen gemeinsam ein Picknick. Bitte unterschreiben Sie die Einverständniserklärung bis Montag.</p><p>Herzliche Grüße<br>Frau Sommer</p>`,qs:[['Wo trifft sich die Klasse?',['Am Bahnhof','Auf dem Schulhof','Am Zoo'],1,'Der Treffpunkt ist der Schulhof.'],['Was kostet der Ausflug ohne eigene Fahrkarte?',['6 Euro','3 Euro','9 Euro'],2,'6 Euro Eintritt + 3 Euro Fahrkarte = 9 Euro.'],['Wann ist die Klasse zurück?',['Um 14:30 Uhr','Um 8:15 Uhr','Am Montag'],0,'Die Klasse ist um 14:30 Uhr wieder an der Schule.']]},{title:'🚋 Einen Fahrplan lesen',help:'train',text:`<p>Du fährst von der Schule zum Zoo. Du möchtest spätestens um 9 Uhr ankommen. Jede Zeile zeigt eine direkte Verbindung ohne Umsteigen.</p><table><caption>Erfundener Übungsfahrplan: Schule → Zoo</caption><thead><tr><th>Linie</th><th>Abfahrt Schule</th><th>Ankunft Zoo</th></tr></thead><tbody><tr><td>U2</td><td>08:20</td><td>08:45</td></tr><tr><td>U2</td><td>08:40</td><td>09:05</td></tr><tr><td>U2</td><td>09:00</td><td>09:25</td></tr></tbody></table>`,qs:[['Welche Bahn bringt dich rechtzeitig zum Zoo?',['08:20 Uhr','08:40 Uhr','09:00 Uhr'],0,'Die erste Bahn kommt um 08:45 Uhr und damit vor 9 Uhr an.'],['Wie lange dauert die Fahrt?',['15 Minuten','25 Minuten','45 Minuten'],1,'Von 08:20 Uhr bis 08:45 Uhr sind es 25 Minuten.'],['Du verpasst die Bahn um 08:20 Uhr. Wann fährt die nächste?',['08:25 Uhr','09:00 Uhr','08:40 Uhr'],2,'Die nächste Abfahrt nach 08:20 Uhr ist um 08:40 Uhr.']]},{title:'🌳 Tiere und Natur entdecken',help:'nature',text:`<p>Ein Zoo ist ein Ort, an dem Menschen Tiere beobachten können. Im Regenwaldhaus ist es warm und feucht. Dort wachsen viele Pflanzen. Manche Tiere sind nachtaktiv: Sie schlafen am Tag und sind nachts wach.</p><p>Beim Artenschutz geht es darum, Tier- und Pflanzenarten zu erhalten. Einige Zoos züchten bedrohte Arten. Manche Tiere können später wieder in einem geeigneten natürlichen Lebensraum leben. Das nennt man auswildern.</p>`,qs:[['Was bedeutet „nachtaktiv“?',['Nachts wach','Immer müde','Am Tag wach'],0,'Nachtaktive Tiere sind nachts wach.'],['Wie ist es im Regenwaldhaus?',['Kalt und trocken','Warm und feucht','Kalt und windig'],1,'Im Regenwaldhaus ist es warm und feucht.'],['Was bedeutet „auswildern“?',['Ein Tier fotografieren','Ein Tier füttern','Ein Tier in die Natur zurückbringen'],2,'Beim Auswildern werden Tiere in einen geeigneten natürlichen Lebensraum gebracht.']]}];
+let lessonAnswers={};function renderTexts(){$('content').innerHTML=`<h2>Bereit für den Ausflug?</h2><p class="sub">Drei Lesestationen und eine kleine Schreibaufgabe. Du kannst die Stationen in beliebiger Reihenfolge bearbeiten.</p>${exercises.map((e,j)=>`<article class="lesson"><h3>${e.title}</h3>${helper(e.help)}<div class="reading">${e.text}</div>${e.qs.map((q,k)=>`<fieldset style="border:0;padding:0;margin:24px 0"><legend><b>${k+1}. ${q[0]}</b></legend><div class="answers">${q[1].map((a,i)=>`<button class="answer" id="l${j}${k}${i}" onclick="checkLesson(${j},${k},${i})">${a}</button>`).join('')}</div><p id="f${j}${k}" role="status"></p></fieldset>`).join('')}</article>`).join('')}<article class="lesson"><h3>✍️ Eine Entschuldigung schreiben</h3>${helper('write')}<p class="sub">Situation: Sami konnte nicht am Ausflug teilnehmen, weil er krank war. Schreibe aus Sicht eines Elternteils an Frau Sommer.</p><label for="writing">Dein Entwurf</label><textarea id="writing" placeholder="Sehr geehrte Frau Sommer, …"></textarea><p class="sub">Dein Entwurf wird beim Tippen nur in diesem Browser gespeichert.</p><details><summary>Schreibhilfe & Beispiel anzeigen</summary><p>Bausteine: Sehr geehrte … / leider konnte … / weil … / Bitte entschuldigen Sie … / Mit freundlichen Grüßen</p><div class="reading">Sehr geehrte Frau Sommer,<br>leider konnte Sami nicht am Ausflug teilnehmen, weil er krank war. Bitte entschuldigen Sie sein Fehlen.<br>Mit freundlichen Grüßen<br>[Name eines Elternteils]</div><p>Prüfe selbst: Habe ich Anrede, Namen, Grund, Bitte, Gruß und Unterschrift?</p></details><button class="reset" onclick="$('writing').value='';localStorage.removeItem('zoo-writing')">Entwurf löschen</button></article>`;$('writing').value=localStorage.getItem('zoo-writing')||'';$('writing').oninput=e=>localStorage.setItem('zoo-writing',e.target.value);Object.entries(lessonAnswers).forEach(([key,v])=>{const[j,k]=key.split('-').map(Number);paintLesson(j,k,v)})}
+function paintLesson(j,k,i){let q=exercises[j].qs[k],ok=i===q[2];$('l'+j+k+i).classList.add(ok?'correct':'wrong');$('f'+j+k).textContent=ok?'✓ Richtig! '+q[3]:'Versuche es noch einmal. Lies die passende Stelle im Text.'}
+function checkLesson(j,k,i){document.querySelectorAll(`[id^="l${j}${k}"]`).forEach(b=>b.classList.remove('correct','wrong'));lessonAnswers[j+'-'+k]=i;paintLesson(j,k,i)}
+
+const wilhelmaText=`<p><b>Die Wilhelma ist der Stuttgarter Zoo.</b> Ihren Namen hat sie von dem damaligen König von Württemberg. Dieser hieß Wilhelm I. Er ließ einen Garten mit Badehaus, Pavillons, Wandelgängen, See und einem Theater bauen. Wilhelm wollte es nämlich besonders schön haben. 1842 wurde das erste Haus, das Badehaus, gebaut. Er gab ihm den Namen „Wilhelma“.</p>
+<p>1919 gab es dann keine Könige mehr in Deutschland. Von jetzt an wurden die Gebäude als „botanischer Schaugarten“ genutzt – man konnte sich dort also Pflanzen und Blumen anschauen. Die ersten Tiere gab es erst nach dem Zweiten Weltkrieg. Seit 1952 gibt es in der Wilhelma das zu sehen, was man auch heute noch bestaunen kann: Pflanzen und Tiere. So etwas gibt es sonst nirgendwo in Deutschland. In der Wilhelma gibt es so viele verschiedene Arten wie sonst kaum auf der Welt. Ungefähr 1,5 Millionen Menschen besuchen jedes Jahr den Stuttgarter Zoo.</p>
+<p>In der Wilhelma leben etwa 11.000 Tiere aus 1.200 Arten. Der Zoo ist aufgeteilt in verschiedene Themenwelten. Es gibt zum Beispiel die „Terra Australis“, wo sogar Koalas leben. Und es gibt dort Quokkas. Das sind nachtaktive australische Beuteltiere, die zur Familie der Kängurus gehören. Sie verstecken sich am Tag. Man kann sie aber im Nachttier-Bereich wunderbar beobachten.</p>
+<p>Außerdem gibt es ein riesengroßes Amazonien-Haus, in dem man 2.000 Pflanzen anschauen kann. Das Amazonien-Haus ist wie ein kleiner Regenwald. Es ist sehr warm darin und die Luftfeuchtigkeit ist sehr hoch. Dort gibt es viele Vogelarten, Fledermäuse, Echsen und Frösche, die frei im Haus herumlaufen. Aber man kann auch Affen, Faultiere, Schlangen und Kaimane – das ist eine Art Krokodil – anschauen. Natürlich aus der Ferne.</p>
+<p>Ganz wichtig ist der Wilhelma der Artenschutz. Der Zoo setzt sich dafür ein, dass vom Aussterben bedrohte Arten geschützt und erhalten werden. Das gilt für Tiere und auch für Pflanzen. Es wurden bereits Tiere, die in der Wilhelma gelebt haben, wieder in die Wildnis gebracht, damit sie dort ein Leben in Freiheit führen können. Man nennt dies „auswildern“. Es werden aber auch Tiere und Pflanzen im Zoo gezüchtet, damit die Art erhalten bleibt, auch wenn es sie außerhalb des Zoos nicht mehr gibt.</p>`;
+const wilhelmaWords=[
+ ['das Badehaus','ein Haus zum Baden','купальня','le pavillon de bains','حمام‌خانه','guriga qubayska','bathhouse','ndërtesa e banjës','купальня'],
+ ['der Pavillon','ein kleines, oft offenes Gebäude','павільйон','le pavillon','پاویون','dhisme yar oo furan','pavilion','pavijoni','павильон'],
+ ['der Wandelgang','ein überdachter Weg zum Spazieren','крита галерея','la galerie couverte','راهروی سرپوشیده','marinka daboolan','covered walkway','korridori i mbuluar','крытая галерея'],
+ ['das Theater','ein Ort für Aufführungen','театр','le théâtre','تئاتر','tiyaatarka','theatre','teatri','театр'],
+ ['der Schaugarten','ein Garten, den Besucher anschauen können','показовий сад','le jardin d’exposition','باغ نمایشی','beer bandhigeed','display garden','kopshti ekspozues','выставочный сад'],
+ ['damalig','zu dieser Zeit','тодішній','de l’époque','آن زمان','waagaas','at that time','i asaj kohe','тогдашний'],
+ ['botanisch','Pflanzen betreffend','ботанічний','botanique','گیاه‌شناسی','dhirta ku saabsan','relating to plants','botanik','ботанический'],
+ ['nachtaktiv','nachts wach','активний уночі','actif la nuit','شب‌فعال','habeenkii firfircoon','active at night','aktiv gjatë natës','активный ночью'],
+ ['die Luftfeuchtigkeit','Wasser in der Luft','вологість повітря','l’humidité de l’air','رطوبت هوا','qoyaanka hawada','humidity','lagështia e ajrit','влажность воздуха'],
+ ['bedroht','in Gefahr','під загрозою','menacé','در معرض خطر','halis ku jira','endangered','i rrezikuar','под угрозой'],
+ ['auswildern','in die Natur zurückbringen','повертати в дику природу','réintroduire dans la nature','به طبیعت بازگرداندن','duurjoogta dib loogu sii daayo','release back into the wild','ta rikthesh në natyrë','возвращать в дикую природу']
+];
+const wilhelmaQuestions=[
+ ['Von wem hat die Wilhelma ihren Namen?',['Von König Wilhelm I.','Von einem Tierpfleger.','Von einer Pflanze.'],0,'König Wilhelm I. gab dem Badehaus den Namen „Wilhelma“.'],
+ ['Was konnte man zuerst in der Wilhelma anschauen?',['Nur Fahrpläne.','Pflanzen und Blumen.','Nur Tiere.'],1,'Die Gebäude wurden zunächst als botanischer Schaugarten genutzt.'],
+ ['Seit wann gibt es dort Pflanzen und Tiere zu sehen?',['Seit 1842.','Seit 1919.','Seit 1952.'],2,'Seit 1952 kann man in der Wilhelma Pflanzen und Tiere bestaunen.'],
+ ['Welche Aussage über Quokkas ist richtig?',['Sie sind nachtaktive Beuteltiere.','Sie sind eine Art Hamster.','Sie verstecken sich nachts.'],0,'Quokkas gehören zur Familie der Kängurus und sind nachts wach.'],
+ ['Was ist im Amazonien-Haus richtig?',['Dort gibt es keine Tiere.','Einige Tiere laufen frei im Haus herum.','Besucher dürfen das Haus nicht betreten.'],1,'Vögel, Fledermäuse, Echsen und Frösche können dort frei herumlaufen.'],
+ ['Was bedeutet „auswildern“?',['Ein Tier zahm machen.','Ein Tier aus der Wildnis in den Zoo holen.','Ein Tier wieder in die Freiheit bringen.'],2,'Ausgewilderte Tiere leben wieder in einem geeigneten natürlichen Lebensraum.']
+];
+let wilhelmaAnswers={};
+function renderWilhelma(){
+ const langIndex=['de','uk','fr','fa','so','en','sq','ru'].indexOf(lang);
+ $('content').innerHTML=`<div class="sectiontop"><div><span class="category">04 · LESETEXT</span><h2>Ein Besuch in der Stuttgarter Wilhelma</h2><p class="sub">Lies den Text, nutze die Wörterhilfe und prüfe dein Textverständnis.</p></div><button class="sound" onclick="speakWilhelma()">◖)) Text anhören</button></div>
+ ${helper('wilhelma')}
+ <div class="wilhelma-layout"><article class="lesson wilhelma-article"><div class="reading long-reading">${wilhelmaText}</div></article>
+ <aside class="word-help"><h3>Wörterhilfe</h3>${wilhelmaWords.map(w=>`<div class="word-help-item"><b>${w[0]}</b><span lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}">${lang==='de'?w[1]:w[langIndex+1]}</span></div>`).join('')}</aside></div>
+ <article class="lesson"><h3>Fragen zum Lesetext</h3><p class="sub">Wähle jeweils eine Antwort. Du erhältst sofort eine Rückmeldung.</p>
+ ${wilhelmaQuestions.map((q,k)=>`<fieldset class="reading-question"><legend><b>${k+1}. ${q[0]}</b></legend><div class="answers">${q[1].map((a,i)=>`<button class="answer" id="w${k}${i}" onclick="checkWilhelma(${k},${i})">${a}</button>`).join('')}</div><p id="wf${k}" role="status"></p></fieldset>`).join('')}</article>
+ <article class="lesson"><h3>Das Wichtigste in eigenen Worten</h3><label for="wilhelmaNotes">Schreibe zwei wichtige Informationen aus dem Text auf.</label><textarea id="wilhelmaNotes" placeholder="1. …&#10;2. …"></textarea><p class="sub">Dein Text bleibt nur in diesem Browser gespeichert.</p></article>`;
+ $('wilhelmaNotes').value=localStorage.getItem('zoo-wilhelma-notes')||'';
+ $('wilhelmaNotes').oninput=e=>localStorage.setItem('zoo-wilhelma-notes',e.target.value);
+ Object.entries(wilhelmaAnswers).forEach(([k,v])=>paintWilhelma(Number(k),v));
+}
+function paintWilhelma(k,i){const q=wilhelmaQuestions[k],ok=i===q[2];$('w'+k+i).classList.add(ok?'correct':'wrong');$('wf'+k).textContent=ok?'✓ Richtig! '+q[3]:'Noch nicht. Lies die passende Stelle im Text noch einmal.'}
+function checkWilhelma(k,i){document.querySelectorAll(`[id^="w${k}"]`).forEach(b=>b.classList.remove('correct','wrong'));wilhelmaAnswers[k]=i;paintWilhelma(k,i)}
+function speakWilhelma(){if(!('speechSynthesis' in window)){toast('Dein Browser unterstützt das Vorlesen leider nicht.');return}speechSynthesis.cancel();const div=document.createElement('div');div.innerHTML=wilhelmaText;const u=new SpeechSynthesisUtterance(div.textContent);u.lang='de-DE';u.rate=.82;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='de-de')||speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('de'));if(voice)u.voice=voice;speechSynthesis.speak(u)}
+setLang(lang);
+</script>
+</body>
+</html>
