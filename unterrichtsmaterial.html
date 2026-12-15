@@ -3,23 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unterrichtsmaterial</title>
+<title>Lernlandkarte</title>
 <style>
   :root {
-    --bg: #f7f8fa;
-    --card: #ffffff;
+    --bg: #f4f7fa;
+    --sea: #dcebf7;
+    --land: #f6f1e4;
+    --land-line: #b9ad8c;
     --text: #1f2933;
     --muted: #5b6770;
-    --accent: #1f6feb;
-    --border: #dde3ea;
+    --accent: #e4572e;
+    --soon: #9aa5b1;
+    --card: #ffffff;
+    --border: #d5dde6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f141a;
-      --card: #18202a;
+      --sea: #16293a;
+      --land: #25303a;
+      --land-line: #4a5a68;
       --text: #e8edf2;
       --muted: #9aa7b3;
-      --accent: #5aa2ff;
+      --accent: #ff7a4d;
+      --soon: #6b7885;
+      --card: #18202a;
       --border: #2a3541;
     }
   }
@@ -29,80 +37,104 @@
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.5;
   }
-  header, main, footer {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
-  header { padding-top: 32px; }
-  h1 { font-size: 1.8rem; margin: 0 0 8px; }
-  h2 { font-size: 1.25rem; margin: 0 0 4px; }
-  .intro { color: var(--muted); margin: 0 0 24px; }
-  .back { display: inline-block; margin-bottom: 16px; color: var(--accent); text-decoration: none; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  .intro { color: var(--muted); margin: 0 0 16px; }
+  .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; }
   .back:hover { text-decoration: underline; }
-  .card {
+
+  .map-wrap {
+    background: var(--sea);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .land { fill: var(--land); stroke: var(--land-line); stroke-width: 2.5; stroke-linejoin: round; }
+  .water { fill: var(--muted); font-size: 15px; font-style: italic; opacity: .7; }
+
+  .city .dot { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+  .city .name { font-size: 22px; font-weight: 700; fill: var(--text); }
+  .city .sub { font-size: 16px; fill: var(--muted); }
+  .city text { paint-order: stroke; stroke: var(--land); stroke-width: 5px; stroke-linejoin: round; }
+  .city.soon .dot { fill: var(--soon); }
+  .city.soon .name { fill: var(--muted); font-weight: 600; }
+  a.city { cursor: pointer; }
+  a.city:hover .dot, a.city:focus .dot { stroke: var(--text); }
+  a.city:focus { outline: none; }
+  a.city:focus .dot { stroke: var(--text); stroke-width: 4; }
+  .pulse { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .6; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
+
+  h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+  .world-list { list-style: none; margin: 0; padding: 0; }
+  .world-list li {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
   }
-  .card p { margin: 4px 0 12px; color: var(--muted); }
-  ul { margin: 0; padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  a { color: var(--accent); }
-  .tag {
-    display: inline-block;
-    font-size: 0.8rem;
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  footer { padding-bottom: 40px; color: var(--muted); font-size: 0.9rem; }
+  .world-list a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .world-list a:hover { text-decoration: underline; }
+  .world-list .city-name { font-weight: 700; }
+  .world-list p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
+  .badge { font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-left: 6px; }
+  footer { padding-top: 12px; padding-bottom: 40px; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
 
 <header>
   <a class="back" href="index.html">&larr; Zur Startseite</a>
-  <h1>Unterrichtsmaterial</h1>
-  <p class="intro">Arbeitsblätter, Übungen und Hilfen zum Herunterladen und Ausdrucken.</p>
+  <h1>Lernlandkarte</h1>
+  <p class="intro">Jede Stadt ist eine Lernwelt. Tippe auf eine Stadt und starte deine Reise!</p>
 </header>
 
 <main>
 
-  <section class="card">
-    <h2>Sachtextanalyse <span class="tag">Schritt für Schritt</span></h2>
-    <p>Materialien, um eine Sachtextanalyse Schritt für Schritt zu lernen.</p>
-    <ul>
-      <li>Schritt 1: Den Text lesen und verstehen (Link folgt)</li>
-      <li>Schritt 2: Thema, Autor und Textsorte bestimmen (Link folgt)</li>
-      <li>Schritt 3: Aufbau und Argumente untersuchen (Link folgt)</li>
-      <li>Schritt 4: Die Analyse schreiben (Link folgt)</li>
-    </ul>
-  </section>
+  <div class="map-wrap">
+    <svg viewBox="0 0 360 490" role="img" aria-labelledby="maptitle" xmlns="http://www.w3.org/2000/svg">
+      <title id="maptitle">Deutschlandkarte mit Lernwelten</title>
 
-  <section class="card">
-    <h2>Wortschatz und Satzbausteine</h2>
-    <p>Hilfen für den Schreibprozess, auch mit Übersetzungen.</p>
-    <ul>
-      <li>Wichtige Wörter für die Textanalyse (Link folgt)</li>
-      <li>Satzbausteine für Einleitung, Hauptteil und Schluss (Link folgt)</li>
-    </ul>
-  </section>
+      <path class="land" d="M53,108 L53,90 L87,93 L103,90 L110,74 L118,69 L116,60 L108,48 L122,36 L97,6 L108,12 L137,15 L156,30 L167,39 L203,39 L194,66 L213,72 L239,54 L255,39 L277,42 L289,27 L300,42 L304,57 L319,70 L323,108 L329,138 L334,168 L340,198 L349,234 L340,252 L323,252 L308,264 L274,282 L247,291 L255,309 L255,330 L274,348 L304,381 L291,393 L274,429 L266,447 L243,444 L198,462 L175,453 L167,468 L144,453 L123,447 L106,438 L91,450 L68,450 L66,426 L72,390 L91,366 L72,363 L46,357 L23,339 L27,318 L11,300 L8,276 L10,261 L15,246 L6,198 L38,189 L47,162 L53,132 L46,114 Z"/>
 
-  <section class="card">
-    <h2>Übungen und Spiele</h2>
-    <p>Zum Wiederholen und Üben, allein oder in der Gruppe.</p>
-    <ul>
-      <li>Weitere Übungen (Link folgt)</li>
-    </ul>
-  </section>
+      <text class="water" x="12" y="50">Nordsee</text>
+      <text class="water" x="205" y="22">Ostsee</text>
+
+      <!-- Hamburg: Sachtext-Escape-Room -->
+      <a class="city" href="https://cheery-toffee-567c67.netlify.app" target="_blank" rel="noopener" aria-label="Hamburg: Sachtext-Escape-Room, öffnet in neuem Tab">
+        <circle class="pulse" cx="160" cy="93" r="10"/>
+        <circle class="dot" cx="160" cy="93" r="10"/>
+        <text class="name" x="176" y="92">Hamburg</text>
+        <text class="sub" x="176" y="110">Sachtext-Escape-Room</text>
+      </a>
+
+      <!-- Berlin: DSD Schriftliche Prüfung -->
+      <g class="city soon" role="img" aria-label="Berlin: DSD Schriftliche Prüfung, bald verfügbar">
+        <circle class="dot" cx="289" cy="156" r="10"/>
+        <text class="name" x="274" y="150" text-anchor="end">Berlin</text>
+        <text class="sub" x="274" y="168" text-anchor="end">DSD Schriftliche Prüfung</text>
+      </g>
+
+    </svg>
+  </div>
+
+  <h2>Alle Lernwelten</h2>
+  <ul class="world-list">
+    <li>
+      <span class="city-name">Hamburg</span>
+      <p><a href="https://cheery-toffee-567c67.netlify.app" target="_blank" rel="noopener">Sachtext-Escape-Room</a></p>
+    </li>
+    <li>
+      <span class="city-name">Berlin</span><span class="badge">bald</span>
+      <p>DSD Schriftliche Prüfung</p>
+    </li>
+  </ul>
 
 </main>
 
