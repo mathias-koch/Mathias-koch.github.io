@@ -13,6 +13,7 @@
       --mint: #e5f1e9;
       --cream: #f7f6ef;
       --sand: #f6ece0;
+      --sky: #e8eff8;
       --orange: #e9a45b;
       --red: #a43329;
       --good: #176638;
@@ -22,26 +23,27 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
+      margin: 0; color: var(--ink); background: var(--cream);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.55;
     }
-    button { font: inherit; color: inherit; }
+    button, select { font: inherit; color: inherit; }
     .backlink { max-width: 1080px; margin: auto; padding: 16px 1.25rem 0; }
     .backlink a { color: var(--green); }
     header {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
       padding: 1.2rem clamp(1.2rem, 5vw, 5rem);
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,.75);
+      border-bottom: 1px solid var(--line); background: rgba(255,255,255,.75);
     }
     .brand { font-weight: 800; letter-spacing: .08em; font-size: .82rem; }
+    .head-right { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
     .progress { color: var(--muted); font-size: .9rem; }
     .progress b { background: var(--mint); color: var(--green); padding: .15rem .6rem; border-radius: 999px; margin-left: .3rem; }
-    main { max-width: 1080px; margin: auto; padding: 4.5rem 1.25rem 3rem; }
+    .langpick { font-size: .9rem; color: var(--muted); }
+    .langpick select { margin-left: .3rem; border: 1px solid #b8c8bf; border-radius: 999px; padding: .4rem .7rem; background: white; }
+    main { max-width: 1080px; margin: auto; padding: 4rem 1.25rem 3rem; }
     .eyebrow { color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .welcome { background: var(--sky); border-radius: 14px; padding: .8rem 1rem; margin: 0 0 2rem; }
     .hero { display: grid; grid-template-columns: 1.3fr .7fr; gap: 2rem; align-items: center; padding-bottom: 3.5rem; }
     h1 { font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: .98; letter-spacing: -.055em; margin: 1rem 0; }
     h1 span { color: var(--green); }
@@ -52,10 +54,7 @@
       text-decoration: none; font-weight: 700; cursor: pointer;
     }
     .primary:hover, .primary:focus-visible { background: #174638; }
-    .ghost {
-      border: 1px solid #b8c8bf; background: transparent; border-radius: 999px;
-      padding: .6rem 1rem; cursor: pointer;
-    }
+    .ghost { border: 1px solid #b8c8bf; background: transparent; border-radius: 999px; padding: .6rem 1rem; cursor: pointer; }
     .ghost:hover, .ghost:focus-visible { background: var(--mint); }
     .art {
       min-height: 270px; border-radius: 48% 52% 43% 57% / 48% 42% 58% 52%;
@@ -69,28 +68,23 @@
     h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.035em; margin: .4rem 0; }
     h3 { line-height: 1.25; }
 
-    /* Themenkarten */
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .card {
-      background: var(--white); padding: 1.5rem; border-radius: 22px;
-      border: 1px solid #e7e9e1; min-height: 190px; text-align: left;
-      display: flex; flex-direction: column; gap: .2rem;
+      background: var(--white); padding: 1.5rem; border-radius: 22px; border: 1px solid #e7e9e1;
+      min-height: 190px; text-align: left; display: flex; flex-direction: column; gap: .2rem; cursor: pointer;
     }
-    button.card { cursor: pointer; }
-    button.card:hover, button.card:focus-visible { border-color: var(--green); box-shadow: 0 6px 18px rgba(36,92,78,.12); }
-    button.card[disabled] { cursor: default; opacity: .7; box-shadow: none; border-color: #e7e9e1; }
+    .card:hover, .card:focus-visible { border-color: var(--green); box-shadow: 0 6px 18px rgba(36,92,78,.12); }
+    .card.active { border: 2px solid var(--green); }
     .card .small { font-size: .72rem; letter-spacing: .14em; color: var(--muted); font-weight: 700; }
     .symbol { font-size: 1.8rem; color: var(--green); }
     .card h3 { margin: .5rem 0 .2rem; font-size: 1.3rem; }
     .card p { color: var(--muted); margin: 0; }
     .card .meta { margin-top: auto; padding-top: .8rem; font-size: .88rem; color: var(--muted); display: flex; justify-content: space-between; gap: .5rem; }
     .card .meta strong { color: var(--green); }
-    .card.done .meta strong::before { content: "✓ "; }
 
     .note { margin-top: 3rem; padding: 1.5rem; background: var(--mint); border-radius: 20px; }
     .note ul { padding-left: 1.2rem; }
 
-    /* Themenbereich */
     .topic { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
     .topic-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
     .topic-head p { color: var(--muted); margin: .2rem 0 0; max-width: 640px; }
@@ -99,25 +93,26 @@
     .tabs button { border: 0; background: transparent; padding: .6rem .9rem; border-radius: 12px; cursor: pointer; color: var(--muted); }
     .tabs button[aria-selected="true"] { background: var(--green); color: white; }
     .tabs button:hover:not([aria-selected="true"]) { background: var(--mint); color: var(--ink); }
-    .pane[hidden] { display: none; }
 
     .box { background: var(--white); border: 1px solid #e7e9e1; border-radius: 22px; padding: 1.5rem; margin-bottom: 1rem; }
     .box h3 { margin: .3rem 0 .6rem; font-size: 1.25rem; }
     .box .small { font-size: .72rem; letter-spacing: .14em; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .tip { border-left: 4px solid #b8d5bf; background: #f2f6ee; padding: .8rem 1rem; border-radius: 0 10px 10px 0; margin: .8rem 0; }
     .tip.warn { border-left-color: var(--orange); background: var(--sand); }
+    .tr { background: var(--sky); border-radius: 12px; padding: .8rem 1rem; margin: .8rem 0; }
+    .tr .trlabel { display: block; font-size: .75rem; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+    .tr[dir="rtl"] { text-align: right; }
     .read { border: 0; background: var(--mint); border-radius: 10px; padding: .45rem .8rem; cursor: pointer; font-size: .9rem; }
     .read:hover, .read:focus-visible { background: #d3e8da; }
     .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
 
-    /* Begriffe */
     .terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     details.term { background: var(--white); border: 1px solid #e7e9e1; border-radius: 18px; padding: 1.1rem 1.2rem; }
     details.term summary { font-weight: 700; cursor: pointer; font-size: 1.1rem; }
+    details.term summary .trword { font-weight: 400; color: var(--muted); margin-left: .4rem; }
     details.term textarea { margin: .3rem 0 .6rem; }
     details.term .answer { margin-top: .8rem; padding: .8rem 1rem; background: var(--mint); border-radius: 12px; }
 
-    /* Anwenden */
     .calc { background: var(--sand); border: 0; }
     .fields { display: flex; gap: 1rem; flex-wrap: wrap; }
     label { display: block; font-size: .92rem; }
@@ -131,17 +126,28 @@
     .cubes { font-size: 1.4rem; letter-spacing: .1em; word-break: break-all; }
     .hint { color: var(--muted); font-size: .88rem; }
     .check label { display: flex; gap: .6rem; align-items: center; padding: .35rem 0; font-size: 1rem; }
-    .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--green); }
+    .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--green); flex: none; }
+
+    /* Lärm-Skala */
+    .sources { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+    .sources button { border: 1px solid #c9d3ca; background: white; border-radius: 999px; padding: .5rem .8rem; cursor: pointer; }
+    .sources button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+    .meter { height: 18px; border-radius: 99px; background: linear-gradient(90deg, #8fc79f 0 57%, #f1cf6e 57% 61%, #e9a45b 61% 75%, #c9584c 75%); position: relative; margin: 1rem 0 .3rem; }
+    .meter span { position: absolute; top: -6px; width: 4px; height: 30px; background: var(--ink); border-radius: 2px; transition: left .3s; }
+    .scale { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+
+    /* Atemübung */
+    .breath { display: grid; place-items: center; height: 190px; }
+    .circle { width: 70px; height: 70px; border-radius: 50%; background: #b8d5bf; display: grid; place-items: center; font-weight: 700; font-size: .8rem; text-align: center; transition: transform 4s ease-in-out; }
+    .circle.in { transform: scale(2.2); transition-duration: 4s; }
+    .circle.out { transform: scale(1); transition-duration: 6s; }
 
     /* Quiz */
     .qtop { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); }
     .bar { height: 6px; background: var(--mint); border-radius: 99px; margin: .7rem 0 1.2rem; overflow: hidden; }
     .bar span { display: block; height: 100%; background: var(--green); width: 0; transition: width .3s; }
     .options { display: grid; gap: .6rem; margin: 1rem 0; }
-    .options button {
-      text-align: left; border: 1px solid transparent; background: #f2f2ea; border-radius: 12px;
-      padding: .9rem 1rem; cursor: pointer;
-    }
+    .options button { text-align: left; border: 1px solid transparent; background: #f2f2ea; border-radius: 12px; padding: .9rem 1rem; cursor: pointer; }
     .options button:hover:not([disabled]), .options button:focus-visible { border-color: var(--green); }
     .options button.right { background: #dcefe1; border-color: var(--good); }
     .options button.wrong { background: #f7e1de; border-color: var(--red); }
@@ -149,39 +155,40 @@
     .feedback { padding: .8rem 1rem; border-radius: 12px; margin-top: .4rem; }
     .feedback.good { background: #dcefe1; color: var(--good); }
     .feedback.bad { background: #f7e1de; color: var(--red); }
-    .feedback[hidden] { display: none; }
 
     footer { border-top: 1px solid var(--line); padding: 2rem 1.25rem; color: var(--muted); font-size: .85rem; }
     .footer-inner { max-width: 1080px; margin: auto; }
-    .sources { margin-top: 1rem; }
-    .sources a { color: var(--green); }
+    .footer-inner a { color: var(--green); }
     button.reset { margin-top: 1rem; border: 1px solid #b8c8bf; background: transparent; border-radius: 999px; padding: .55rem .9rem; cursor: pointer; }
     @media (max-width: 720px) {
       header { align-items: flex-start; flex-direction: column; }
-      main { padding-top: 2.5rem; }
+      main { padding-top: 2rem; }
       .hero { grid-template-columns: 1fr; }
       .art { min-height: 180px; }
       .cards, .terms { grid-template-columns: 1fr; }
       .box { padding: 1.2rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .bar span, .meter span, .circle { transition: none !important; } }
   </style>
 </head>
 <body>
   <p class="backlink"><a href="unterrichtsmaterial.html#naturwissenschaft">← Zur Lernlandkarte</a></p>
   <header>
     <div class="brand">✳ LEBENSLERNEN · AUSBILDUNGSVORBEREITUNG</div>
-    <div class="progress">Mein Lernstand <b id="progress">0/3</b></div>
+    <div class="head-right">
+      <label class="langpick">🌐 Hilfssprache<select id="lang"></select></label>
+      <div class="progress">Mein Lernstand <b id="progress">0/3</b></div>
+    </div>
   </header>
 
   <main>
+    <p class="welcome" id="welcome" hidden></p>
     <section class="hero">
       <div>
         <div class="eyebrow">Dein Körper. Dein Alltag. Dein Wissen.</div>
         <h1>Gut vorbereitet.<br><span>Gesund im Alltag.</span></h1>
-        <p class="lead">Frische dein Wissen auf und übe für den Test.<br>
-          Drei Themen. Kleine Schritte. Dein Tempo.</p>
-        <button class="primary" type="button" id="startZucker">Mit Zucker starten ↗</button>
+        <p class="lead">Frische dein Wissen auf und übe für den Test.<br>Drei Themen. Kleine Schritte. Dein Tempo.</p>
+        <button class="primary" type="button" data-open="zucker">Mit Zucker starten ↗</button>
         <p class="steps">Lesen → Verstehen → Ausprobieren → Wissen checken</p>
       </div>
       <div class="art" aria-hidden="true">🌱</div>
@@ -193,38 +200,15 @@
         <h2>Drei Bereiche. Ein gutes Gefühl.</h2>
         <p class="lead">Wähle ein Thema. Du kannst jederzeit wechseln.</p>
       </div>
-      <div class="cards">
-        <button class="card" type="button" id="card-zucker" data-open="zucker">
-          <span class="small">BEREICH 01</span>
-          <span class="symbol" aria-hidden="true">◈</span>
-          <h3>Zucker</h3>
-          <p>Bewusst essen. Etiketten verstehen.</p>
-          <span class="meta"><span>15–20 Min.</span><strong id="status-zucker">Thema öffnen ↗</strong></span>
-        </button>
-        <button class="card" type="button" disabled>
-          <span class="small">BEREICH 02</span>
-          <span class="symbol" aria-hidden="true">◎</span>
-          <h3>Drogen</h3>
-          <p>Risiken kennen. Selbst entscheiden.</p>
-          <span class="meta"><span>15–20 Min.</span><strong>kommt bald</strong></span>
-        </button>
-        <button class="card" type="button" disabled>
-          <span class="small">BEREICH 03</span>
-          <span class="symbol" aria-hidden="true">≋</span>
-          <h3>Lärm / Stress</h3>
-          <p>Warnzeichen verstehen. Erholung finden.</p>
-          <span class="meta"><span>20 Min.</span><strong>kommt bald</strong></span>
-        </button>
-      </div>
+      <div class="cards" id="cards"></div>
     </section>
 
-    <!-- ===================== BEREICH 01: ZUCKER ===================== -->
-    <section class="topic" id="zucker" hidden aria-labelledby="zucker-title">
+    <section class="topic" id="thema" hidden aria-labelledby="thema-title">
       <div class="topic-head">
         <div>
-          <div class="eyebrow">Bereich 01 · Wiederholen &amp; Verstehen</div>
-          <h2 id="zucker-title">Zucker</h2>
-          <p>Du lernst, Zucker auf dem Etikett zu finden, Zuckermengen auszurechnen und im Alltag gute Entscheidungen zu begründen.</p>
+          <div class="eyebrow" id="thema-eyebrow"></div>
+          <h2 id="thema-title"></h2>
+          <p id="thema-intro"></p>
         </div>
         <span class="chip">6 Lernbausteine · 8 Quizfragen</span>
       </div>
@@ -236,118 +220,37 @@
         <button type="button" role="tab" id="tab-check" aria-controls="pane-check" aria-selected="false" tabindex="-1">4 · Wissenscheck</button>
       </div>
 
-      <!-- 1 · Lernen -->
-      <div class="pane" id="pane-lernen" role="tabpanel" aria-labelledby="tab-lernen">
-        <article class="box">
-          <span class="small">Lernbaustein 1 / 6</span>
-          <h3>Was ist Zucker?</h3>
-          <p class="say">Zucker gibt dem Körper Energie. Im Blut ist vor allem Glukose. Glukose heißt auch Traubenzucker. Unsere Zellen brauchen Glukose als Energie.<br>
-          Es gibt <strong>freie Zucker</strong>. Das ist Zucker, der in ein Lebensmittel gegeben wird. Auch Zucker in Honig, Sirup und Fruchtsaft ist freier Zucker.<br>
-          <strong>Kein</strong> freier Zucker ist Zucker in frischem Obst und Milchzucker in Milch.</p>
-          <p class="tip">Ein Apfel hat Zucker. Er hat aber auch Ballaststoffe und Vitamine. Darum ist ein Apfel besser als Apfelsaft.</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
-        <article class="box">
-          <span class="small">Lernbaustein 2 / 6</span>
-          <h3>Das Etikett lesen</h3>
-          <p class="say">Auf der Packung steht eine Tabelle mit Nährwerten. Suche die Zeile <strong>„Kohlenhydrate – davon Zucker“</strong>. Dort steht der ganze Zucker: der natürliche Zucker und der zugesetzte Zucker zusammen.<br>
-          Die <strong>Zutatenliste</strong> zeigt alle Zutaten. Die Reihenfolge ist wichtig: Was zuerst steht, ist am meisten drin.</p>
-          <p class="tip warn">Achtung: „Ohne Zuckerzusatz“ heißt nicht „ohne Zucker“. Es kann trotzdem natürlicher Zucker drin sein, zum Beispiel aus Früchten.</p>
-          <p class="hint">Zucker hat viele Namen: Glukose, Fruktose, Saccharose, Glukosesirup, Dextrose, Maltodextrin …</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
-        <article class="box">
-          <span class="small">Lernbaustein 3 / 6</span>
-          <h3>Von 100 ml zur ganzen Flasche</h3>
-          <p class="say">Die Tabelle zeigt den Zucker meistens für <strong>100 ml</strong> oder <strong>100 g</strong>. Du trinkst aber oft mehr. So rechnest du:<br>
-          <strong>Zucker je 100 ml × Menge in ml ÷ 100 = Zucker in der Portion</strong>.<br>
-          Bei festen Lebensmitteln rechnest du genauso, nur mit Gramm.</p>
-          <p class="tip">Beispiel: Eine Limonade hat 10 g Zucker je 100 ml. Die Flasche hat 500 ml.<br>10 × 500 ÷ 100 = <strong>50 g Zucker</strong>. In unserem Modell wiegt ein Zuckerwürfel 3 g. Das sind also ungefähr 17 Zuckerwürfel.</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
-        <article class="box">
-          <span class="small">Lernbaustein 4 / 6</span>
-          <h3>Insulin bringt den Zucker in die Zellen</h3>
-          <p class="say"><strong>Insulin</strong> ist ein Hormon. Es kommt aus der Bauchspeicheldrüse. Insulin hilft den Zellen, Glukose aus dem Blut aufzunehmen. Man kann sagen: Insulin ist wie ein Schlüssel für die Zelle.<br>
-          Bei einer <strong>Insulinresistenz</strong> reagieren die Zellen schlechter auf Insulin. Dann bleibt mehr Zucker im Blut.</p>
-          <p class="tip">Typ-2-Diabetes hat mehrere Ursachen, zum Beispiel Veranlagung in der Familie, wenig Bewegung und starkes Übergewicht. Ein Stück Kuchen allein macht keinen Diabetes.</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
-        <article class="box">
-          <span class="small">Lernbaustein 5 / 6</span>
-          <h3>Was passiert bei viel Zucker auf Dauer?</h3>
-          <p class="say">Wer oft Zucker isst oder trinkt, bekommt leichter <strong>Karies</strong>. Viele süße Getränke liefern viel Energie, aber machen nicht satt. So kann man auf Dauer zu viel Energie aufnehmen. Wer viel Süßes isst, isst oft weniger Gemüse, Obst und Vollkorn. Dann fehlen wichtige Nährstoffe und Ballaststoffe.</p>
-          <p class="tip">Typ-1-Diabetes ist eine Autoimmunkrankheit. Das Immunsystem greift die Zellen an, die Insulin bilden. Typ-1-Diabetes kommt <strong>nicht</strong> vom Zuckeressen.</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
-        <article class="box">
-          <span class="small">Lernbaustein 6 / 6</span>
-          <h3>Gute Entscheidungen im Alltag</h3>
-          <p class="say">Die Deutsche Gesellschaft für Ernährung (DGE) empfiehlt: Höchstens 10 Prozent der Energie am Tag sollen aus freien Zuckern kommen. Für Erwachsene sind das etwa <strong>50 g freier Zucker am Tag</strong>.<br>
-          Gute Getränke sind Wasser und ungesüßter Tee. Gemüse, Obst und Vollkorn sind gut für eine ausgewogene Ernährung. Süßes ist nicht verboten. Es kommt auf die Menge an.</p>
-          <p class="tip">Tausche öfter eine Limonade gegen Wasser. Begründung: So nimmst du weniger freien Zucker auf und schützt deine Zähne.</p>
-          <button class="read" type="button">▷ Vorlesen</button>
-        </article>
-
+      <div id="pane-lernen" role="tabpanel" aria-labelledby="tab-lernen">
+        <div id="learn"></div>
         <div class="row">
           <button class="primary" type="button" data-goto="tab-begriffe">Weiter zu den Begriffen →</button>
           <button class="ghost" type="button" id="stopRead">Vorlesen stoppen</button>
         </div>
       </div>
-
-      <!-- 2 · Begriffe -->
-      <div class="pane" id="pane-begriffe" role="tabpanel" aria-labelledby="tab-begriffe" hidden>
+      <div id="pane-begriffe" role="tabpanel" aria-labelledby="tab-begriffe" hidden>
         <p class="hint">Was bedeutet das Wort? Schreibe zuerst deine eigene Erklärung. Öffne dann die Lösung und vergleiche.</p>
         <div class="terms" id="terms"></div>
         <div class="row"><button class="primary" type="button" data-goto="tab-anwenden">Jetzt anwenden →</button></div>
       </div>
-
-      <!-- 3 · Anwenden -->
-      <div class="pane" id="pane-anwenden" role="tabpanel" aria-labelledby="tab-anwenden" hidden>
-        <article class="box calc">
-          <h3>Zuckermenge ausrechnen</h3>
-          <p class="hint">Übungsmodell: Ein Zuckerwürfel wiegt hier 3 g. Echte Würfel können etwas anders sein.</p>
-          <div class="fields">
-            <label>Zucker je 100 ml (g)<input type="number" id="per100" min="0" max="100" step="0.1" value="10" inputmode="decimal"></label>
-            <label>Menge (ml)<input type="number" id="amount" min="0" max="3000" step="10" value="500" inputmode="numeric"></label>
-          </div>
-          <p class="result" id="calcResult" role="status" aria-live="polite"></p>
-          <p class="cubes" id="cubes" aria-hidden="true"></p>
-          <p class="hint">Rechenweg: Zucker je 100 ml × Menge ÷ 100.</p>
-          <p class="hint">Probiere: Cola (ca. 10,6 g), Apfelsaft (ca. 10 g), Eistee (ca. 7 g), Wasser (0 g) – jeweils je 100 ml.</p>
-        </article>
-
+      <div id="pane-anwenden" role="tabpanel" aria-labelledby="tab-anwenden" hidden>
+        <div id="apply"></div>
         <article class="box">
           <span class="small">Alltagsfall</span>
-          <h3>Deine Pause im Praktikum</h3>
-          <p>Du kaufst jeden Tag in der Pause eine große Flasche Limonade (500 ml). Du möchtest etwas ändern. Was machst du? Warum?</p>
+          <h3 id="case-title"></h3>
+          <p id="case-text"></p>
           <label for="draft">Deine Antwort – Stichpunkte reichen.</label>
           <textarea id="draft" placeholder="Ich würde …, weil …"></textarea>
           <p class="hint">Dein Text bleibt nur in diesem Browser. Er wird nicht bewertet.</p>
-          <details>
-            <summary>Beispielantwort zum Vergleichen</summary>
-            <p class="tip">Ich nehme mir eine Flasche Wasser mit in die Pause. Die Limonade trinke ich höchstens am Wochenende. Begründung: Eine 500-ml-Flasche Limonade hat oft etwa 50 g Zucker. Das ist schon so viel, wie die DGE für einen ganzen Tag als Höchstmenge empfiehlt. Wasser hat keinen Zucker und ist gut für meine Zähne.</p>
-          </details>
+          <details><summary>Beispielantwort zum Vergleichen</summary><p class="tip" id="case-answer"></p></details>
           <p class="tip warn">Prüfe dich: Habe ich eine <strong>konkrete Handlung</strong> genannt? Habe ich sie mit <strong>„weil …“</strong> begründet?</p>
         </article>
-
         <article class="box check">
           <h3>Das kann ich schon</h3>
-          <label><input type="checkbox" data-key="c1"> Ich kann „davon Zucker“ auf dem Etikett finden.</label>
-          <label><input type="checkbox" data-key="c2"> Ich kann den Zucker in einer Portion ausrechnen.</label>
-          <label><input type="checkbox" data-key="c3"> Ich kann Insulin und Insulinresistenz erklären.</label>
-          <label><input type="checkbox" data-key="c4"> Ich kann Folgen von viel Zucker und gute Alternativen nennen.</label>
+          <div id="checks"></div>
           <div class="row"><button class="primary" type="button" data-goto="tab-check">Zum Wissenscheck →</button></div>
         </article>
       </div>
-
-      <!-- 4 · Wissenscheck -->
-      <div class="pane" id="pane-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+      <div id="pane-check" role="tabpanel" aria-labelledby="tab-check" hidden>
         <article class="box" id="quiz" aria-live="polite"></article>
       </div>
     </section>
@@ -358,8 +261,9 @@
       <ul>
         <li><strong>Lernen:</strong> Lies die kurzen Texte. Du kannst sie dir vorlesen lassen.</li>
         <li><strong>Begriffe:</strong> Erkläre ein Wort zuerst selbst. Vergleiche dann.</li>
-        <li><strong>Anwenden:</strong> Rechne und übertrage dein Wissen auf Alltag und Praktikum.</li>
+        <li><strong>Anwenden:</strong> Rechne, probiere aus und übertrage dein Wissen auf Alltag und Praktikum.</li>
         <li><strong>Wissenscheck:</strong> Beantworte acht Fragen. Lies auch die Rückmeldungen.</li>
+        <li><strong>Hilfssprache:</strong> Oben kannst du eine Sprache wählen. Dann siehst du kurze Übersetzungen. Lerne aber mit dem deutschen Text.</li>
       </ul>
       <p>Wenn du mindestens 6 von 8 Fragen beim ersten Versuch richtig hast, ist der Bereich „sicher geübt“. Das ist eine Lernhilfe, keine Note.</p>
     </section>
@@ -369,227 +273,547 @@
     <div class="footer-inner">
       <strong>LEBENSLERNEN</strong><br>
       Für die Ausbildungsvorbereitung · Gesundheit im Alltag
-      <div class="sources">
+      <div style="margin-top:1rem">
         <strong>Quellen &amp; Hinweise</strong>
         <p>Eigene Lerntexte und Übungen, thematisch orientiert an „Umgang mit der eigenen Gesundheit – Ernährung, Drogen, Lärm und Stress“, RAABE 2026. Keine Originalarbeitsblätter oder Testlösungen.</p>
-        <p>Fachliche Grundlagen: <a href="https://www.dge.de/" rel="noopener">DGE</a> · <a href="https://www.diabinfo.de/" rel="noopener">diabinfo</a> · <a href="https://gesund.bund.de/" rel="noopener">gesund.bund</a> · BIÖG · DGUV. Zuckerwerte der Getränke sind ungefähre Beispielwerte.</p>
+        <p>Fachliche Grundlagen: <a href="https://www.dge.de/" rel="noopener">DGE</a> · <a href="https://www.diabinfo.de/" rel="noopener">diabinfo</a> · <a href="https://gesund.bund.de/" rel="noopener">gesund.bund</a> · <a href="https://www.bioeg.de/" rel="noopener">BIÖG</a> · <a href="https://www.infos-cannabis.de/" rel="noopener">infos-cannabis.de</a> · <a href="https://www.dguv.de/" rel="noopener">DGUV</a> · Lärm- und Vibrations-Arbeitsschutzverordnung. Stand: Dezember 2026. Zuckerwerte, Preise und Dezibel-Angaben sind ungefähre Beispielwerte.</p>
+        <p>Die Übersetzungen sind kurze Lernhilfen und ersetzen nicht den deutschen Text.</p>
         <p>Fortschritt und Entwürfe bleiben in diesem Browser. Keine Anmeldung und keine Übermittlung deiner Eingaben. Die Texte dienen dem Lernen und stellen keine persönliche Diagnose dar.</p>
       </div>
       <button class="reset" type="button" id="reset">Lernstand zurücksetzen</button>
     </div>
   </footer>
 
+  <script src="gesund-im-alltag-sprachen.js"></script>
   <script>
   (function () {
+    /* ================= Inhalte (Deutsch) ================= */
+    var TOPICS = {
+      zucker: {
+        nr: '01', sym: '◈', title: 'Zucker', sub: 'Bewusst essen. Etiketten verstehen.', time: '15–20 Min.',
+        intro: 'Du lernst, Zucker auf dem Etikett zu finden, Zuckermengen auszurechnen und im Alltag gute Entscheidungen zu begründen.',
+        learn: [
+          { h: 'Was ist Zucker?',
+            p: 'Zucker gibt dem Körper Energie. Im Blut ist vor allem Glukose. Glukose heißt auch Traubenzucker. Unsere Zellen brauchen Glukose als Energie.<br>Es gibt <strong>freie Zucker</strong>. Das ist Zucker, der in ein Lebensmittel gegeben wird. Auch Zucker in Honig, Sirup und Fruchtsaft ist freier Zucker.<br><strong>Kein</strong> freier Zucker ist Zucker in frischem Obst und Milchzucker in Milch.',
+            tip: 'Ein Apfel hat Zucker. Er hat aber auch Ballaststoffe und Vitamine. Darum ist ein Apfel besser als Apfelsaft.' },
+          { h: 'Das Etikett lesen',
+            p: 'Auf der Packung steht eine Tabelle mit Nährwerten. Suche die Zeile <strong>„Kohlenhydrate – davon Zucker“</strong>. Dort steht der ganze Zucker: der natürliche Zucker und der zugesetzte Zucker zusammen.<br>Die <strong>Zutatenliste</strong> zeigt alle Zutaten. Die Reihenfolge ist wichtig: Was zuerst steht, ist am meisten drin.',
+            tip: 'Achtung: „Ohne Zuckerzusatz“ heißt nicht „ohne Zucker“. Es kann trotzdem natürlicher Zucker drin sein, zum Beispiel aus Früchten.', warn: true,
+            hint: 'Zucker hat viele Namen: Glukose, Fruktose, Saccharose, Glukosesirup, Dextrose, Maltodextrin …' },
+          { h: 'Von 100 ml zur ganzen Flasche',
+            p: 'Die Tabelle zeigt den Zucker meistens für <strong>100 ml</strong> oder <strong>100 g</strong>. Du trinkst aber oft mehr. So rechnest du:<br><strong>Zucker je 100 ml × Menge in ml ÷ 100 = Zucker in der Portion</strong>.<br>Bei festen Lebensmitteln rechnest du genauso, nur mit Gramm.',
+            tip: 'Beispiel: Eine Limonade hat 10 g Zucker je 100 ml. Die Flasche hat 500 ml. 10 × 500 ÷ 100 = <strong>50 g Zucker</strong>. In unserem Modell wiegt ein Zuckerwürfel 3 g. Das sind also ungefähr 17 Zuckerwürfel.' },
+          { h: 'Insulin bringt den Zucker in die Zellen',
+            p: '<strong>Insulin</strong> ist ein Hormon. Es kommt aus der Bauchspeicheldrüse. Insulin hilft den Zellen, Glukose aus dem Blut aufzunehmen. Man kann sagen: Insulin ist wie ein Schlüssel für die Zelle.<br>Bei einer <strong>Insulinresistenz</strong> reagieren die Zellen schlechter auf Insulin. Dann bleibt mehr Zucker im Blut.',
+            tip: 'Typ-2-Diabetes hat mehrere Ursachen, zum Beispiel Veranlagung in der Familie, wenig Bewegung und starkes Übergewicht. Ein Stück Kuchen allein macht keinen Diabetes.' },
+          { h: 'Was passiert bei viel Zucker auf Dauer?',
+            p: 'Wer oft Zucker isst oder trinkt, bekommt leichter <strong>Karies</strong>. Viele süße Getränke liefern viel Energie, aber machen nicht satt. So kann man auf Dauer zu viel Energie aufnehmen. Wer viel Süßes isst, isst oft weniger Gemüse, Obst und Vollkorn. Dann fehlen wichtige Nährstoffe und Ballaststoffe.',
+            tip: 'Typ-1-Diabetes ist eine Autoimmunkrankheit. Das Immunsystem greift die Zellen an, die Insulin bilden. Typ-1-Diabetes kommt <strong>nicht</strong> vom Zuckeressen.' },
+          { h: 'Gute Entscheidungen im Alltag',
+            p: 'Die Deutsche Gesellschaft für Ernährung (DGE) empfiehlt: Höchstens 10 Prozent der Energie am Tag sollen aus freien Zuckern kommen. Für Erwachsene sind das etwa <strong>50 g freier Zucker am Tag</strong>.<br>Gute Getränke sind Wasser und ungesüßter Tee. Gemüse, Obst und Vollkorn sind gut für eine ausgewogene Ernährung. Süßes ist nicht verboten. Es kommt auf die Menge an.',
+            tip: 'Tausche öfter eine Limonade gegen Wasser. Begründung: So nimmst du weniger freien Zucker auf und schützt deine Zähne.' }
+        ],
+        terms: [
+          ['Glukose', 'Glukose ist eine Zuckerart. Man sagt auch Traubenzucker. Sie ist im Blut und gibt den Zellen Energie.'],
+          ['Insulin', 'Insulin ist ein Hormon aus der Bauchspeicheldrüse. Es hilft den Zellen, Glukose aus dem Blut aufzunehmen.'],
+          ['Insulinresistenz', 'Die Zellen reagieren schlechter auf Insulin. Dann bleibt mehr Zucker im Blut.'],
+          ['freie Zucker', 'Zucker, der Lebensmitteln zugesetzt wird, und Zucker in Honig, Sirup und Fruchtsaft. Nicht dazu gehören Zucker in frischem Obst und Milchzucker in Milch.'],
+          ['Ballaststoffe', 'Teile von Pflanzen, die der Körper kaum verdaut. Sie machen satt und sind gut für die Verdauung. Sie sind zum Beispiel in Vollkorn, Gemüse und Obst.'],
+          ['Karies', 'Eine Krankheit der Zähne. Bakterien machen aus Zucker Säure. Die Säure greift den Zahn an und es entstehen Löcher.']
+        ],
+        caseTitle: 'Deine Pause im Praktikum',
+        caseText: 'Du kaufst jeden Tag in der Pause eine große Flasche Limonade (500 ml). Du möchtest etwas ändern. Was machst du? Warum?',
+        caseAnswer: 'Ich nehme mir eine Flasche Wasser mit in die Pause. Die Limonade trinke ich höchstens am Wochenende. Begründung: Eine 500-ml-Flasche Limonade hat oft etwa 50 g Zucker. Das ist schon so viel, wie die DGE für einen ganzen Tag als Höchstmenge empfiehlt. Wasser hat keinen Zucker und ist gut für meine Zähne.',
+        checks: ['Ich kann „davon Zucker“ auf dem Etikett finden.', 'Ich kann den Zucker in einer Portion ausrechnen.', 'Ich kann Insulin und Insulinresistenz erklären.', 'Ich kann Folgen von viel Zucker und gute Alternativen nennen.'],
+        quiz: [
+          { q: 'Welches Getränk ist für den Alltag eine gute Wahl?', a: ['Wasser', 'Limonade', 'Energydrink'], r: 0,
+            ok: 'Richtig. Wasser hat keinen Zucker und löscht den Durst.', no: 'Noch nicht. Limonade und Energydrinks haben oft sehr viel Zucker. Welches Getränk hat 0 g Zucker?' },
+          { q: 'Was steht in der Zeile „Kohlenhydrate – davon Zucker“?', a: ['Nur der zugesetzte Zucker', 'Der ganze Zucker: natürlicher und zugesetzter Zucker', 'Nur der Zucker aus Obst'], r: 1,
+            ok: 'Genau. Die Zeile zeigt den gesamten Zucker im Lebensmittel.', no: 'Noch nicht. Die Zeile trennt nicht zwischen natürlichem und zugesetztem Zucker.' },
+          { q: 'Ein Saft hat 10 g Zucker je 100 ml. Wie viel Zucker sind in einem Glas mit 200 ml?', a: ['10 g', '2 g', '20 g'], r: 2,
+            ok: 'Richtig: 10 × 200 ÷ 100 = 20 g.', no: 'Rechne noch einmal: Zucker je 100 ml × Menge ÷ 100.' },
+          { q: 'Wie ist die Zutatenliste geordnet?', a: ['Nach dem Alphabet', 'Nach der Menge: Was zuerst steht, ist am meisten drin', 'Nach dem Preis der Zutaten'], r: 1,
+            ok: 'Richtig. Steht Zucker weit vorne, ist viel Zucker drin.', no: 'Noch nicht. Schau in Lernbaustein 2: Die Reihenfolge sagt etwas über die Menge.' },
+          { q: 'Was macht Insulin?', a: ['Es hilft den Zellen, Glukose aus dem Blut aufzunehmen.', 'Es macht aus Zucker Säure.', 'Es färbt das Blut rot.'], r: 0,
+            ok: 'Richtig. Insulin ist wie ein Schlüssel für die Zellen.', no: 'Noch nicht. Insulin ist ein Hormon. Es hat mit dem Zucker im Blut zu tun.' },
+          { q: 'Was gehört zu den freien Zuckern?', a: ['Zucker in einem frischen Apfel', 'Zucker in Honig und Fruchtsaft', 'Milchzucker in Milch'], r: 1,
+            ok: 'Richtig. Honig, Sirup und Fruchtsaft zählen zu den freien Zuckern.', no: 'Noch nicht. Zucker in frischem Obst und Milchzucker in Milch sind keine freien Zucker.' },
+          { q: 'Was stimmt über Typ-1-Diabetes?', a: ['Er kommt davon, dass man zu viele Süßigkeiten isst.', 'Er ist eine Autoimmunkrankheit und kommt nicht vom Zuckeressen.', 'Er ist dasselbe wie Karies.'], r: 1,
+            ok: 'Richtig. Beim Typ-1-Diabetes greift das Immunsystem die Zellen an, die Insulin bilden.', no: 'Noch nicht. Lies noch einmal den Hinweis in Lernbaustein 5.' },
+          { q: 'Auf einem Saft steht „ohne Zuckerzusatz“. Was bedeutet das?', a: ['Der Saft hat gar keinen Zucker.', 'Es wurde kein Zucker zugegeben. Natürlicher Zucker aus Früchten kann trotzdem drin sein.', 'Der Saft hat keine Kalorien.'], r: 1,
+            ok: 'Richtig. Früchte haben selbst Zucker. Schau immer auf „davon Zucker“.', no: 'Noch nicht. „Ohne Zuckerzusatz“ heißt nicht „zuckerfrei“.' }
+        ]
+      },
+
+      drogen: {
+        nr: '02', sym: '◎', title: 'Drogen', sub: 'Risiken kennen. Selbst entscheiden.', time: '15–20 Min.',
+        intro: 'Du lernst, was Drogen im Körper machen, wie Sucht entsteht, was das Gesetz sagt und wie du Nein sagen und Hilfe finden kannst.',
+        learn: [
+          { h: 'Was sind Drogen?',
+            p: 'Drogen sind Stoffe, die auf das <strong>Gehirn</strong> wirken. Sie verändern Gefühle, Gedanken und Verhalten.<br><strong>Legale Drogen</strong> darf man unter bestimmten Regeln kaufen, zum Beispiel Alkohol und Nikotin (in Zigaretten und E-Zigaretten). <strong>Illegale Drogen</strong> sind verboten, zum Beispiel Kokain oder Ecstasy.<br><strong>Cannabis</strong> ist für Erwachsene ab 18 Jahren unter strengen Regeln erlaubt. Für alle unter 18 Jahren ist Cannabis verboten.',
+            tip: '„Legal“ heißt nicht „harmlos“. Auch Alkohol und Nikotin machen abhängig und schaden dem Körper.', warn: true },
+          { h: 'Wie entsteht Sucht?',
+            p: 'Sucht oder <strong>Abhängigkeit</strong> bedeutet: Man kann nicht mehr aufhören, obwohl man es möchte.<br>Bei der <strong>körperlichen Abhängigkeit</strong> hat sich der Körper an den Stoff gewöhnt. Ohne den Stoff kommen <strong>Entzugserscheinungen</strong>, zum Beispiel Zittern, Schwitzen oder Unruhe.<br>Bei der <strong>psychischen Abhängigkeit</strong> hat man ein sehr starkes Verlangen. Man denkt immer an den Stoff.<br>Oft braucht man mit der Zeit mehr für dieselbe Wirkung. Das heißt <strong>Toleranz</strong>.',
+            tip: 'Sucht entwickelt sich meistens langsam. Viele Menschen merken lange nicht, dass sie abhängig sind.' },
+          { h: 'Rauchen und Dampfen',
+            p: '<strong>Nikotin</strong> macht sehr schnell abhängig. Tabakrauch enthält viele giftige Stoffe. Einige davon können Krebs auslösen. Rauchen schadet der Lunge, dem Herzen und den Blutgefäßen.<br>Die meisten <strong>E-Zigaretten</strong> und Vapes enthalten auch Nikotin. Auch sie können abhängig machen.<br>Rauchen kostet außerdem viel Geld.',
+            tip: 'Kostenlose Hilfe beim Aufhören: Telefonberatung zur Rauchentwöhnung <strong>0800 8313131</strong>.' },
+          { h: 'Alkohol',
+            p: 'Alkohol wirkt schnell im Gehirn. Man reagiert langsamer und schätzt Gefahren falsch ein. Bei Jugendlichen entwickelt sich das Gehirn noch. Darum kann Alkohol ihnen besonders schaden.<br>Das <strong>Jugendschutzgesetz</strong> sagt: Bier, Wein und Sekt dürfen erst Jugendliche <strong>ab 16 Jahren</strong> kaufen. Schnaps und andere starke Getränke gibt es erst <strong>ab 18 Jahren</strong>.',
+            tip: 'Alkohol bei der Arbeit, im Praktikum und im Straßenverkehr ist sehr gefährlich – besonders an Maschinen.', warn: true },
+          { h: 'Cannabis',
+            p: 'In Cannabis ist der Wirkstoff <strong>THC</strong>. Er wirkt auf das Gehirn. Cannabis kann das <strong>Gedächtnis</strong>, die <strong>Konzentration</strong> und die Motivation verschlechtern. Bei manchen Menschen kann es psychische Krankheiten auslösen.<br>Das Gehirn entwickelt sich bis etwa 25 Jahre. Darum ist das Risiko für junge Menschen besonders hoch.',
+            tip: 'Seit 2024 dürfen Erwachsene ab 18 Jahren eine kleine Menge Cannabis besitzen. Für alle unter 18 Jahren bleibt Cannabis verboten.' },
+          { h: 'Nein sagen und Hilfe holen',
+            p: 'Manchmal drängen Freunde oder eine Gruppe: „Komm, nur einmal!“ Das heißt <strong>Gruppendruck</strong>. Du entscheidest selbst. Du kannst klar und freundlich Nein sagen, zum Beispiel:<br>„Nein danke, ich will nicht.“ – „Ich muss morgen fit sein.“ – „Ich trinke lieber Wasser.“<br>Wenn du dir Sorgen um dich oder andere machst, hol dir Hilfe. Das ist kein Verrat.',
+            tip: 'Sucht &amp; Drogen Hotline: <strong>01806 313031</strong> (rund um die Uhr) · BIÖG-Infotelefon zur Suchtvorbeugung: <strong>0221 892031</strong> · Nummer gegen Kummer: <strong>116 111</strong> (kostenlos, Mo–Sa 14–20 Uhr) · Im Notfall: <strong>112</strong>' }
+        ],
+        terms: [
+          ['Abhängigkeit', 'Man kann einen Stoff nicht mehr weglassen, obwohl man es möchte. Ein anderes Wort ist Sucht.'],
+          ['Entzug', 'Beschwerden wie Zittern, Schwitzen oder Unruhe, wenn der Körper den Stoff nicht mehr bekommt.'],
+          ['Toleranz', 'Man braucht immer mehr von einem Stoff, um dieselbe Wirkung zu spüren.'],
+          ['Nikotin', 'Der Stoff in Zigaretten und den meisten E-Zigaretten, der abhängig macht.'],
+          ['Gruppendruck', 'Freunde oder eine Gruppe drängen dich, etwas zu tun, was du eigentlich nicht willst.'],
+          ['Prävention', 'Vorbeugen: Man schützt sich, bevor ein Problem entsteht.']
+        ],
+        caseTitle: 'Die Party vor dem Praktikumstag',
+        caseText: 'Du bist auf einer Party. Morgen um 7 Uhr beginnt dein Praktikum in einer Werkstatt. Ein Freund bietet dir Alkohol und eine Vape an. Er sagt: „Sei kein Langweiler!“ Was machst du? Warum?',
+        caseAnswer: 'Ich sage: „Nein danke, ich muss morgen fit sein.“ Ich trinke Wasser oder Saftschorle und gehe rechtzeitig nach Hause. Begründung: Mit Alkohol reagiere ich langsamer. In der Werkstatt arbeite ich mit Maschinen, da ist das gefährlich. Nikotin macht schnell abhängig. Ich entscheide selbst, auch wenn andere Druck machen.',
+        checks: ['Ich kann legale und illegale Drogen unterscheiden.', 'Ich kann körperliche und psychische Abhängigkeit erklären.', 'Ich kenne die Altersgrenzen für Alkohol und Cannabis.', 'Ich kann Nein sagen und weiß, wo es Hilfe gibt.'],
+        quiz: [
+          { q: 'Welche Droge ist für Erwachsene in Deutschland legal?', a: ['Alkohol', 'Kokain', 'Ecstasy'], r: 0,
+            ok: 'Richtig. Alkohol ist legal – aber nicht harmlos.', no: 'Noch nicht. Kokain und Ecstasy sind illegale Drogen.' },
+          { q: 'Was bedeutet „Toleranz“?', a: ['Man verträgt den Stoff gar nicht.', 'Man braucht mehr vom Stoff für dieselbe Wirkung.', 'Man hört sofort auf.'], r: 1,
+            ok: 'Richtig. Toleranz ist oft ein Zeichen, dass sich eine Abhängigkeit entwickelt.', no: 'Noch nicht. Schau in Lernbaustein 2.' },
+          { q: 'Was sind Entzugserscheinungen?', a: ['Beschwerden, wenn der Körper den Stoff nicht mehr bekommt', 'Die Wirkung beim ersten Konsum', 'Ein Zeichen, dass man gesund ist'], r: 0,
+            ok: 'Richtig. Zum Beispiel Zittern, Schwitzen oder Unruhe.', no: 'Noch nicht. Denke an die körperliche Abhängigkeit.' },
+          { q: 'Ab welchem Alter dürfen Jugendliche Schnaps kaufen?', a: ['ab 14 Jahren', 'ab 16 Jahren', 'ab 18 Jahren'], r: 2,
+            ok: 'Richtig. Starke Getränke wie Schnaps gibt es erst ab 18 Jahren.', no: 'Noch nicht. Ab 16 gibt es nur Bier, Wein und Sekt.' },
+          { q: 'Was stimmt über E-Zigaretten?', a: ['Sie sind völlig ungefährlich.', 'Die meisten enthalten Nikotin und können abhängig machen.', 'Sie verbessern die Konzentration.'], r: 1,
+            ok: 'Richtig. Auch Vapes enthalten meistens Nikotin.', no: 'Noch nicht. Schau in Lernbaustein 3.' },
+          { q: 'Warum ist Cannabis für junge Menschen besonders riskant?', a: ['Weil es teuer ist', 'Weil sich das Gehirn noch entwickelt', 'Weil es schlecht riecht'], r: 1,
+            ok: 'Richtig. Das Gehirn entwickelt sich bis etwa 25 Jahre.', no: 'Noch nicht. Es geht um das Gehirn.' },
+          { q: 'Ein Freund drängt dich, Alkohol zu trinken. Was ist eine gute Reaktion?', a: ['Mittrinken, damit man nicht auffällt', 'Klar Nein sagen und einen Grund nennen', 'Den Freund beleidigen'], r: 1,
+            ok: 'Richtig. Zum Beispiel: „Nein danke, ich muss morgen fit sein.“', no: 'Noch nicht. Du entscheidest selbst – klar und freundlich.' },
+          { q: 'Wo bekommst du rund um die Uhr Hilfe bei Fragen zu Sucht und Drogen?', a: ['Bei der Sucht & Drogen Hotline', 'Im Fundbüro', 'Bei der Zulassungsstelle'], r: 0,
+            ok: 'Richtig: 01806 313031 – rund um die Uhr.', no: 'Noch nicht. Schau in Lernbaustein 6.' }
+        ]
+      },
+
+      laerm: {
+        nr: '03', sym: '≋', title: 'Lärm / Stress', sub: 'Warnzeichen verstehen. Erholung finden.', time: '20 Min.',
+        intro: 'Du lernst, wie Lärm das Gehör schädigt, wie du dich bei der Arbeit schützt, was Stress im Körper macht und was dir hilft.',
+        learn: [
+          { h: 'Was ist Lärm?',
+            p: 'Wie laut etwas ist, misst man in <strong>Dezibel (dB)</strong>. <strong>Lärm</strong> ist Schall, der stört oder schadet.<br>Beispiele (ungefähr): Flüstern 30 dB · normales Gespräch 60 dB · lauter Straßenverkehr 80 dB · Bohrhammer 100 dB · Disko 110 dB.<br>Wichtig: <strong>10 dB mehr</strong> hört sich ungefähr <strong>doppelt so laut</strong> an.',
+            tip: 'Auch schöne Musik ist Lärm für das Ohr, wenn sie zu laut ist.' },
+          { h: 'Wie Lärm das Ohr schädigt',
+            p: 'Im Innenohr sind sehr feine <strong>Haarsinneszellen</strong>. Sie verwandeln Schall in Signale für das Gehirn. Zu viel Lärm zerstört diese Zellen. Sie wachsen <strong>nicht</strong> nach.<br>Mögliche Folgen sind <strong>Schwerhörigkeit</strong> und <strong>Tinnitus</strong>: ein Pfeifen oder Rauschen im Ohr.<br>Lärm macht außerdem Stress: Das Herz schlägt schneller und die Konzentration sinkt.',
+            tip: 'Ein Hörschaden durch Lärm bleibt für immer. Schütze deine Ohren, bevor es zu spät ist.', warn: true },
+          { h: 'Lärm bei der Arbeit',
+            p: 'Für Lärm bei der Arbeit gibt es Regeln in der <strong>Lärm- und Vibrations-Arbeitsschutzverordnung</strong>. Man misst den Lärm über einen ganzen Arbeitstag.<br>Ab <strong>80 dB(A)</strong> muss der Betrieb Gehörschutz zur Verfügung stellen.<br>Ab <strong>85 dB(A)</strong> müssen die Beschäftigten den Gehörschutz <strong>tragen</strong>.<br>Gehörschutz gibt es als Stöpsel, als Kapselgehörschutz oder als angepasste Otoplastik.',
+            tip: 'Im Praktikum: Trage Gehörschutz immer richtig – auch wenn es „nur kurz“ laut ist.' },
+          { h: 'Kopfhörer und Freizeit',
+            p: 'Laute Musik über Kopfhörer, Konzerte und Diskos können dem Gehör schaden. Eine einfache Faustregel ist die <strong>60-60-Regel</strong>: höchstens 60 Prozent Lautstärke und höchstens 60 Minuten am Stück. Danach braucht das Ohr eine Pause.<br>In der Disko oder beim Konzert helfen Gehörschutzstöpsel. Stell dich nicht direkt vor die Lautsprecher.',
+            tip: 'Wenn deine Ohren nach dem Konzert pfeifen oder alles dumpf klingt, war es zu laut.' },
+          { h: 'Was ist Stress?',
+            p: '<strong>Stress</strong> ist eine Reaktion des Körpers auf Belastung. Der Körper bildet <strong>Stresshormone</strong> wie Adrenalin und Cortisol. Das Herz schlägt schneller, die Muskeln spannen sich an.<br>Kurzer Stress kann helfen, zum Beispiel bei einer Prüfung. Stress über lange Zeit schadet aber.<br><strong>Warnzeichen</strong> sind zum Beispiel: schlecht schlafen, oft Kopf- oder Bauchschmerzen, schnell gereizt sein, sich nicht konzentrieren können.<br>Was Stress auslöst, nennt man <strong>Stressor</strong>: zum Beispiel Prüfungen, Streit, Zeitdruck, Lärm oder Sorgen.',
+            tip: 'Jeder Mensch reagiert anders auf Stress. Wichtig ist, die eigenen Warnzeichen zu kennen.' },
+          { h: 'Gut mit Stress umgehen',
+            p: 'Das kann helfen: <strong>Pausen</strong> machen · sich <strong>bewegen</strong> · genug <strong>schlafen</strong> · ruhig <strong>atmen</strong> · Aufgaben <strong>planen</strong> und eins nach dem anderen machen · mit jemandem <strong>reden</strong>.<br>Ansprechpersonen sind zum Beispiel Freunde, Familie, Lehrkräfte oder die Schulsozialarbeit.',
+            tip: 'Wenn der Stress lange bleibt oder es dir sehr schlecht geht, hol dir Hilfe. Nummer gegen Kummer: <strong>116 111</strong> (kostenlos, Mo–Sa 14–20 Uhr).', warn: true }
+        ],
+        terms: [
+          ['Dezibel', 'Die Maßeinheit für die Lautstärke. Abkürzung: dB.'],
+          ['Tinnitus', 'Ein Pfeifen, Rauschen oder Summen im Ohr, obwohl draußen kein Geräusch ist.'],
+          ['Gehörschutz', 'Stöpsel oder Kapseln, die die Ohren vor Lärm schützen.'],
+          ['Stressor', 'Etwas, das Stress auslöst, zum Beispiel eine Prüfung, Streit oder Zeitdruck.'],
+          ['Stresshormone', 'Stoffe wie Adrenalin und Cortisol. Sie machen den Körper bereit für Leistung.'],
+          ['Entspannung', 'Körper und Kopf werden ruhig. Pausen, Schlaf und Atemübungen helfen dabei.']
+        ],
+        caseTitle: 'Prüfungswoche und Lärm in der Werkstatt',
+        caseText: 'Du hast nächste Woche zwei Prüfungen. Im Praktikum arbeitest du in einer Schreinerei mit lauten Maschinen. Abends hast du oft Kopfschmerzen und schläfst schlecht. Was kannst du tun? Warum?',
+        caseAnswer: 'In der Werkstatt trage ich immer Gehörschutz, weil Lärm die Haarsinneszellen zerstört und auch Stress macht. Für die Prüfungen mache ich einen Lernplan mit Pausen. Abends gehe ich spazieren und lege das Handy früh weg, damit ich besser schlafe. Wenn die Kopfschmerzen bleiben, spreche ich mit meiner Lehrerin oder gehe zum Arzt.',
+        checks: ['Ich kann erklären, was Dezibel bedeutet.', 'Ich weiß, ab wann Gehörschutz bei der Arbeit Pflicht ist.', 'Ich kenne Warnzeichen für zu viel Stress.', 'Ich kann sagen, was mir gegen Stress hilft.'],
+        quiz: [
+          { q: 'In welcher Einheit misst man die Lautstärke?', a: ['in Dezibel (dB)', 'in Kilogramm (kg)', 'in Grad (°C)'], r: 0,
+            ok: 'Richtig. Lautstärke misst man in Dezibel.', no: 'Noch nicht. Schau in Lernbaustein 1.' },
+          { q: 'Was passiert, wenn Lärm die Haarsinneszellen im Ohr zerstört?', a: ['Sie wachsen nach ein paar Tagen nach.', 'Sie wachsen nicht nach. Der Hörschaden bleibt.', 'Man hört danach besser.'], r: 1,
+            ok: 'Richtig. Ein Hörschaden durch Lärm bleibt für immer.', no: 'Noch nicht. Die Zellen können sich nicht erneuern.' },
+          { q: 'Was ist ein Tinnitus?', a: ['Ein Gehörschutz', 'Ein Pfeifen oder Rauschen im Ohr ohne äußeres Geräusch', 'Ein Stresshormon'], r: 1,
+            ok: 'Richtig.', no: 'Noch nicht. Schau bei den Begriffen.' },
+          { q: 'Ab welchem Lärmpegel am Arbeitstag müssen Beschäftigte Gehörschutz tragen?', a: ['ab 60 dB(A)', 'ab 85 dB(A)', 'ab 120 dB(A)'], r: 1,
+            ok: 'Richtig. Ab 80 dB(A) muss der Betrieb Gehörschutz geben, ab 85 dB(A) muss man ihn tragen.', no: 'Noch nicht. Schau in Lernbaustein 3.' },
+          { q: 'Was hilft beim Musikhören mit Kopfhörern?', a: ['Ganz laut stellen, dann hört man den Lärm draußen nicht', 'Leiser stellen und Pausen machen', 'Nur nachts hören'], r: 1,
+            ok: 'Richtig. Denk an die 60-60-Regel.', no: 'Noch nicht. Laut und lange schadet dem Ohr.' },
+          { q: 'Was passiert im Körper bei Stress?', a: ['Der Körper bildet Stresshormone, das Herz schlägt schneller.', 'Der Körper schläft ein.', 'Das Herz bleibt ganz ruhig.'], r: 0,
+            ok: 'Richtig. Zum Beispiel Adrenalin und Cortisol.', no: 'Noch nicht. Schau in Lernbaustein 5.' },
+          { q: 'Was ist ein Warnzeichen für zu viel Stress?', a: ['Mittags Hunger haben', 'Schlecht schlafen und oft Kopfschmerzen haben', 'Gute Laune haben'], r: 1,
+            ok: 'Richtig. Achte auf solche Zeichen.', no: 'Noch nicht. Ein Warnzeichen zeigt, dass es dem Körper nicht gut geht.' },
+          { q: 'Was hilft gegen Stress?', a: ['Noch mehr Energydrinks trinken', 'Alles allein und gleichzeitig machen', 'Pausen, Bewegung und mit jemandem reden'], r: 2,
+            ok: 'Richtig. Auch Schlaf und ruhiges Atmen helfen.', no: 'Noch nicht. Schau in Lernbaustein 6.' }
+        ]
+      }
+    };
+    var ORDER = ['zucker', 'drogen', 'laerm'];
+
+    /* ================= Speicher ================= */
     var KEY = 'gesund-im-alltag-v1';
     function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} }
     var state = load();
-    state.zucker = state.zucker || {};
-    var Z = state.zucker;
+    ORDER.forEach(function (id) { state[id] = state[id] || {}; });
+    var current = null;
+    function S() { return state[current]; }
 
+    var TR = window.GESUND_TR || {};
+    var LANGS = [['de', 'Nur Deutsch'], ['en', 'English'], ['fr', 'Français'], ['uk', 'Українська'], ['ru', 'Русский'], ['fa', 'فارسی'], ['ar', 'العربية'], ['tr', 'Türkçe'], ['so', 'Soomaali'], ['sq', 'Shqip']];
+    var RTL = { ar: 1, fa: 1 };
+    var lang = state.lang && TR[state.lang] ? state.lang : 'de';
+    function tr() { return lang !== 'de' && TR[lang] ? TR[lang] : null; }
+    function trBox(text) {
+      var d = document.createElement('div');
+      d.className = 'tr'; d.lang = lang; d.dir = RTL[lang] ? 'rtl' : 'ltr';
+      var l = document.createElement('span'); l.className = 'trlabel'; l.textContent = '🌐 ' + tr().ui.label;
+      d.appendChild(l); d.appendChild(document.createTextNode(text));
+      return d;
+    }
+
+    /* ================= Karten ================= */
+    var cardsEl = document.getElementById('cards');
+    ORDER.forEach(function (id) {
+      var t = TOPICS[id];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'card'; b.dataset.open = id; b.id = 'card-' + id;
+      b.innerHTML = '<span class="small">BEREICH ' + t.nr + '</span><span class="symbol" aria-hidden="true">' + t.sym + '</span>' +
+        '<h3></h3><p></p><span class="meta"><span>' + t.time + '</span><strong class="st"></strong></span>';
+      b.querySelector('h3').textContent = t.title;
+      b.querySelector('p').textContent = t.sub;
+      cardsEl.appendChild(b);
+    });
     function updateProgress() {
-      var n = Z.sicher ? 1 : 0;
+      var n = 0;
+      ORDER.forEach(function (id) {
+        if (state[id].sicher) n++;
+        var c = document.getElementById('card-' + id);
+        c.querySelector('.st').textContent = state[id].sicher ? '✓ sicher geübt' : 'Thema öffnen ↗';
+        c.classList.toggle('active', id === current);
+      });
       document.getElementById('progress').textContent = n + '/3';
-      var card = document.getElementById('card-zucker');
-      card.classList.toggle('done', !!Z.sicher);
-      document.getElementById('status-zucker').textContent = Z.sicher ? 'sicher geübt' : 'Thema öffnen ↗';
     }
 
-    /* Thema öffnen */
-    var topic = document.getElementById('zucker');
-    function openZucker() {
-      topic.hidden = false;
-      topic.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    /* ================= Thema anzeigen ================= */
+    var topicEl = document.getElementById('thema');
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-open]');
+      if (o) openTopic(o.dataset.open, true);
+    });
+    function openTopic(id, scroll) {
+      if (!TOPICS[id]) return;
+      current = id;
+      var t = TOPICS[id];
+      topicEl.hidden = false;
+      document.getElementById('thema-eyebrow').textContent = 'Bereich ' + t.nr + ' · Wiederholen & Verstehen';
+      document.getElementById('thema-title').textContent = t.title;
+      document.getElementById('thema-intro').textContent = t.intro;
+      select(document.getElementById('tab-lernen'));
+      renderLearn(); renderTerms(); renderApply(); renderQuizStart();
+      updateProgress();
+      try { history.replaceState(null, '', '#' + id); } catch (_) {}
+      if (scroll) topicEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
-    document.getElementById('startZucker').addEventListener('click', openZucker);
-    document.getElementById('card-zucker').addEventListener('click', openZucker);
-    if (location.hash === '#zucker') topic.hidden = false;
 
     /* Tabs */
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
     function select(tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
       if (focus) tab.focus();
-      stopSpeech();
+      stopSpeech(); stopBreath();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t); });
       t.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          var j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-          select(tabs[j], true); e.preventDefault();
+          select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); e.preventDefault();
         }
       });
     });
     document.querySelectorAll('[data-goto]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var t = document.getElementById(b.dataset.goto);
-        select(t); document.querySelector('.tabs').scrollIntoView({ block: 'start' });
+        select(document.getElementById(b.dataset.goto));
+        document.querySelector('.tabs').scrollIntoView({ block: 'start' });
       });
     });
 
     /* Vorlesen */
     var canSpeak = 'speechSynthesis' in window;
     function stopSpeech() { if (canSpeak) speechSynthesis.cancel(); }
-    document.querySelectorAll('.box .read').forEach(function (b) {
-      if (!canSpeak) { b.hidden = true; return; }
-      b.addEventListener('click', function () {
-        stopSpeech();
-        var box = b.closest('.box');
-        var text = box.querySelector('h3').textContent + '. ' +
-          Array.prototype.map.call(box.querySelectorAll('.say, .tip'), function (p) { return p.innerText; }).join(' ');
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'de-DE'; u.rate = 0.9;
-        speechSynthesis.speak(u);
-      });
-    });
     document.getElementById('stopRead').addEventListener('click', stopSpeech);
     if (!canSpeak) document.getElementById('stopRead').hidden = true;
 
-    /* Begriffe */
-    var TERMS = [
-      ['Glukose', 'Glukose ist eine Zuckerart. Man sagt auch Traubenzucker. Sie ist im Blut und gibt den Zellen Energie.'],
-      ['Insulin', 'Insulin ist ein Hormon aus der Bauchspeicheldrüse. Es hilft den Zellen, Glukose aus dem Blut aufzunehmen.'],
-      ['Insulinresistenz', 'Die Zellen reagieren schlechter auf Insulin. Dann bleibt mehr Zucker im Blut.'],
-      ['freie Zucker', 'Zucker, der Lebensmitteln zugesetzt wird, und Zucker in Honig, Sirup und Fruchtsaft. Nicht dazu gehören Zucker in frischem Obst und Milchzucker in Milch.'],
-      ['Ballaststoffe', 'Teile von Pflanzen, die der Körper kaum verdaut. Sie machen satt und sind gut für die Verdauung. Sie sind zum Beispiel in Vollkorn, Gemüse und Obst.'],
-      ['Karies', 'Eine Krankheit der Zähne. Bakterien machen aus Zucker Säure. Die Säure greift den Zahn an und es entstehen Löcher.']
-    ];
-    Z.notes = Z.notes || {};
-    var termsEl = document.getElementById('terms');
-    TERMS.forEach(function (t, i) {
-      var d = document.createElement('details'); d.className = 'term';
-      d.innerHTML = '<summary></summary><label class="hint" for="term' + i + '">Meine Erklärung:</label>' +
-        '<textarea id="term' + i + '" placeholder="… ist …"></textarea>' +
-        '<button class="read" type="button">Lösung zeigen</button>' +
-        '<div class="answer" hidden><strong>Vergleiche:</strong> <span></span></div>';
-      d.querySelector('summary').textContent = t[0];
-      d.querySelector('.answer span').textContent = t[1];
-      var show = d.querySelector('button.read');
-      show.addEventListener('click', function () { d.querySelector('.answer').hidden = false; show.hidden = true; });
-      var ta = d.querySelector('textarea');
-      ta.value = Z.notes[i] || '';
-      ta.addEventListener('input', function () { Z.notes[i] = ta.value; save(); });
-      termsEl.appendChild(d);
-    });
-
-    /* Rechner */
-    var per100 = document.getElementById('per100'), amount = document.getElementById('amount');
-    function calc() {
-      var a = parseFloat(per100.value.replace(',', '.')), b = parseFloat(amount.value.replace(',', '.'));
-      if (!(a >= 0) || !(b >= 0)) { document.getElementById('calcResult').textContent = 'Bitte zwei Zahlen eingeben.'; document.getElementById('cubes').textContent = ''; return; }
-      var g = a * b / 100, w = Math.round(g / 3);
-      var fmt = function (x) { return (Math.round(x * 10) / 10).toLocaleString('de-DE'); };
-      document.getElementById('calcResult').textContent = fmt(g) + ' g Zucker ≈ ' + w + (w === 1 ? ' Zuckerwürfel' : ' Zuckerwürfel');
-      document.getElementById('cubes').textContent = '▪'.repeat(Math.min(w, 120));
+    /* 1 · Lernen */
+    function renderLearn() {
+      var t = TOPICS[current], L = tr(), el = document.getElementById('learn');
+      el.innerHTML = '';
+      t.learn.forEach(function (b, i) {
+        var a = document.createElement('article'); a.className = 'box';
+        a.innerHTML = '<span class="small">Lernbaustein ' + (i + 1) + ' / ' + t.learn.length + '</span><h3></h3>' +
+          '<p class="say">' + b.p + '</p><p class="tip' + (b.warn ? ' warn' : '') + '">' + b.tip + '</p>' +
+          (b.hint ? '<p class="hint"></p>' : '');
+        a.querySelector('h3').textContent = b.h;
+        if (b.hint) a.querySelector('.hint').textContent = b.hint;
+        if (L && L[current]) a.appendChild(trBox(L[current].b[i]));
+        if (canSpeak) {
+          var r = document.createElement('button'); r.type = 'button'; r.className = 'read'; r.textContent = '▷ Vorlesen';
+          r.addEventListener('click', function () {
+            stopSpeech();
+            var u = new SpeechSynthesisUtterance(b.h + '. ' + a.querySelector('.say').innerText + ' ' + a.querySelector('.tip').innerText);
+            u.lang = 'de-DE'; u.rate = 0.9; speechSynthesis.speak(u);
+          });
+          a.appendChild(r);
+        }
+        el.appendChild(a);
+      });
     }
-    per100.addEventListener('input', calc); amount.addEventListener('input', calc); calc();
 
-    /* Entwurf + Checkliste */
-    var draft = document.getElementById('draft');
-    draft.value = Z.draft || '';
-    draft.addEventListener('input', function () { Z.draft = draft.value; save(); });
-    Z.check = Z.check || {};
-    document.querySelectorAll('.check input').forEach(function (c) {
-      c.checked = !!Z.check[c.dataset.key];
-      c.addEventListener('change', function () { Z.check[c.dataset.key] = c.checked; save(); });
-    });
+    /* 2 · Begriffe */
+    function renderTerms() {
+      var t = TOPICS[current], L = tr(), el = document.getElementById('terms'), s = S();
+      s.notes = s.notes || {};
+      el.innerHTML = '';
+      t.terms.forEach(function (term, i) {
+        var d = document.createElement('details'); d.className = 'term';
+        d.innerHTML = '<summary></summary><label class="hint" for="term' + i + '">Meine Erklärung:</label>' +
+          '<textarea id="term' + i + '" placeholder="… ist …"></textarea>' +
+          '<button class="read" type="button">Lösung zeigen</button>' +
+          '<div class="answer" hidden><strong>Vergleiche:</strong> <span></span></div>';
+        var sum = d.querySelector('summary');
+        sum.textContent = term[0];
+        var Lt = L && L[current] && L[current].t[i];
+        if (Lt) {
+          var w = document.createElement('span'); w.className = 'trword'; w.lang = lang; w.dir = RTL[lang] ? 'rtl' : 'ltr';
+          w.textContent = '· ' + Lt[0]; sum.appendChild(w);
+        }
+        d.querySelector('.answer span').textContent = term[1];
+        if (Lt) d.querySelector('.answer').appendChild(trBox(Lt[1]));
+        var show = d.querySelector('button.read');
+        show.addEventListener('click', function () { d.querySelector('.answer').hidden = false; show.hidden = true; });
+        var ta = d.querySelector('textarea');
+        ta.value = s.notes[i] || '';
+        ta.addEventListener('input', function () { s.notes[i] = ta.value; save(); });
+        el.appendChild(d);
+      });
+    }
 
-    /* Wissenscheck */
-    var Q = [
-      { q: 'Welches Getränk ist für den Alltag eine gute Wahl?', a: ['Wasser', 'Limonade', 'Energydrink'], r: 0,
-        ok: 'Richtig. Wasser hat keinen Zucker und löscht den Durst.',
-        no: 'Noch nicht. Limonade und Energydrinks haben oft sehr viel Zucker. Welches Getränk hat 0 g Zucker?' },
-      { q: 'Was steht in der Zeile „Kohlenhydrate – davon Zucker“?', a: ['Nur der zugesetzte Zucker', 'Der ganze Zucker: natürlicher und zugesetzter Zucker', 'Nur der Zucker aus Obst'], r: 1,
-        ok: 'Genau. Die Zeile zeigt den gesamten Zucker im Lebensmittel.',
-        no: 'Noch nicht. Die Zeile trennt nicht zwischen natürlichem und zugesetztem Zucker.' },
-      { q: 'Ein Saft hat 10 g Zucker je 100 ml. Wie viel Zucker sind in einem Glas mit 200 ml?', a: ['10 g', '2 g', '20 g'], r: 2,
-        ok: 'Richtig: 10 × 200 ÷ 100 = 20 g.',
-        no: 'Rechne noch einmal: Zucker je 100 ml × Menge ÷ 100.' },
-      { q: 'Wie ist die Zutatenliste geordnet?', a: ['Nach dem Alphabet', 'Nach der Menge: Was zuerst steht, ist am meisten drin', 'Nach dem Preis der Zutaten'], r: 1,
-        ok: 'Richtig. Steht Zucker weit vorne, ist viel Zucker drin.',
-        no: 'Noch nicht. Schau in Lernbaustein 2: Die Reihenfolge sagt etwas über die Menge.' },
-      { q: 'Was macht Insulin?', a: ['Es hilft den Zellen, Glukose aus dem Blut aufzunehmen.', 'Es macht aus Zucker Säure.', 'Es färbt das Blut rot.'], r: 0,
-        ok: 'Richtig. Insulin ist wie ein Schlüssel für die Zellen.',
-        no: 'Noch nicht. Insulin ist ein Hormon. Es hat mit dem Zucker im Blut zu tun.' },
-      { q: 'Was gehört zu den freien Zuckern?', a: ['Zucker in einem frischen Apfel', 'Zucker in Honig und Fruchtsaft', 'Milchzucker in Milch'], r: 1,
-        ok: 'Richtig. Honig, Sirup und Fruchtsaft zählen zu den freien Zuckern.',
-        no: 'Noch nicht. Zucker in frischem Obst und Milchzucker in Milch sind keine freien Zucker.' },
-      { q: 'Was stimmt über Typ-1-Diabetes?', a: ['Er kommt davon, dass man zu viele Süßigkeiten isst.', 'Er ist eine Autoimmunkrankheit und kommt nicht vom Zuckeressen.', 'Er ist dasselbe wie Karies.'], r: 1,
-        ok: 'Richtig. Beim Typ-1-Diabetes greift das Immunsystem die Zellen an, die Insulin bilden.',
-        no: 'Noch nicht. Lies noch einmal den Hinweis in Lernbaustein 5.' },
-      { q: 'Auf einem Saft steht „ohne Zuckerzusatz“. Was bedeutet das?', a: ['Der Saft hat gar keinen Zucker.', 'Es wurde kein Zucker zugegeben. Natürlicher Zucker aus Früchten kann trotzdem drin sein.', 'Der Saft hat keine Kalorien.'], r: 1,
-        ok: 'Richtig. Früchte haben selbst Zucker. Schau immer auf „davon Zucker“.',
-        no: 'Noch nicht. „Ohne Zuckerzusatz“ heißt nicht „zuckerfrei“.' }
-    ];
+    /* 3 · Anwenden */
+    var applyEl = document.getElementById('apply');
+    function renderApply() {
+      var t = TOPICS[current], s = S();
+      stopBreath();
+      applyEl.innerHTML = '';
+      ({ zucker: applyZucker, drogen: applyDrogen, laerm: applyLaerm })[current]();
+      document.getElementById('case-title').textContent = t.caseTitle;
+      document.getElementById('case-text').textContent = t.caseText;
+      document.getElementById('case-answer').textContent = t.caseAnswer;
+      var draft = document.getElementById('draft');
+      draft.value = s.draft || '';
+      draft.oninput = function () { s.draft = draft.value; save(); };
+      var ch = document.getElementById('checks'); ch.innerHTML = '';
+      s.check = s.check || {};
+      t.checks.forEach(function (txt, i) {
+        var l = document.createElement('label');
+        var c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!s.check[i];
+        c.addEventListener('change', function () { s.check[i] = c.checked; save(); });
+        l.appendChild(c); l.appendChild(document.createTextNode(' ' + txt));
+        ch.appendChild(l);
+      });
+    }
+    function box(cls, html) { var a = document.createElement('article'); a.className = 'box ' + (cls || ''); a.innerHTML = html; applyEl.appendChild(a); return a; }
+    function num(v) { return parseFloat(String(v).replace(',', '.')); }
+    function fmt(x, d) { return x.toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 1 }); }
+
+    function applyZucker() {
+      var a = box('calc',
+        '<h3>Zuckermenge ausrechnen</h3><p class="hint">Übungsmodell: Ein Zuckerwürfel wiegt hier 3 g. Echte Würfel können etwas anders sein.</p>' +
+        '<div class="fields"><label>Zucker je 100 ml (g)<input type="number" id="per100" min="0" max="100" step="0.1" value="10" inputmode="decimal"></label>' +
+        '<label>Menge (ml)<input type="number" id="amount" min="0" max="3000" step="10" value="500" inputmode="numeric"></label></div>' +
+        '<p class="result" role="status" aria-live="polite"></p><p class="cubes" aria-hidden="true"></p>' +
+        '<p class="hint">Rechenweg: Zucker je 100 ml × Menge ÷ 100.</p>' +
+        '<p class="hint">Probiere: Cola (ca. 10,6 g), Apfelsaft (ca. 10 g), Eistee (ca. 7 g), Wasser (0 g) – jeweils je 100 ml.</p>');
+      var p = a.querySelector('#per100'), m = a.querySelector('#amount');
+      function calc() {
+        var x = num(p.value), y = num(m.value);
+        if (!(x >= 0) || !(y >= 0)) { a.querySelector('.result').textContent = 'Bitte zwei Zahlen eingeben.'; a.querySelector('.cubes').textContent = ''; return; }
+        var g = x * y / 100, w = Math.round(g / 3);
+        a.querySelector('.result').textContent = fmt(g) + ' g Zucker ≈ ' + w + ' Zuckerwürfel';
+        a.querySelector('.cubes').textContent = '▪'.repeat(Math.min(w, 120));
+      }
+      p.addEventListener('input', calc); m.addEventListener('input', calc); calc();
+    }
+
+    function applyDrogen() {
+      var a = box('calc',
+        '<h3>Was kostet Rauchen?</h3><p class="hint">Der Preis ist ein Beispielwert. Trage den Preis ein, den du kennst.</p>' +
+        '<div class="fields"><label>Schachteln pro Woche<input type="number" id="packs" min="0" max="50" step="1" value="5" inputmode="numeric"></label>' +
+        '<label>Preis pro Schachtel (€)<input type="number" id="price" min="0" max="50" step="0.1" value="9" inputmode="decimal"></label></div>' +
+        '<p class="result" role="status" aria-live="polite"></p><p class="hint" id="spend"></p>' +
+        '<p class="hint">Rechenweg: Schachteln pro Woche × Preis × 52 Wochen = Kosten im Jahr.</p>');
+      var pk = a.querySelector('#packs'), pr = a.querySelector('#price');
+      function calc() {
+        var x = num(pk.value), y = num(pr.value);
+        if (!(x >= 0) || !(y >= 0)) { a.querySelector('.result').textContent = 'Bitte zwei Zahlen eingeben.'; a.querySelector('#spend').textContent = ''; return; }
+        var year = x * y * 52;
+        a.querySelector('.result').textContent = fmt(year, 2) + ' € im Jahr';
+        a.querySelector('#spend').textContent = 'Das sind etwa ' + fmt(year / 12, 2) + ' € im Monat. Was könntest du stattdessen mit dem Geld machen?';
+      }
+      pk.addEventListener('input', calc); pr.addEventListener('input', calc); calc();
+
+      box('', '<span class="small">Übung</span><h3>So kannst du Nein sagen</h3>' +
+        '<p>Lies die Sätze laut. Welcher passt zu dir? Schreibe einen eigenen Satz in den Alltagsfall unten.</p>' +
+        '<ul><li>„Nein danke, ich will nicht.“</li><li>„Ich muss morgen fit sein – ich habe Praktikum.“</li>' +
+        '<li>„Ich trinke lieber Wasser.“</li><li>„Das ist nichts für mich. Lass uns lieber etwas anderes machen.“</li></ul>' +
+        '<p class="tip">Ein klares Nein ist genug. Du musst dich nicht lange erklären.</p>');
+    }
+
+    var breathTimer = null;
+    function stopBreath() {
+      if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+      var c = document.getElementById('circle'), b = document.getElementById('breathBtn');
+      if (c) { c.className = 'circle'; c.textContent = 'Start'; }
+      if (b) b.textContent = 'Atemübung starten (1 Minute)';
+    }
+    function applyLaerm() {
+      var SRC = [['Flüstern', 30], ['Gespräch', 60], ['Staubsauger', 70], ['Straßenverkehr', 80], ['Kopfhörer laut', 95], ['Bohrhammer', 100], ['Kreissäge', 105], ['Disko / Konzert', 110], ['Düsenflugzeug nah', 130]];
+      var a = box('calc',
+        '<h3>Wie laut ist das?</h3><p class="hint">Wähle eine Geräuschquelle. Die Werte sind ungefähre Beispielwerte.</p>' +
+        '<div class="sources"></div><div class="meter" aria-hidden="true"><span></span></div>' +
+        '<div class="scale" aria-hidden="true"><span>0</span><span>35</span><span>70</span><span>105</span><span>140 dB</span></div>' +
+        '<p class="result" role="status" aria-live="polite"></p><p class="tip" id="noiseTip"></p>');
+      var wrap = a.querySelector('.sources');
+      SRC.forEach(function (s, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () { pick(i); });
+        wrap.appendChild(b);
+      });
+      function pick(i) {
+        var s = SRC[i];
+        wrap.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+        a.querySelector('.meter span').style.left = 'calc(' + (s[1] / 140 * 100) + '% - 2px)';
+        a.querySelector('.result').textContent = s[0] + ': etwa ' + s[1] + ' dB';
+        var t = a.querySelector('#noiseTip');
+        t.className = 'tip' + (s[1] >= 80 ? ' warn' : '');
+        t.textContent = s[1] < 80 ? 'Unter 80 dB: Für das Gehör meistens unbedenklich. Trotzdem stört Lärm beim Lernen und kann Stress machen.'
+          : s[1] < 85 ? 'Ab 80 dB(A) über einen Arbeitstag: Der Betrieb muss Gehörschutz zur Verfügung stellen.'
+          : 'Ab 85 dB(A) über einen Arbeitstag: Gehörschutz muss getragen werden. In der Freizeit: Abstand halten, Pausen machen, Stöpsel benutzen.';
+      }
+      pick(1);
+
+      var b = box('', '<span class="small">Ausprobieren</span><h3>Atemübung gegen Stress</h3>' +
+        '<p>4 Sekunden einatmen, 6 Sekunden ausatmen. Langes Ausatmen beruhigt den Körper.</p>' +
+        '<div class="breath"><div class="circle" id="circle" aria-live="polite">Start</div></div>' +
+        '<div class="row"><button class="ghost" type="button" id="breathBtn">Atemübung starten (1 Minute)</button></div>');
+      var circle = b.querySelector('#circle'), btn = b.querySelector('#breathBtn');
+      btn.addEventListener('click', function () {
+        if (breathTimer) { stopBreath(); return; }
+        var round = 0; btn.textContent = 'Stopp';
+        (function step() {
+          if (round >= 6) { stopBreath(); circle.textContent = 'Gut gemacht!'; return; }
+          circle.className = 'circle in'; circle.textContent = 'Einatmen';
+          breathTimer = setTimeout(function () {
+            circle.className = 'circle out'; circle.textContent = 'Ausatmen';
+            breathTimer = setTimeout(function () { round++; step(); }, 6000);
+          }, 4000);
+        })();
+      });
+    }
+
+    /* 4 · Wissenscheck */
     var quiz = document.getElementById('quiz');
     var idx = 0, firstRight = 0, tried = false;
-
+    function renderQuizStart() { idx = 0; firstRight = 0; renderQ(); }
     function renderQ() {
-      var item = Q[idx]; tried = false;
+      var t = TOPICS[current], item = t.quiz[idx]; tried = false;
       quiz.innerHTML =
-        '<div class="qtop"><span>WISSENSCHECK · Zucker</span><span>Frage ' + (idx + 1) + ' von ' + Q.length + '</span></div>' +
-        '<div class="bar"><span style="width:' + (idx / Q.length * 100) + '%"></span></div>' +
-        '<h3 tabindex="-1"></h3><p class="hint">Wähle eine Antwort. Bei einem Fehler kannst du es noch einmal versuchen.</p>' +
+        '<div class="qtop"><span>WISSENSCHECK · ' + t.title + '</span><span>Frage ' + (idx + 1) + ' von ' + t.quiz.length + '</span></div>' +
+        '<div class="bar"><span style="width:' + (idx / t.quiz.length * 100) + '%"></span></div>' +
+        '<h3 tabindex="-1"></h3><div class="qtr"></div><p class="hint">Wähle eine Antwort. Bei einem Fehler kannst du es noch einmal versuchen.</p>' +
         '<div class="options"></div><p class="feedback" hidden></p><div class="row" hidden><button class="primary" type="button"></button></div>';
       quiz.querySelector('h3').textContent = item.q;
+      updateQtr();
       var opts = quiz.querySelector('.options'), fb = quiz.querySelector('.feedback'), row = quiz.querySelector('.row'), next = row.querySelector('button');
-      next.textContent = idx < Q.length - 1 ? 'Nächste Frage →' : 'Ergebnis ansehen →';
+      next.textContent = idx < t.quiz.length - 1 ? 'Nächste Frage →' : 'Ergebnis ansehen →';
       item.a.forEach(function (txt, i) {
-        var b = document.createElement('button'); b.type = 'button';
-        b.textContent = 'ABC'[i] + ' · ' + txt;
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'ABC'[i] + ' · ' + txt;
         b.addEventListener('click', function () {
           var right = i === item.r;
           if (!tried && right) firstRight++;
-          tried = true;
-          fb.hidden = false;
+          tried = true; fb.hidden = false;
           if (right) {
-            b.classList.add('right');
-            fb.className = 'feedback good'; fb.textContent = '✓ ' + item.ok;
+            b.classList.add('right'); fb.className = 'feedback good'; fb.textContent = '✓ ' + item.ok;
             opts.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
             row.hidden = false; next.focus();
           } else {
-            b.classList.add('wrong'); b.disabled = true;
-            fb.className = 'feedback bad'; fb.textContent = '✗ ' + item.no;
+            b.classList.add('wrong'); b.disabled = true; fb.className = 'feedback bad'; fb.textContent = '✗ ' + item.no;
           }
         });
         opts.appendChild(b);
       });
-      next.addEventListener('click', function () { idx++; idx < Q.length ? renderQ() : result(); quiz.querySelector('h3').focus(); });
+      next.addEventListener('click', function () { idx++; idx < t.quiz.length ? renderQ() : result(); quiz.querySelector('h3').focus(); });
     }
-
+    function updateQtr() {
+      var q = quiz.querySelector('.qtr'); if (!q) return;
+      q.innerHTML = '';
+      var L = tr();
+      if (L && L[current] && L[current].q[idx]) q.appendChild(trBox(L[current].q[idx]));
+    }
     function result() {
-      var ok = firstRight >= 6;
-      if (ok) Z.sicher = true;
-      Z.best = Math.max(Z.best || 0, firstRight);
+      var t = TOPICS[current], s = S(), ok = firstRight >= 6;
+      if (ok) s.sicher = true;
+      s.best = Math.max(s.best || 0, firstRight);
       save(); updateProgress();
+      var others = ORDER.filter(function (id) { return id !== current && !state[id].sicher; });
       quiz.innerHTML =
-        '<div class="qtop"><span>WISSENSCHECK · Zucker</span><span>fertig</span></div>' +
+        '<div class="qtop"><span>WISSENSCHECK · ' + t.title + '</span><span>fertig</span></div>' +
         '<div class="bar"><span style="width:100%"></span></div>' +
-        '<h3 tabindex="-1">' + firstRight + ' von ' + Q.length + ' beim ersten Versuch richtig</h3>' +
+        '<h3 tabindex="-1">' + firstRight + ' von ' + t.quiz.length + ' beim ersten Versuch richtig</h3>' +
         '<p class="feedback ' + (ok ? 'good' : 'bad') + '">' +
-        (ok ? '✓ Super! Der Bereich Zucker ist jetzt „sicher geübt“.'
+        (ok ? '✓ Super! Der Bereich ' + t.title + ' ist jetzt „sicher geübt“.'
             : 'Du bist auf einem guten Weg. Lies die Lernbausteine noch einmal und versuche es wieder. Ab 6 richtigen Antworten ist der Bereich „sicher geübt“.') +
         '</p><div class="row"><button class="ghost" type="button" id="again">Noch einmal üben</button>' +
-        '<button class="ghost" type="button" id="toLearn">Zurück zum Lernen</button></div>';
-      document.getElementById('again').addEventListener('click', function () { idx = 0; firstRight = 0; renderQ(); });
-      document.getElementById('toLearn').addEventListener('click', function () { select(document.getElementById('tab-lernen')); });
+        (others.length ? '<button class="primary" type="button" data-open="' + others[0] + '">Weiter mit ' + TOPICS[others[0]].title + ' →</button>' : '') + '</div>';
+      document.getElementById('again').addEventListener('click', renderQuizStart);
     }
-    renderQ();
+
+    /* ================= Hilfssprache ================= */
+    var sel = document.getElementById('lang');
+    LANGS.forEach(function (l) {
+      if (l[0] !== 'de' && !TR[l[0]]) return;
+      var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o);
+    });
+    sel.value = lang;
+    function applyLang() {
+      var w = document.getElementById('welcome'), L = tr();
+      w.hidden = !L;
+      if (L) { w.textContent = '🌐 ' + L.ui.welcome; w.lang = lang; w.dir = RTL[lang] ? 'rtl' : 'ltr'; }
+      if (current) { renderLearn(); renderTerms(); updateQtr(); }
+    }
+    sel.addEventListener('change', function () { lang = sel.value; state.lang = lang; save(); applyLang(); });
 
     /* Zurücksetzen */
     document.getElementById('reset').addEventListener('click', function () {
       if (!confirm('Lernstand, Notizen und Entwürfe löschen?')) return;
       try { localStorage.removeItem(KEY); } catch (_) {}
+      try { history.replaceState(null, '', location.pathname); } catch (_) {}
       location.reload();
     });
 
+    applyLang();
+    var h = location.hash.slice(1);
+    if (TOPICS[h]) openTopic(h, false);
     updateProgress();
   })();
   </script>
