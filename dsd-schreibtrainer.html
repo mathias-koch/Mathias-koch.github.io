@@ -453,6 +453,7 @@
     </div>
   </div>
 
+  <div id="trainerwrap" hidden>
   <!-- Schreibtrainer (bisheriger Bereich) -->
   <div class="divider" id="schreibtrainer">
     <h2>Schreibtrainer</h2>
@@ -498,7 +499,7 @@
     <div class="result" id="result" aria-live="polite">0 von 6 Punkten erledigt.</div>
     <p class="count">Tipp: Zeige deinen Text deiner Lehrkraft und bitte um Feedback.</p>
   </section>
-
+  </div>
 </main>
 
 <footer>
@@ -1041,7 +1042,7 @@
       st.model.hidden = false;
       st.yours.textContent = st.ta.value.trim();
       if (!solved["w" + i]) { solved["w" + i] = true; updateStars(); }
-      if (i < 3) { ST[i + 1].card.hidden = false; }
+      if (i < 3) { ST[i + 1].card.hidden = false; } else { document.getElementById("trainerwrap").hidden = false; }
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       st.model.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       try { st.model.focus({ preventScroll: true }); } catch (e) {}
