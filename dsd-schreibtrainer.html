@@ -260,9 +260,37 @@
     <div class="tr" data-k="tips" hidden></div>
   </section>
 
+  <!-- 4 Quiz -->
+  <section class="card" id="quiz">
+    <h2>4. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
+
+    <div class="q" id="q1">
+      <div><b>Frage 1:</b> Welcher Satz gibt den Originalsatz mit eigenen Wörtern wieder?<br>
+        <i>Originalsatz: „Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und für Freunde.“</i></div>
+      <div class="tr" data-k="q1" hidden></div>
+      <div class="opts">
+        <button type="button" data-ok="0">„Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und Freunde.“</button>
+        <button type="button" data-ok="1">„Schüler mit einem Nebenjob können weniger lernen und treffen seltener ihre Freunde.“</button>
+        <button type="button" data-ok="0">„Jugendliche arbeiten gern nach der Schule.“</button>
+      </div>
+      <div class="fb" hidden></div>
+    </div>
+
+    <div class="q" id="q2">
+      <div><b>Frage 2:</b> Welche Reihenfolge ist in der Aufgabe richtig?</div>
+      <div class="tr" data-k="q2" hidden></div>
+      <div class="opts">
+        <button type="button" data-ok="0">Meinung → Erfahrung → Text wiedergeben</button>
+        <button type="button" data-ok="0">Erfahrung → Text wiedergeben → Meinung</button>
+        <button type="button" data-ok="1">Text wiedergeben → Erfahrung → Meinung</button>
+      </div>
+      <div class="fb" hidden></div>
+    </div>
+  </section>
+
   <!-- 4 Schreibaufgabe Teil 1 -->
   <section class="card stage" id="write1">
-    <h2>4. Jetzt schreibst du: Teil 1 <span class="tri" data-k="h_w" hidden></span></h2>
+    <h2>5. Jetzt schreibst du: Teil 1 <span class="tri" data-k="h_w" hidden></span></h2>
     <p>Jetzt bist du dran! Gib den Text mit eigenen Wörtern wieder. Das ist Teil 1 der Aufgabe. Versuche es zuerst allein. Danach siehst du die Musterlösung für Teil 1.</p>
     <div class="tr" data-k="w_intro" hidden></div>
     <details class="text-box">
@@ -326,7 +354,7 @@
 
   <!-- 5 Schreibaufgabe Teil 2 -->
   <section class="card stage" id="write2" hidden>
-    <h2>5. Jetzt schreibst du: Teil 2 – Erfahrung <span class="tri" data-k="h_w2" hidden></span></h2>
+    <h2>6. Jetzt schreibst du: Teil 2 – Erfahrung <span class="tri" data-k="h_w2" hidden></span></h2>
     <p>Sehr gut! Jetzt kommt Teil 2. Berichte von deinen Erfahrungen. Hast du selbst schon einmal neben der Schule gearbeitet? Oder kennst du jemanden, der das tut? Wenn du keine Erfahrung hast, erzähle von einer anderen Arbeit (zum Beispiel Hilfe zu Hause oder ein Praktikum) oder denke dir eine kurze Geschichte aus. Versuche es zuerst allein. Danach siehst du die Musterlösung bis Teil 2.</p>
     <div class="tr" data-k="w2_intro" hidden></div>
 
@@ -369,7 +397,7 @@
 
   <!-- 6 Schreibaufgabe Teil 3 -->
   <section class="card stage" id="write3" hidden>
-    <h2>6. Jetzt schreibst du: Teil 3 – Meinung <span class="tri" data-k="h_w3" hidden></span></h2>
+    <h2>7. Jetzt schreibst du: Teil 3 – Meinung <span class="tri" data-k="h_w3" hidden></span></h2>
     <p>Zum Schluss kommt Teil 3. Sage deine Meinung: Findest du einen Nebenjob neben der Schule gut oder nicht gut? Nenne mindestens einen Grund. Versuche es zuerst allein. Danach siehst du die ganze Musterlösung.</p>
     <div class="tr" data-k="w3_intro" hidden></div>
 
@@ -416,39 +444,14 @@
     </div>
   </section>
 
-  <!-- 7 Quiz -->
-  <section class="card" id="quiz">
-    <h2>7. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
-
-    <div class="q" id="q1">
-      <div><b>Frage 1:</b> Welcher Satz gibt den Originalsatz mit eigenen Wörtern wieder?<br>
-        <i>Originalsatz: „Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und für Freunde.“</i></div>
-      <div class="tr" data-k="q1" hidden></div>
-      <div class="opts">
-        <button type="button" data-ok="0">„Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und Freunde.“</button>
-        <button type="button" data-ok="1">„Schüler mit einem Nebenjob können weniger lernen und treffen seltener ihre Freunde.“</button>
-        <button type="button" data-ok="0">„Jugendliche arbeiten gern nach der Schule.“</button>
-      </div>
-      <div class="fb" hidden></div>
-    </div>
-
-    <div class="q" id="q2">
-      <div><b>Frage 2:</b> Welche Reihenfolge ist in der Aufgabe richtig?</div>
-      <div class="tr" data-k="q2" hidden></div>
-      <div class="opts">
-        <button type="button" data-ok="0">Meinung → Erfahrung → Text wiedergeben</button>
-        <button type="button" data-ok="0">Erfahrung → Text wiedergeben → Meinung</button>
-        <button type="button" data-ok="1">Text wiedergeben → Erfahrung → Meinung</button>
-      </div>
-      <div class="fb" hidden></div>
-    </div>
-
+  <!-- Abschluss -->
+  <div class="wrap-done">
     <div class="done" id="done" hidden aria-live="polite">
       <b>🎉 Station 1 geschafft!</b> Du weißt jetzt, was die Aufgabe will und was „mit eigenen Wörtern“ heißt.
       <div class="tr" data-k="fb_done" hidden></div>
       <a class="next" href="#schreibtrainer">Weiter zum Schreibtrainer ↓</a>
     </div>
-  </section>
+  </div>
 
   <!-- Schreibtrainer (bisheriger Bereich) -->
   <div class="divider" id="schreibtrainer">
