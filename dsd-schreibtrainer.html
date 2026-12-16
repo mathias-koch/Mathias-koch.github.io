@@ -126,6 +126,7 @@
   .yours .lbl { font-weight: 700; margin-bottom: 4px; }
   .yours p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   #model:focus { outline: none; }
+  button.reset { font: inherit; font-size: .85rem; padding: 8px 12px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
   .modelbox, .stage { scroll-margin-top: 72px; }
   .modelbox { margin-top: 18px; border-top: 2px dashed var(--line, #ccc); padding-top: 6px; }
   .checks .tr { margin-top: 4px; }
@@ -504,6 +505,8 @@
 
 <footer>
   <p>Zuletzt aktualisiert: Dezember 2026</p>
+  <p class="count">Deine Texte werden nur in diesem Browser auf diesem Gerät gespeichert.</p>
+  <p><button type="button" id="resetprog" class="reset">Meinen Fortschritt löschen</button></p>
 </footer>
 
 <script>
@@ -1036,18 +1039,20 @@
 
   [1, 2, 3].forEach(function (i) {
     ST[i].ta.addEventListener("input", function () { updateWrite(i); });
-    ST[i].btn.addEventListener("click", function () {
-      var st = ST[i];
-      if (countWords(st.ta.value) < MIN_WORDS[i]) { return; }
-      st.model.hidden = false;
-      st.yours.textContent = st.ta.value.trim();
-      if (!solved["w" + i]) { solved["w" + i] = true; updateStars(); }
-      if (i < 3) { ST[i + 1].card.hidden = false; } else { document.getElementById("trainerwrap").hidden = false; }
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      st.model.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      try { st.model.focus({ preventScroll: true }); } catch (e) {}
-    });
+    ST[i].btn.addEventListener("click", function () { unlockStage(i, true); });
   });
+  function unlockStage(i, scroll) {
+    var st = ST[i];
+    if (countWords(st.ta.value) < MIN_WORDS[i]) { return; }
+    st.model.hidden = false;
+    st.yours.textContent = st.ta.value.trim();
+    if (!solved["w" + i]) { solved["w" + i] = true; updateStars(); }
+    if (i < 3) { ST[i + 1].card.hidden = false; } else { document.getElementById("trainerwrap").hidden = false; }
+    if (!scroll) { return; }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    st.model.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    try { st.model.focus({ preventScroll: true }); } catch (e) {}
+  }
   updateAllWrite();
 
   /* ---------- Schreibtrainer (bisher) ---------- */
@@ -1122,6 +1127,53 @@
       : n + " von " + boxes.length + " Punkten erledigt.";
   }
   Array.prototype.forEach.call(boxes, function (b) { b.addEventListener("change", update); });
+
+  /* ---------- Speichern im Browser (nur auf diesem Gerät) ---------- */
+  var SAVE_KEY = "dsd-progress-v1";
+  function saveProgress() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        t: [ST[1].ta.value, ST[2].ta.value, ST[3].ta.value],
+        u: [!ST[1].model.hidden, !ST[2].model.hidden, !ST[3].model.hidden],
+        q1: !!solved.q1, q2: !!solved.q2,
+        tr: document.getElementById("text").value,
+        ch: Array.prototype.map.call(document.querySelectorAll("#checks input"), function (b) { return b.checked; })
+      }));
+    } catch (e) {}
+  }
+  function restoreProgress() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) {}
+    if (!d) { return false; }
+    [1, 2, 3].forEach(function (i) { ST[i].ta.value = (d.t && d.t[i - 1]) || ""; updateWrite(i); });
+    [1, 2, 3].forEach(function (i) { if (d.u && d.u[i - 1]) { unlockStage(i, false); } });
+    ["q1", "q2"].forEach(function (id) {
+      if (d[id]) { document.querySelector("#" + id + " .opts button[data-ok=\"1\"]").click(); }
+    });
+    ta.value = d.tr || "";
+    ta.dispatchEvent(new Event("input"));
+    Array.prototype.forEach.call(boxes, function (b, k) { b.checked = !!(d.ch && d.ch[k]); });
+    update();
+    return true;
+  }
+  var restored = restoreProgress();
+  Array.prototype.forEach.call(document.querySelectorAll("textarea, #checks input"), function (el) {
+    el.addEventListener("input", saveProgress); el.addEventListener("change", saveProgress);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("button.main, .opts button"), function (b) {
+    b.addEventListener("click", saveProgress);
+  });
+  var resetBtn = document.getElementById("resetprog"), resetTimer;
+  resetBtn.addEventListener("click", function () {
+    if (resetBtn.dataset.armed !== "1") {
+      resetBtn.dataset.armed = "1"; resetBtn.textContent = "Wirklich alles löschen? Noch einmal tippen.";
+      resetTimer = setTimeout(function () { resetBtn.dataset.armed = ""; resetBtn.textContent = "Meinen Fortschritt löschen"; }, 5000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    location.reload();
+  });
 
   setLang(cur);
 </script>
