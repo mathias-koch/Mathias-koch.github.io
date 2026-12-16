@@ -49,7 +49,11 @@
 
   /* Karte */
   .map-wrap { position: relative; max-width: calc(78vh * 600 / 700); margin: 0 auto; background: var(--sea2); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-  svg.map { display: block; width: 100%; height: auto; }
+  .map-wrap { perspective: 1100px; perspective-origin: 50% 40%; }
+  svg.map { display: block; width: 100%; height: auto; transform-origin: 50% 60%; will-change: transform; }
+  /* aktives Land hebt sich leicht vom Meer ab */
+  .lands path { transition: filter .8s; }
+  .view-deutsch .lands path.de, .view-englisch .lands path.uk, .view-naturwissenschaft .lands path.fr { filter: drop-shadow(0 2.5px 2px rgba(0,0,0,.38)); }
   .zoom-out { position: absolute; top: 10px; left: 10px; z-index: 3; font: inherit; font-weight: 600; padding: 8px 14px; min-height: 44px;
               border-radius: 999px; border: 1px solid var(--border); background: var(--ctl); color: var(--text); cursor: pointer;
               box-shadow: 0 2px 8px rgba(0,0,0,.18); }
@@ -389,19 +393,25 @@
   function flyTo(box, animate) {
     if (anim) cancelAnimationFrame(anim);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!animate || reduce) { setBox(box); return; }
-    var from = currentBox(), t0 = null, dur = 900;
+    if (!animate || reduce) { svg.style.transform = ""; setBox(box); return; }
+    var from = currentBox(), t0 = null;
+    var ratio = Math.abs(Math.log(from[2] / box[2]));
+    var dur = Math.min(3600, 1500 + ratio * 900);          /* langsamer Flug: etwa 2,5 bis 3,5 Sekunden */
+    var bump = (from[2] < W * 0.9 && box[2] < W * 0.9) ? 0.35 : 0;   /* von Land zu Land: kurz herauszoomen */
     function step(ts) {
       if (t0 === null) t0 = ts;
       var t = Math.min(1, (ts - t0) / dur);
       var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var arc = Math.sin(Math.PI * t);
       /* Mitte und Breite getrennt mischen, damit der Zoom gleichmäßig wirkt */
       var fcx = from[0] + from[2] / 2, fcy = from[1] + from[3] / 2;
       var tcx = box[0] + box[2] / 2, tcy = box[1] + box[3] / 2;
-      var lw = Math.exp(Math.log(from[2]) + (Math.log(box[2]) - Math.log(from[2])) * e);
+      var lw = Math.exp(Math.log(from[2]) + (Math.log(box[2]) - Math.log(from[2])) * e + bump * arc);
       var cx = fcx + (tcx - fcx) * e, cy = fcy + (tcy - fcy) * e;
       setBox([cx - lw / 2, cy - lw * H / W / 2, lw, lw * H / W]);
-      if (t < 1) anim = requestAnimationFrame(step); else setBox(box);
+      /* leichte Kippung wie bei einem Kameraflug */
+      svg.style.transform = "rotateX(" + (arc * 9).toFixed(2) + "deg) scale(" + (1 + arc * 0.025).toFixed(4) + ")";
+      if (t < 1) anim = requestAnimationFrame(step); else { svg.style.transform = ""; setBox(box); }
     }
     anim = requestAnimationFrame(step);
   }
