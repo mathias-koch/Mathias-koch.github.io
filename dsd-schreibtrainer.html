@@ -126,7 +126,8 @@
   .yours .lbl { font-weight: 700; margin-bottom: 4px; }
   .yours p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   #model:focus { outline: none; }
-  #model, #write { scroll-margin-top: 72px; }
+  .modelbox, .stage { scroll-margin-top: 72px; }
+  .modelbox { margin-top: 18px; border-top: 2px dashed var(--line, #ccc); padding-top: 6px; }
   .checks .tr { margin-top: 4px; }
 
   /* Schreibtrainer (bisher) */
@@ -168,7 +169,7 @@
 
   <div class="station">
     <b>🔑 Station 1: Die Aufgabe verstehen</b>
-    <span class="stars" id="stars" aria-live="polite" aria-label="Sterne: 0 von 3">☆☆☆</span>
+    <span class="stars" id="stars" aria-live="polite" aria-label="Sterne: 0 von 5">☆☆☆☆☆</span>
   </div>
 
   <!-- 1 Aufgabenformat -->
@@ -259,12 +260,11 @@
     <div class="tr" data-k="tips" hidden></div>
   </section>
 
-  <!-- 4 Schreibaufgabe -->
-  <section class="card" id="write">
+  <!-- 4 Schreibaufgabe Teil 1 -->
+  <section class="card stage" id="write1">
     <h2>4. Jetzt schreibst du: Teil 1 <span class="tri" data-k="h_w" hidden></span></h2>
-    <p>Jetzt bist du dran! Gib den Text mit eigenen Wörtern wieder. Das ist Teil 1 der Aufgabe. Versuche es zuerst allein. Danach siehst du die Musterlösung.</p>
+    <p>Jetzt bist du dran! Gib den Text mit eigenen Wörtern wieder. Das ist Teil 1 der Aufgabe. Versuche es zuerst allein. Danach siehst du die Musterlösung für Teil 1.</p>
     <div class="tr" data-k="w_intro" hidden></div>
-
     <details class="text-box">
       <summary>Text noch einmal anzeigen <span class="tri" data-k="w_sum" hidden></span></summary>
       <h3>Nebenjob neben der Schule?</h3>
@@ -275,27 +275,24 @@
     <div class="note">Tipp: Schreibe aus dem Kopf. Benutze diese Satzanfänge: „In dem Text geht es um …“ · „Der Text erklärt, dass …“ · „Außerdem steht im Text, dass …“
       <div class="tr" data-k="w_hint" hidden></div></div>
 
-    <textarea id="mytext" placeholder="Schreibe hier: In dem Text geht es um …" aria-label="Dein Text zu Teil 1" aria-describedby="wcount wmsg"></textarea>
+    <textarea id="mytext1" placeholder="Schreibe hier: In dem Text geht es um …" aria-label="Dein Text zu Teil 1" aria-describedby="wcount1 wmsg1"></textarea>
     <div class="row">
-      <span class="count" id="wcount">0 / 30 Wörter</span>
-      <button class="main" id="unlock" type="button" disabled>Musterlösung ansehen</button>
+      <span class="count" id="wcount1">0 / 30 Wörter</span>
+      <button class="main" id="unlock1" type="button" disabled>Musterlösung ansehen</button>
     </div>
     <div class="tr" data-k="w_btn" hidden style="margin-top:6px"></div>
     <div class="lockmsg" aria-live="polite">
-      <div id="wmsg"></div>
-      <div class="tr" id="wmsg-tr" hidden></div>
+      <div id="wmsg1"></div>
+      <div class="tr" id="wmsg-tr1" hidden></div>
     </div>
-  </section>
 
-  <!-- 5 Musterlösung (erst nach der Schreibaufgabe sichtbar) -->
-  <section class="card" id="model" tabindex="-1" hidden>
-    <h2>5. Musterlösung <span class="tri" data-k="h4" hidden></span></h2>
-    <div class="yours">
-      <div class="lbl">Dein Text (Teil 1) <span class="tri" data-k="y_lbl" hidden></span></div>
-      <p id="yourtext"></p>
-    </div>
-    <p>Lies die Musterlösung genau. Sie hat drei Teile. Jeder Teil hat eine Farbe.</p>
-
+    <div class="modelbox" id="model1" tabindex="-1" hidden>
+      <h3>Musterlösung · Teil 1 <span class="tri" data-k="h4" hidden></span></h3>
+      <div class="yours">
+        <div class="lbl">Dein Text (Teil 1) <span class="tri" data-k="y_lbl" hidden></span></div>
+        <p id="yourtext1"></p>
+      </div>
+    <p>Lies die Musterlösung genau. Jeder Teil hat eine Farbe.</p>
     <div class="model m1">
       <div class="lbl">Teil 1 · Text wiedergeben <span class="tri" data-k="l1" hidden></span></div>
       <p><b class="k">In dem Text geht es um</b> Nebenjobs von Jugendlichen. <b class="k">Der Text erklärt, dass</b> heute viele Schüler neben der Schule Geld verdienen, zum Beispiel mit Nachhilfe oder im Supermarkt. Meistens möchten sie sich eigene Wünsche erfüllen, etwa ein Handy oder den Führerschein. <b class="k">Außerdem</b> lernen sie im Job, zuverlässig zu sein und mit anderen Menschen zu sprechen. Es gibt aber auch Probleme: Die Schüler haben weniger Freizeit und weniger Zeit zum Lernen. Wenn sie müde sind, werden ihre Noten oft schlechter. Deshalb raten Experten, höchstens zehn Stunden in der Woche zu arbeiten.</p>
@@ -314,6 +311,95 @@
     </table>
     <div class="tr" data-k="map_cap" hidden></div>
 
+    <h3>Vergleiche mit deinem Text <span class="tri" data-k="cmp_h" hidden></span></h3>
+    <p>Lies die Musterlösung. Vergleiche sie mit deinem Text. Hake ab, was bei dir schon stimmt.</p>
+    <div class="tr" data-k="cmp_intro" hidden></div>
+    <div class="checks">
+      <label><input type="checkbox"><span>Ich habe die wichtigsten Informationen aufgeschrieben (Nebenjobs, Gründe, Vorteile, Nachteile, Empfehlung).<span class="tr" data-k="c1" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe andere Wörter benutzt (Synonyme).<span class="tr" data-k="c2" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe eigene Sätze gebaut und nicht abgeschrieben.<span class="tr" data-k="c3" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe kurz geschrieben, ohne kleine Details.<span class="tr" data-k="c4" hidden></span></span></label>
+    </div>
+
+    </div>
+  </section>
+
+  <!-- 5 Schreibaufgabe Teil 2 -->
+  <section class="card stage" id="write2" hidden>
+    <h2>5. Jetzt schreibst du: Teil 2 – Erfahrung <span class="tri" data-k="h_w2" hidden></span></h2>
+    <p>Sehr gut! Jetzt kommt Teil 2. Berichte von deinen Erfahrungen. Hast du selbst schon einmal neben der Schule gearbeitet? Oder kennst du jemanden, der das tut? Wenn du keine Erfahrung hast, erzähle von einer anderen Arbeit (zum Beispiel Hilfe zu Hause oder ein Praktikum) oder denke dir eine kurze Geschichte aus. Versuche es zuerst allein. Danach siehst du die Musterlösung bis Teil 2.</p>
+    <div class="tr" data-k="w2_intro" hidden></div>
+
+    <div class="note">Tipp: Benutze diese Satzanfänge: „Ich habe selbst schon …“ · „Letzten Sommer habe ich …“ · „Das war …, aber …“
+      <div class="tr" data-k="w2_hint" hidden></div></div>
+
+    <textarea id="mytext2" placeholder="Schreibe hier: Ich habe selbst schon …" aria-label="Dein Text zu Teil 2" aria-describedby="wcount2 wmsg2"></textarea>
+    <div class="row">
+      <span class="count" id="wcount2">0 / 20 Wörter</span>
+      <button class="main" id="unlock2" type="button" disabled>Musterlösung ansehen</button>
+    </div>
+    <div class="tr" data-k="w_btn" hidden style="margin-top:6px"></div>
+    <div class="lockmsg" aria-live="polite">
+      <div id="wmsg2"></div>
+      <div class="tr" id="wmsg-tr2" hidden></div>
+    </div>
+
+    <div class="modelbox" id="model2" tabindex="-1" hidden>
+      <h3>Musterlösung · Teil 2 <span class="tri" data-k="h4" hidden></span></h3>
+      <div class="yours">
+        <div class="lbl">Dein Text (Teil 2) <span class="tri" data-k="y_lbl2" hidden></span></div>
+        <p id="yourtext2"></p>
+      </div>
+    <p>Das ist die Musterlösung bis jetzt: Teil 1 und Teil 2.</p>
+    <div class="model m1">
+      <div class="lbl">Teil 1 · Text wiedergeben <span class="tri" data-k="l1" hidden></span></div>
+      <p><b class="k">In dem Text geht es um</b> Nebenjobs von Jugendlichen. <b class="k">Der Text erklärt, dass</b> heute viele Schüler neben der Schule Geld verdienen, zum Beispiel mit Nachhilfe oder im Supermarkt. Meistens möchten sie sich eigene Wünsche erfüllen, etwa ein Handy oder den Führerschein. <b class="k">Außerdem</b> lernen sie im Job, zuverlässig zu sein und mit anderen Menschen zu sprechen. Es gibt aber auch Probleme: Die Schüler haben weniger Freizeit und weniger Zeit zum Lernen. Wenn sie müde sind, werden ihre Noten oft schlechter. Deshalb raten Experten, höchstens zehn Stunden in der Woche zu arbeiten.</p>
+      <div class="tr" data-k="m1" hidden></div>
+    </div>
+
+    <div class="model m2" style="margin-top:14px">
+      <div class="lbl">Teil 2 · Erfahrung <span class="tri" data-k="l2" hidden></span></div>
+      <p><b class="k">Ich habe selbst schon</b> einen Nebenjob gehabt. Letzten Sommer habe ich zwei Monate in einem Restaurant gearbeitet, dreimal pro Woche am Abend. Ich habe gut verdient und konnte meiner Familie helfen. <b class="k">Aber</b> ich war oft müde, und in der Schule konnte ich mich manchmal schlecht konzentrieren.</p>
+      <div class="tr" data-k="m2" hidden></div>
+    </div>
+
+
+    </div>
+  </section>
+
+  <!-- 6 Schreibaufgabe Teil 3 -->
+  <section class="card stage" id="write3" hidden>
+    <h2>6. Jetzt schreibst du: Teil 3 – Meinung <span class="tri" data-k="h_w3" hidden></span></h2>
+    <p>Zum Schluss kommt Teil 3. Sage deine Meinung: Findest du einen Nebenjob neben der Schule gut oder nicht gut? Nenne mindestens einen Grund. Versuche es zuerst allein. Danach siehst du die ganze Musterlösung.</p>
+    <div class="tr" data-k="w3_intro" hidden></div>
+
+    <div class="note">Tipp: Benutze diese Satzanfänge: „Meiner Meinung nach …“ · „Ein Grund dafür ist, dass …“ · „Ich finde aber, dass …“
+      <div class="tr" data-k="w3_hint" hidden></div></div>
+
+    <textarea id="mytext3" placeholder="Schreibe hier: Meiner Meinung nach …" aria-label="Dein Text zu Teil 3" aria-describedby="wcount3 wmsg3"></textarea>
+    <div class="row">
+      <span class="count" id="wcount3">0 / 20 Wörter</span>
+      <button class="main" id="unlock3" type="button" disabled>Musterlösung ansehen</button>
+    </div>
+    <div class="tr" data-k="w_btn" hidden style="margin-top:6px"></div>
+    <div class="lockmsg" aria-live="polite">
+      <div id="wmsg3"></div>
+      <div class="tr" id="wmsg-tr3" hidden></div>
+    </div>
+
+    <div class="modelbox" id="model3" tabindex="-1" hidden>
+      <h3>Musterlösung · Teil 3 <span class="tri" data-k="h4" hidden></span></h3>
+      <div class="yours">
+        <div class="lbl">Dein Text (Teil 3) <span class="tri" data-k="y_lbl3" hidden></span></div>
+        <p id="yourtext3"></p>
+      </div>
+    <p>Das ist die ganze Musterlösung: Teil 1, Teil 2 und Teil 3.</p>
+    <div class="model m1">
+      <div class="lbl">Teil 1 · Text wiedergeben <span class="tri" data-k="l1" hidden></span></div>
+      <p><b class="k">In dem Text geht es um</b> Nebenjobs von Jugendlichen. <b class="k">Der Text erklärt, dass</b> heute viele Schüler neben der Schule Geld verdienen, zum Beispiel mit Nachhilfe oder im Supermarkt. Meistens möchten sie sich eigene Wünsche erfüllen, etwa ein Handy oder den Führerschein. <b class="k">Außerdem</b> lernen sie im Job, zuverlässig zu sein und mit anderen Menschen zu sprechen. Es gibt aber auch Probleme: Die Schüler haben weniger Freizeit und weniger Zeit zum Lernen. Wenn sie müde sind, werden ihre Noten oft schlechter. Deshalb raten Experten, höchstens zehn Stunden in der Woche zu arbeiten.</p>
+      <div class="tr" data-k="m1" hidden></div>
+    </div>
+
     <div class="model m2" style="margin-top:14px">
       <div class="lbl">Teil 2 · Erfahrung <span class="tri" data-k="l2" hidden></span></div>
       <p><b class="k">Ich habe selbst schon</b> einen Nebenjob gehabt. Letzten Sommer habe ich zwei Monate in einem Restaurant gearbeitet, dreimal pro Woche am Abend. Ich habe gut verdient und konnte meiner Familie helfen. <b class="k">Aber</b> ich war oft müde, und in der Schule konnte ich mich manchmal schlecht konzentrieren.</p>
@@ -326,20 +412,13 @@
       <div class="tr" data-k="m3" hidden></div>
     </div>
 
-    <h3>Vergleiche mit deinem Text <span class="tri" data-k="cmp_h" hidden></span></h3>
-    <p>Lies die Musterlösung. Vergleiche sie mit deinem Text. Hake ab, was bei dir schon stimmt.</p>
-    <div class="tr" data-k="cmp_intro" hidden></div>
-    <div class="checks">
-      <label><input type="checkbox"><span>Ich habe die wichtigsten Informationen aufgeschrieben (Nebenjobs, Gründe, Vorteile, Nachteile, Empfehlung).<span class="tr" data-k="c1" hidden></span></span></label>
-      <label><input type="checkbox"><span>Ich habe andere Wörter benutzt (Synonyme).<span class="tr" data-k="c2" hidden></span></span></label>
-      <label><input type="checkbox"><span>Ich habe eigene Sätze gebaut und nicht abgeschrieben.<span class="tr" data-k="c3" hidden></span></span></label>
-      <label><input type="checkbox"><span>Ich habe kurz geschrieben, ohne kleine Details.<span class="tr" data-k="c4" hidden></span></span></label>
+
     </div>
   </section>
 
-  <!-- 6 Quiz -->
+  <!-- 7 Quiz -->
   <section class="card" id="quiz">
-    <h2>6. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
+    <h2>7. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
 
     <div class="q" id="q1">
       <div><b>Frage 1:</b> Welcher Satz gibt den Originalsatz mit eigenen Wörtern wieder?<br>
@@ -465,6 +544,14 @@
       c2: "I used other words (synonyms).",
       c3: "I built my own sentences and did not copy.",
       c4: "I kept it short, without small details.",
+      h_w2: "Now you write: Part 2 – Experience",
+      h_w3: "Now you write: Part 3 – Opinion",
+      w2_intro: "Very good! Now comes Part 2. Write about your experiences. Have you ever worked next to school? Or do you know someone who does? If you have no experience, write about another kind of work (for example helping at home or an internship) or make up a short story. Try it on your own first. Then you will see the model answer up to Part 2.",
+      w2_hint: "Tip: Use these sentence starters: “I have already …” · “Last summer I …” · “It was …, but …”",
+      w3_intro: "Finally comes Part 3. Give your opinion: Do you think a side job next to school is good or not good? Give at least one reason. Try it on your own first. Then you will see the whole model answer.",
+      w3_hint: "Tip: Use these sentence starters: “In my opinion …” · “One reason is that …” · “But I think that …”",
+      y_lbl2: "Your text (Part 2)",
+      y_lbl3: "Your text (Part 3)",
       q1: "<b>Question 1:</b> Which sentence retells the original sentence in your own words?<br><i>Original sentence: “Anyone who works after school has less time for homework and for friends.”</i>",
       q2: "<b>Question 2:</b> Which order is correct in the task?",
       fb_ok: "Correct! ⭐", fb_no: "Not correct yet. Read again and try once more.",
@@ -506,6 +593,14 @@
       c2: "J’ai utilisé d’autres mots (synonymes).",
       c3: "J’ai fait mes propres phrases et je n’ai pas recopié.",
       c4: "J’ai écrit court, sans petits détails.",
+      h_w2: "À toi d’écrire : partie 2 – Expérience",
+      h_w3: "À toi d’écrire : partie 3 – Opinion",
+      w2_intro: "Très bien ! Voici la partie 2. Parle de tes expériences. As-tu déjà travaillé à côté de l’école ? Ou connais-tu quelqu’un qui le fait ? Si tu n’as pas d’expérience, parle d’un autre travail (par exemple aider à la maison ou un stage) ou invente une courte histoire. Essaie d’abord seul(e). Ensuite, tu verras le corrigé jusqu’à la partie 2.",
+      w2_hint: "Astuce : utilise ces débuts de phrases : « J’ai déjà … » · « L’été dernier, j’ai … » · « C’était …, mais … »",
+      w3_intro: "Pour finir, voici la partie 3. Donne ton opinion : un petit boulot à côté de l’école, c’est bien ou pas bien ? Donne au moins une raison. Essaie d’abord seul(e). Ensuite, tu verras le corrigé complet.",
+      w3_hint: "Astuce : utilise ces débuts de phrases : « À mon avis … » · « Une raison, c’est que … » · « Mais je trouve que … »",
+      y_lbl2: "Ton texte (partie 2)",
+      y_lbl3: "Ton texte (partie 3)",
       q1: "<b>Question 1 :</b> Quelle phrase reformule la phrase d’origine avec d’autres mots ?<br><i>Phrase d’origine : « Celui qui travaille après l’école a moins de temps pour les devoirs et pour ses amis. »</i>",
       q2: "<b>Question 2 :</b> Quel ordre est le bon dans la tâche ?",
       fb_ok: "Exact ! ⭐", fb_no: "Pas encore correct. Relis et essaie encore une fois.",
@@ -547,6 +642,14 @@
       c2: "Я використав(ла) інші слова (синоніми).",
       c3: "Я склав(ла) власні речення й не списував(ла).",
       c4: "Я писав(ла) коротко, без дрібних деталей.",
+      h_w2: "Тепер пишеш ти: частина 2 – Досвід",
+      h_w3: "Тепер пишеш ти: частина 3 – Думка",
+      w2_intro: "Дуже добре! Тепер частина 2. Розкажи про свій досвід. Ти вже працював(-ла) поряд зі школою? Або знаєш когось, хто так робить? Якщо досвіду немає, розкажи про іншу роботу (наприклад, допомогу вдома або практику) або вигадай коротку історію. Спробуй спочатку сам(а). Потім ти побачиш зразок до частини 2.",
+      w2_hint: "Підказка: використовуй такі початки речень: «Я вже …» · «Минулого літа я …» · «Це було …, але …»",
+      w3_intro: "Насамкінець частина 3. Скажи свою думку: підробіток поряд зі школою — це добре чи не добре? Назви принаймні одну причину. Спробуй спочатку сам(а). Потім ти побачиш увесь зразок.",
+      w3_hint: "Підказка: використовуй такі початки речень: «На мою думку …» · «Одна причина в тому, що …» · «Але я вважаю, що …»",
+      y_lbl2: "Твій текст (частина 2)",
+      y_lbl3: "Твій текст (частина 3)",
       q1: "<b>Питання 1:</b> Яке речення переказує початкове речення іншими словами?<br><i>Початкове речення: «Хто працює після школи, має менше часу на домашні завдання та на друзів.»</i>",
       q2: "<b>Питання 2:</b> Який порядок у завданні правильний?",
       fb_ok: "Правильно! ⭐", fb_no: "Ще не правильно. Прочитай ще раз і спробуй знову.",
@@ -588,6 +691,14 @@
       c2: "Я использовал(а) другие слова (синонимы).",
       c3: "Я составил(а) собственные предложения и не списывал(а).",
       c4: "Я писал(а) кратко, без мелких деталей.",
+      h_w2: "Теперь пишешь ты: часть 2 – Опыт",
+      h_w3: "Теперь пишешь ты: часть 3 – Мнение",
+      w2_intro: "Очень хорошо! Теперь часть 2. Расскажи о своём опыте. Ты уже работал(а) параллельно со школой? Или знаешь кого-то, кто так делает? Если опыта нет, расскажи о другой работе (например, помощь дома или практика) или придумай короткую историю. Сначала попробуй сам(а). Потом ты увидишь образец до части 2.",
+      w2_hint: "Подсказка: используй такие начала предложений: «Я уже …» · «Прошлым летом я …» · «Это было …, но …»",
+      w3_intro: "В конце — часть 3. Выскажи своё мнение: подработка рядом со школой — это хорошо или нет? Назови хотя бы одну причину. Сначала попробуй сам(а). Потом ты увидишь весь образец.",
+      w3_hint: "Подсказка: используй такие начала предложений: «По моему мнению …» · «Одна причина в том, что …» · «Но я думаю, что …»",
+      y_lbl2: "Твой текст (часть 2)",
+      y_lbl3: "Твой текст (часть 3)",
       q1: "<b>Вопрос 1:</b> Какое предложение пересказывает исходное предложение другими словами?<br><i>Исходное предложение: «Кто работает после школы, у того меньше времени на домашние задания и на друзей.»</i>",
       q2: "<b>Вопрос 2:</b> Какой порядок в задании правильный?",
       fb_ok: "Правильно! ⭐", fb_no: "Пока неправильно. Прочитай ещё раз и попробуй снова.",
@@ -629,6 +740,14 @@
       c2: "از کلمه‌های دیگر (هم‌معنی‌ها) استفاده کرده‌ام.",
       c3: "جمله‌های خودم را ساخته‌ام و کپی نکرده‌ام.",
       c4: "کوتاه نوشته‌ام، بدون جزئیات کوچک.",
+      h_w2: "حالا تو می‌نویسی: بخش ۲ – تجربه",
+      h_w3: "حالا تو می‌نویسی: بخش ۳ – نظر",
+      w2_intro: "خیلی خوب! حالا بخش ۲ است. از تجربه‌هایت بنویس. آیا تا حالا کنار مدرسه کار کرده‌ای؟ یا کسی را می‌شناسی که کار می‌کند؟ اگر تجربه نداری، درباره کار دیگری بنویس (مثلاً کمک در خانه یا کارآموزی) یا یک داستان کوتاه بساز. اول خودت تلاش کن. بعد پاسخ نمونه را تا بخش ۲ می‌بینی.",
+      w2_hint: "نکته: از این شروع جمله‌ها استفاده کن:<br><bdi>„Ich habe selbst schon …“</bdi><br><bdi>„Letzten Sommer habe ich …“</bdi><br><bdi>„Das war …, aber …“</bdi>",
+      w3_intro: "در پایان بخش ۳ است. نظرت را بگو: کار پاره‌وقت کنار مدرسه خوب است یا نه؟ حداقل یک دلیل بیاور. اول خودت تلاش کن. بعد کل پاسخ نمونه را می‌بینی.",
+      w3_hint: "نکته: از این شروع جمله‌ها استفاده کن:<br><bdi>„Meiner Meinung nach …“</bdi><br><bdi>„Ein Grund dafür ist, dass …“</bdi><br><bdi>„Ich finde aber, dass …“</bdi>",
+      y_lbl2: "متن تو (بخش ۲)",
+      y_lbl3: "متن تو (بخش ۳)",
       q1: "<b>سؤال ۱:</b> کدام جمله، جملهٔ اصلی را با کلمات دیگر بازگو می‌کند؟<br><i>جملهٔ اصلی: «کسی که بعد از مدرسه کار می‌کند، برای تکالیف و دوستانش وقت کمتری دارد.»</i>",
       q2: "<b>سؤال ۲:</b> ترتیب درست در این تکلیف کدام است؟",
       fb_ok: "درست است! ⭐", fb_no: "هنوز درست نیست. دوباره بخوان و یک بار دیگر امتحان کن.",
@@ -670,6 +789,14 @@
       c2: "استخدمتُ كلمات أخرى (مرادفات).",
       c3: "كوّنتُ جملي الخاصة ولم أنسخ.",
       c4: "كتبتُ بإيجاز ودون تفاصيل صغيرة.",
+      h_w2: "الآن تكتب أنت: الجزء 2 – التجربة",
+      h_w3: "الآن تكتب أنت: الجزء 3 – الرأي",
+      w2_intro: "ممتاز! الآن الجزء 2. اكتب عن تجاربك. هل عملت من قبل بجانب المدرسة؟ أو هل تعرف شخصاً يفعل ذلك؟ إذا لم تكن لديك تجربة، فاكتب عن عمل آخر (مثل المساعدة في البيت أو التدريب) أو اختلق قصة قصيرة. جرّب أولاً بنفسك. بعد ذلك سترى الإجابة النموذجية حتى الجزء 2.",
+      w2_hint: "نصيحة: استخدم بدايات الجمل هذه:<br><bdi>„Ich habe selbst schon …“</bdi><br><bdi>„Letzten Sommer habe ich …“</bdi><br><bdi>„Das war …, aber …“</bdi>",
+      w3_intro: "وأخيراً الجزء 3. أعطِ رأيك: هل العمل الجانبي بجانب المدرسة جيد أم لا؟ اذكر سبباً واحداً على الأقل. جرّب أولاً بنفسك. بعد ذلك سترى الإجابة النموذجية كاملة.",
+      w3_hint: "نصيحة: استخدم بدايات الجمل هذه:<br><bdi>„Meiner Meinung nach …“</bdi><br><bdi>„Ein Grund dafür ist, dass …“</bdi><br><bdi>„Ich finde aber, dass …“</bdi>",
+      y_lbl2: "نصك (الجزء 2)",
+      y_lbl3: "نصك (الجزء 3)",
       q1: "<b>السؤال 1:</b> أي جملة تعيد صياغة الجملة الأصلية بكلمات أخرى؟<br><i>الجملة الأصلية: «من يعمل بعد المدرسة يكون لديه وقت أقل للواجبات وللأصدقاء.»</i>",
       q2: "<b>السؤال 2:</b> ما الترتيب الصحيح في المهمة؟",
       fb_ok: "صحيح! ⭐", fb_no: "ليس صحيحاً بعد. اقرأ مرة أخرى وحاول مرة أخرى.",
@@ -711,6 +838,14 @@
       c2: "Başka sözcükler kullandım (eş anlamlılar).",
       c3: "Kendi cümlelerimi kurdum, kopyalamadım.",
       c4: "Küçük ayrıntılar olmadan kısa yazdım.",
+      h_w2: "Şimdi sen yazıyorsun: 2. Bölüm – Deneyim",
+      h_w3: "Şimdi sen yazıyorsun: 3. Bölüm – Görüş",
+      w2_intro: "Çok güzel! Şimdi 2. Bölüm. Deneyimlerini anlat. Okulun yanında hiç çalıştın mı? Ya da çalışan birini tanıyor musun? Deneyimin yoksa başka bir işten (örneğin evde yardım veya staj) bahset ya da kısa bir hikâye uydur. Önce kendin dene. Sonra 2. Bölüm’e kadar örnek çözümü göreceksin.",
+      w2_hint: "İpucu: Şu cümle başlangıçlarını kullan: „Ich habe selbst schon …“ · „Letzten Sommer habe ich …“ · „Das war …, aber …“",
+      w3_intro: "Son olarak 3. Bölüm. Görüşünü söyle: Okulun yanında ek iş iyi mi, değil mi? En az bir neden yaz. Önce kendin dene. Sonra örnek çözümün tamamını göreceksin.",
+      w3_hint: "İpucu: Şu cümle başlangıçlarını kullan: „Meiner Meinung nach …“ · „Ein Grund dafür ist, dass …“ · „Ich finde aber, dass …“",
+      y_lbl2: "Senin metnin (2. Bölüm)",
+      y_lbl3: "Senin metnin (3. Bölüm)",
       q1: "<b>Soru 1:</b> Hangi cümle asıl cümleyi kendi sözcüklerle anlatıyor?<br><i>Asıl cümle: “Okuldan sonra çalışan biri ödevlere ve arkadaşlarına daha az vakit ayırabiliyor.”</i>",
       q2: "<b>Soru 2:</b> Görevde doğru sıra hangisi?",
       fb_ok: "Doğru! ⭐", fb_no: "Henüz doğru değil. Tekrar oku ve bir kez daha dene.",
@@ -752,6 +887,14 @@
       c2: "Waxaan isticmaalay erayo kale (macne-ku-dhow).",
       c3: "Waxaan sameeyay jumlado aniga ii gaar ah, mana koobiyaynin.",
       c4: "Waxaan ku qoray gaaban, faahfaahin yar yar la’aan.",
+      h_w2: "Hadda adigu qor: Qaybta 2 – Khibrad",
+      h_w3: "Hadda adigu qor: Qaybta 3 – Fikrad",
+      w2_intro: "Aad u wanaagsan! Hadda waa Qaybta 2. Ka qor khibradahaaga. Ma shaqeysay weligaa iskuulka dhinaciisa? Mise ma taqaanaa qof sidaas sameeya? Haddii aadan khibrad lahayn, ka qor shaqo kale (tusaale ahaan caawimaad guriga ama tababar shaqo) ama samee sheeko gaaban. Marka hore isku day adigu keligaa. Kadib waxaad arki doontaa jawaabta tusaalaha ah ilaa Qaybta 2.",
+      w2_hint: "Tilmaam: Isticmaal bilowyadan jumladaha: „Ich habe selbst schon …“ · „Letzten Sommer habe ich …“ · „Das war …, aber …“",
+      w3_intro: "Ugu dambayn waa Qaybta 3. Sheeg fikradaada: Shaqo dheeraad ah oo iskuulka dhinaciisa ah ma wanaagsan tahay mise ma wanaagsana? Sheeg ugu yaraan hal sabab. Marka hore isku day adigu keligaa. Kadib waxaad arki doontaa jawaabta tusaalaha ah oo dhan.",
+      w3_hint: "Tilmaam: Isticmaal bilowyadan jumladaha: „Meiner Meinung nach …“ · „Ein Grund dafür ist, dass …“ · „Ich finde aber, dass …“",
+      y_lbl2: "Qoraalkaaga (Qaybta 2)",
+      y_lbl3: "Qoraalkaaga (Qaybta 3)",
       q1: "<b>Su’aasha 1:</b> Jumladee ayaa jumladda asalka ah ku soo celinaysa erayo kale?<br><i>Jumladda asalka ah: “Qofka dugsiga ka dib shaqeeya wuxuu leeyahay waqti ka yar waajibaadka guriga iyo asxaabta.”</i>",
       q2: "<b>Su’aasha 2:</b> Isku-xigxiga sax ah ee hawsha waa kee?",
       fb_ok: "Sax! ⭐", fb_no: "Wali ma sax aha. Mar kale akhri oo isku day.",
@@ -789,21 +932,23 @@
     });
     showTips(code);
     refreshFeedback();
-    updateWrite();
+    if (typeof updateAllWrite === "function") { updateAllWrite(); }
   }
 
   /* ---------- Quiz ---------- */
-  var solved = { w: false, q1: false, q2: false };
+  var solved = { w1: false, w2: false, w3: false, q1: false, q2: false };
   var lastFb = {};   // id -> "ok" | "no"
   var starsEl = document.getElementById("stars");
 
   function updateStars() {
-    var n = (solved.w ? 1 : 0) + (solved.q1 ? 1 : 0) + (solved.q2 ? 1 : 0);
-    starsEl.textContent = (n >= 1 ? "⭐" : "☆") + (n >= 2 ? "⭐" : "☆") + (n >= 3 ? "⭐" : "☆");
-    starsEl.setAttribute("aria-label", "Sterne: " + n + " von 3");
+    var n = 0, str = "";
+    ["w1", "w2", "w3", "q1", "q2"].forEach(function (k) { if (solved[k]) { n++; } });
+    for (var z = 1; z <= 5; z++) { str += (n >= z ? "⭐" : "☆"); }
+    starsEl.textContent = str;
+    starsEl.setAttribute("aria-label", "Sterne: " + n + " von 5");
     starsEl.classList.add("pop");
     setTimeout(function () { starsEl.classList.remove("pop"); }, 300);
-    if (n === 3) { document.getElementById("done").hidden = false; }
+    if (n === 5) { document.getElementById("done").hidden = false; }
   }
 
   function fbHtml(kind) {
@@ -846,51 +991,60 @@
     });
   });
 
-  /* ---------- Schreibaufgabe vor der Musterlösung ---------- */
-  var MIN_WORDS = 30;   /* so viele Wörter müssen geschrieben sein, bevor die Musterlösung wählbar ist */
-  var wTa = document.getElementById("mytext");
-  var wCount = document.getElementById("wcount");
-  var wMsg = document.getElementById("wmsg");
-  var wMsgTr = document.getElementById("wmsg-tr");
-  var unlockBtn = document.getElementById("unlock");
-  var modelSec = document.getElementById("model");
-  var yoursEl = document.getElementById("yourtext");
+  /* ---------- Schreibaufgaben vor den Musterlösungen (3 Stufen) ---------- */
+  var MIN_WORDS = { 1: 30, 2: 20, 3: 20 };   /* so viele Wörter müssen geschrieben sein, bevor die Musterlösung wählbar ist */
+  var ST = {};
+  [1, 2, 3].forEach(function (i) {
+    ST[i] = {
+      ta: document.getElementById("mytext" + i), count: document.getElementById("wcount" + i),
+      msg: document.getElementById("wmsg" + i), msgTr: document.getElementById("wmsg-tr" + i),
+      btn: document.getElementById("unlock" + i), model: document.getElementById("model" + i),
+      yours: document.getElementById("yourtext" + i), card: document.getElementById("write" + i)
+    };
+  });
 
   function countWords(str) {
     var m = str.match(/\S+/g) || [];
     return m.filter(function (t) { return /\p{L}/u.test(t); }).length;
   }
 
-  function updateWrite() {
-    var n = countWords(wTa.value);
-    var ok = n >= MIN_WORDS;
-    var left = MIN_WORDS - n;
-    wCount.textContent = n + " / " + MIN_WORDS + " Wörter";
-    unlockBtn.disabled = !ok;
-    wMsg.textContent = ok
+  function updateWrite(i) {
+    var st = ST[i], min = MIN_WORDS[i];
+    var n = countWords(st.ta.value);
+    var ok = n >= min;
+    var left = min - n;
+    st.count.textContent = n + " / " + min + " Wörter";
+    st.btn.disabled = !ok;
+    st.msg.textContent = ok
       ? "✓ Geschafft! Du kannst die Musterlösung ansehen."
       : "🔒 Schreibe noch " + left + (left === 1 ? " Wort" : " Wörter") + ". Dann kannst du die Musterlösung ansehen.";
     if (cur !== "de" && T[cur]) {
-      wMsgTr.innerHTML = ok ? T[cur].w_ready : T[cur].w_left.replace("{n}", left);
-      wMsgTr.setAttribute("dir", DIRS[cur]);
-      wMsgTr.setAttribute("lang", cur);
-      wMsgTr.hidden = false;
+      st.msgTr.innerHTML = ok ? T[cur].w_ready : T[cur].w_left.replace("{n}", left);
+      st.msgTr.setAttribute("dir", DIRS[cur]);
+      st.msgTr.setAttribute("lang", cur);
+      st.msgTr.hidden = false;
     } else {
-      wMsgTr.hidden = true; wMsgTr.innerHTML = "";
+      st.msgTr.hidden = true; st.msgTr.innerHTML = "";
     }
-    if (!modelSec.hidden) { yoursEl.textContent = wTa.value.trim(); }
+    if (!st.model.hidden) { st.yours.textContent = st.ta.value.trim(); }
   }
-  wTa.addEventListener("input", updateWrite);
+  function updateAllWrite() { [1, 2, 3].forEach(updateWrite); }
 
-  unlockBtn.addEventListener("click", function () {
-    if (countWords(wTa.value) < MIN_WORDS) { return; }
-    modelSec.hidden = false;
-    yoursEl.textContent = wTa.value.trim();
-    if (!solved.w) { solved.w = true; updateStars(); }
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    modelSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    try { modelSec.focus({ preventScroll: true }); } catch (e) {}
+  [1, 2, 3].forEach(function (i) {
+    ST[i].ta.addEventListener("input", function () { updateWrite(i); });
+    ST[i].btn.addEventListener("click", function () {
+      var st = ST[i];
+      if (countWords(st.ta.value) < MIN_WORDS[i]) { return; }
+      st.model.hidden = false;
+      st.yours.textContent = st.ta.value.trim();
+      if (!solved["w" + i]) { solved["w" + i] = true; updateStars(); }
+      if (i < 3) { ST[i + 1].card.hidden = false; }
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      st.model.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      try { st.model.focus({ preventScroll: true }); } catch (e) {}
+    });
   });
+  updateAllWrite();
 
   /* ---------- Schreibtrainer (bisher) ---------- */
   var LANGS = {
