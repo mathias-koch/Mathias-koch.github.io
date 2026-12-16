@@ -396,7 +396,7 @@
     if (!animate || reduce) { svg.style.transform = ""; setBox(box); return; }
     var from = currentBox(), t0 = null;
     var ratio = Math.abs(Math.log(from[2] / box[2]));
-    var dur = Math.min(3600, 1500 + ratio * 900);          /* langsamer Flug: etwa 2,5 bis 3,5 Sekunden */
+    var dur = Math.min(8000, 3800 + ratio * 2300);         /* sehr langsamer Flug: etwa 7 Sekunden */
     var bump = (from[2] < W * 0.9 && box[2] < W * 0.9) ? 0.35 : 0;   /* von Land zu Land: kurz herauszoomen */
     function step(ts) {
       if (t0 === null) t0 = ts;
