@@ -275,11 +275,11 @@
           <text class="name" x="-16" y="-2">Manchester</text><text class="sub" x="-16" y="14">Aufgaben · kommt bald</text></g></g></g>
       </g>
 
-      <!-- Stadt in Frankreich (noch ohne Inhalte) -->
+      <!-- Stadt in Frankreich -->
       <g class="layer layer-fr">
-        <g transform="translate(242 367.6)"><g class="inv"><g class="city soon left" role="img" aria-label="Paris: Naturwissenschaft, kommt bald">
-          <circle class="dot" r="9"/>
-          <text class="name" x="-16" y="-2">Paris</text><text class="sub" x="-16" y="14">Naturwissenschaft · kommt bald</text></g></g></g>
+        <g transform="translate(242 367.6)"><g class="inv"><a class="city left" href="lernwelt-gesund-im-alltag.html" aria-label="Paris: Gesund im Alltag">
+          <circle class="pulse" r="9"/><circle class="dot" r="9"/><circle r="22" fill="transparent"/>
+          <text class="name" x="-16" y="-2">Paris</text><text class="sub" x="-16" y="14">Gesund im Alltag</text></a></g></g>
       </g>
     </svg>
   </div>
@@ -294,8 +294,8 @@
         <p><a href="#deutsch">Zu den Lernwelten in Deutschland</a></p>
       </li>
       <li class="card fr">
-        <span class="city-name">Naturwissenschaft</span> <span class="badge">kommt bald</span>
-        <p><a href="#naturwissenschaft">Zu Frankreich</a> – hier entstehen Aufgaben für Naturwissenschaft.</p>
+        <span class="city-name">Naturwissenschaft</span> <span class="badge">1 Lernwelt</span>
+        <p><a href="#naturwissenschaft">Zu den Lernwelten in Frankreich</a></p>
       </li>
       <li class="card en">
         <span class="city-name">Englisch</span> <span class="badge">kommt bald</span>
@@ -316,10 +316,9 @@
 
   <section class="panel panel-naturwissenschaft">
     <h2>Naturwissenschaft</h2>
-    <div class="card fr">
-      <span class="city-name">Kommt bald</span>
-      <p>Hier entstehen Aufgaben für Naturwissenschaft. Jede Stadt auf der Karte wird eine eigene Lernwelt.</p>
-    </div>
+    <ul class="world-list" style="list-style:none;margin:0;padding:0">
+      <li class="card fr"><span class="city-name">Paris</span><p><a href="lernwelt-gesund-im-alltag.html">Gesund im Alltag</a></p></li>
+    </ul>
   </section>
 
   <section class="panel panel-englisch">
@@ -347,8 +346,8 @@
                intro: "Jede Stadt ist eine Lernwelt. Tippe auf eine Stadt und starte deine Reise!" },
     englisch: { pts: [[122.6, 332.9], [274, 178.2]], cls: "view-englisch", title: "Lernlandkarte – Englisch", live: "Englisch: England, Arbeitsblätter kommen bald.",
                 intro: "Hier entstehen bald Arbeitsblätter und Aufgaben für Englisch." },
-    naturwissenschaft: { pts: [[118.6, 484.6], [335.2, 326.1]], cls: "view-naturwissenschaft", title: "Lernlandkarte – Naturwissenschaft", live: "Naturwissenschaft: Frankreich, Aufgaben kommen bald.",
-                intro: "Hier entstehen bald Aufgaben für Naturwissenschaft." }
+    naturwissenschaft: { pts: [[118.6, 484.6], [335.2, 326.1]], cls: "view-naturwissenschaft", title: "Lernlandkarte – Naturwissenschaft", live: "Naturwissenschaft: Frankreich mit einer Lernwelt.",
+                intro: "Jede Stadt ist eine Lernwelt. Tippe auf Paris und starte deine Reise!" }
   };
 
   function fitBox(p, pad) {
