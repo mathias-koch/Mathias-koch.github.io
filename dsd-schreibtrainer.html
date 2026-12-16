@@ -114,6 +114,21 @@
   .done[hidden] { display: none; }
   a.next { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; }
 
+  /* Schreibaufgabe vor der Musterlösung */
+  details.text-box { margin-top: 12px; }
+  details.text-box summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  details.text-box summary .tri { margin: 0; }
+  #mytext { min-height: 180px; margin-top: 8px; }
+  button.main:disabled { opacity: .45; cursor: not-allowed; }
+  .lockmsg { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--soft); }
+  .lockmsg .tr { background: var(--card); }
+  .yours { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  .yours .lbl { font-weight: 700; margin-bottom: 4px; }
+  .yours p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #model:focus { outline: none; }
+  #model, #write { scroll-margin-top: 72px; }
+  .checks .tr { margin-top: 4px; }
+
   /* Schreibtrainer (bisher) */
   .divider { margin: 28px 0 14px; padding-top: 18px; border-top: 2px solid var(--border); }
   #explain ol { margin: 0; padding-left: 22px; }
@@ -153,7 +168,7 @@
 
   <div class="station">
     <b>🔑 Station 1: Die Aufgabe verstehen</b>
-    <span class="stars" id="stars" aria-live="polite" aria-label="Sterne: 0 von 2">☆☆</span>
+    <span class="stars" id="stars" aria-live="polite" aria-label="Sterne: 0 von 3">☆☆☆</span>
   </div>
 
   <!-- 1 Aufgabenformat -->
@@ -244,9 +259,41 @@
     <div class="tr" data-k="tips" hidden></div>
   </section>
 
-  <!-- 4 Musterlösung -->
-  <section class="card">
-    <h2>4. Musterlösung <span class="tri" data-k="h4" hidden></span></h2>
+  <!-- 4 Schreibaufgabe -->
+  <section class="card" id="write">
+    <h2>4. Jetzt schreibst du: Teil 1 <span class="tri" data-k="h_w" hidden></span></h2>
+    <p>Jetzt bist du dran! Gib den Text mit eigenen Wörtern wieder. Das ist Teil 1 der Aufgabe. Versuche es zuerst allein. Danach siehst du die Musterlösung.</p>
+    <div class="tr" data-k="w_intro" hidden></div>
+
+    <details class="text-box">
+      <summary>Text noch einmal anzeigen <span class="tri" data-k="w_sum" hidden></span></summary>
+      <h3>Nebenjob neben der Schule?</h3>
+      <p>Immer mehr Jugendliche in Deutschland arbeiten neben der Schule. Sie tragen Zeitungen aus, helfen im Supermarkt oder geben anderen Schülern Nachhilfe. Das wichtigste Motiv ist das Geld: Viele wollen sich ein Handy, Kleidung oder den Führerschein selbst bezahlen. Außerdem lernen sie im Job wichtige Dinge, zum Beispiel pünktlich zu sein und mit Kunden zu sprechen. Es gibt aber auch Nachteile. Wer nach der Schule arbeitet, hat weniger Zeit für Hausaufgaben und für Freunde. Manche Schüler sind abends sehr müde, und ihre Noten werden schlechter. Fachleute empfehlen deshalb, nicht mehr als zehn Stunden pro Woche zu arbeiten.</p>
+      <div class="tr" data-k="text" hidden></div>
+    </details>
+
+    <div class="note">Tipp: Schreibe aus dem Kopf. Benutze diese Satzanfänge: „In dem Text geht es um …“ · „Der Text erklärt, dass …“ · „Außerdem steht im Text, dass …“
+      <div class="tr" data-k="w_hint" hidden></div></div>
+
+    <textarea id="mytext" placeholder="Schreibe hier: In dem Text geht es um …" aria-label="Dein Text zu Teil 1" aria-describedby="wcount wmsg"></textarea>
+    <div class="row">
+      <span class="count" id="wcount">0 / 30 Wörter</span>
+      <button class="main" id="unlock" type="button" disabled>Musterlösung ansehen</button>
+    </div>
+    <div class="tr" data-k="w_btn" hidden style="margin-top:6px"></div>
+    <div class="lockmsg" aria-live="polite">
+      <div id="wmsg"></div>
+      <div class="tr" id="wmsg-tr" hidden></div>
+    </div>
+  </section>
+
+  <!-- 5 Musterlösung (erst nach der Schreibaufgabe sichtbar) -->
+  <section class="card" id="model" tabindex="-1" hidden>
+    <h2>5. Musterlösung <span class="tri" data-k="h4" hidden></span></h2>
+    <div class="yours">
+      <div class="lbl">Dein Text (Teil 1) <span class="tri" data-k="y_lbl" hidden></span></div>
+      <p id="yourtext"></p>
+    </div>
     <p>Lies die Musterlösung genau. Sie hat drei Teile. Jeder Teil hat eine Farbe.</p>
 
     <div class="model m1">
@@ -278,11 +325,21 @@
       <p><b class="k">Meiner Meinung nach</b> ist ein Nebenjob eine gute Idee, wenn man nicht zu viel arbeitet. <b class="k">Ein Grund dafür ist, dass</b> man früh Verantwortung lernt. <b class="k">Ich finde aber, dass</b> die Schule immer wichtiger sein muss als das Geld. Deshalb würde ich nur an zwei Tagen pro Woche arbeiten.</p>
       <div class="tr" data-k="m3" hidden></div>
     </div>
+
+    <h3>Vergleiche mit deinem Text <span class="tri" data-k="cmp_h" hidden></span></h3>
+    <p>Lies die Musterlösung. Vergleiche sie mit deinem Text. Hake ab, was bei dir schon stimmt.</p>
+    <div class="tr" data-k="cmp_intro" hidden></div>
+    <div class="checks">
+      <label><input type="checkbox"><span>Ich habe die wichtigsten Informationen aufgeschrieben (Nebenjobs, Gründe, Vorteile, Nachteile, Empfehlung).<span class="tr" data-k="c1" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe andere Wörter benutzt (Synonyme).<span class="tr" data-k="c2" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe eigene Sätze gebaut und nicht abgeschrieben.<span class="tr" data-k="c3" hidden></span></span></label>
+      <label><input type="checkbox"><span>Ich habe kurz geschrieben, ohne kleine Details.<span class="tr" data-k="c4" hidden></span></span></label>
+    </div>
   </section>
 
-  <!-- 5 Quiz -->
+  <!-- 6 Quiz -->
   <section class="card" id="quiz">
-    <h2>5. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
+    <h2>6. Prüfe dich <span class="tri" data-k="h5" hidden></span></h2>
 
     <div class="q" id="q1">
       <div><b>Frage 1:</b> Welcher Satz gibt den Originalsatz mit eigenen Wörtern wieder?<br>
@@ -394,6 +451,20 @@
       m2: "I have had a side job myself. Last summer I worked in a restaurant for two months, three evenings a week. I earned well and was able to help my family. But I was often tired, and sometimes I could not concentrate well at school.",
       m3: "In my opinion, a side job is a good idea if you do not work too much. One reason is that you learn responsibility early. But I think school must always be more important than money. That is why I would only work two days a week.",
       map_cap: "How the model answer (Part 1) was made from the text: left = in the text, right = in own words.",
+      h_w: "Now you write: Part 1",
+      w_intro: "Now it is your turn! Retell the text in your own words. This is Part 1 of the task. First try it on your own. Then you can see the model answer.",
+      w_sum: "Show the text again",
+      w_hint: "Tip: Write from memory. Use these sentence starters: „In dem Text geht es um …“ (The text is about …) · „Der Text erklärt, dass …“ (The text explains that …) · „Außerdem steht im Text, dass …“ (The text also says that …)",
+      w_btn: "Show model answer",
+      w_left: "Write {n} more words. Then you can see the model answer.",
+      w_ready: "Well done! You can now see the model answer.",
+      cmp_h: "Compare with your text",
+      cmp_intro: "Read the model answer. Compare it with your text. Tick what is already right in your text.",
+      y_lbl: "Your text (Part 1)",
+      c1: "I wrote down the most important information (side jobs, reasons, advantages, disadvantages, recommendation).",
+      c2: "I used other words (synonyms).",
+      c3: "I built my own sentences and did not copy.",
+      c4: "I kept it short, without small details.",
       q1: "<b>Question 1:</b> Which sentence retells the original sentence in your own words?<br><i>Original sentence: “Anyone who works after school has less time for homework and for friends.”</i>",
       q2: "<b>Question 2:</b> Which order is correct in the task?",
       fb_ok: "Correct! ⭐", fb_no: "Not correct yet. Read again and try once more.",
@@ -421,6 +492,20 @@
       m2: "J’ai moi-même déjà eu un petit boulot. L’été dernier, j’ai travaillé deux mois dans un restaurant, trois soirs par semaine. J’ai bien gagné ma vie et j’ai pu aider ma famille. Mais j’étais souvent fatigué(e) et, à l’école, j’avais parfois du mal à me concentrer.",
       m3: "À mon avis, un petit boulot est une bonne idée si on ne travaille pas trop. Une raison, c’est qu’on apprend très tôt à prendre des responsabilités. Mais je trouve que l’école doit toujours être plus importante que l’argent. C’est pourquoi je ne travaillerais que deux jours par semaine.",
       map_cap: "Comment le corrigé (partie 1) a été fait à partir du texte : à gauche = dans le texte, à droite = avec d’autres mots.",
+      h_w: "À toi d’écrire : partie 1",
+      w_intro: "C’est maintenant à toi ! Reformule le texte avec tes propres mots. C’est la partie 1 de la tâche. Essaie d’abord tout(e) seul(e). Ensuite, tu pourras voir le corrigé.",
+      w_sum: "Afficher à nouveau le texte",
+      w_hint: "Astuce : écris de mémoire. Utilise ces débuts de phrase : „In dem Text geht es um …“ (Le texte parle de …) · „Der Text erklärt, dass …“ (Le texte explique que …) · „Außerdem steht im Text, dass …“ (Le texte dit aussi que …)",
+      w_btn: "Voir le corrigé",
+      w_left: "Écris encore {n} mots. Ensuite, tu pourras voir le corrigé.",
+      w_ready: "Bravo ! Tu peux maintenant voir le corrigé.",
+      cmp_h: "Compare avec ton texte",
+      cmp_intro: "Lis le corrigé. Compare-le avec ton texte. Coche ce qui est déjà juste dans ton texte.",
+      y_lbl: "Ton texte (partie 1)",
+      c1: "J’ai écrit les informations les plus importantes (petits boulots, raisons, avantages, inconvénients, recommandation).",
+      c2: "J’ai utilisé d’autres mots (synonymes).",
+      c3: "J’ai fait mes propres phrases et je n’ai pas recopié.",
+      c4: "J’ai écrit court, sans petits détails.",
       q1: "<b>Question 1 :</b> Quelle phrase reformule la phrase d’origine avec d’autres mots ?<br><i>Phrase d’origine : « Celui qui travaille après l’école a moins de temps pour les devoirs et pour ses amis. »</i>",
       q2: "<b>Question 2 :</b> Quel ordre est le bon dans la tâche ?",
       fb_ok: "Exact ! ⭐", fb_no: "Pas encore correct. Relis et essaie encore une fois.",
@@ -448,6 +533,20 @@
       m2: "Я сам(а) вже мав(ла) підробіток. Минулого літа я два місяці працював(ла) у ресторані, тричі на тиждень увечері. Я добре заробляв(ла) і міг/могла допомагати своїй родині. Але я часто втомлювався(лась), і в школі мені іноді було важко зосередитися.",
       m3: "На мою думку, підробіток — гарна ідея, якщо не працювати забагато. Одна з причин у тому, що людина рано вчиться відповідальності. Але я вважаю, що школа завжди має бути важливішою за гроші. Тому я працював(ла) б лише два дні на тиждень.",
       map_cap: "Як із тексту зроблено зразок (частина 1): ліворуч — у тексті, праворуч — іншими словами.",
+      h_w: "Тепер пишеш ти: частина 1",
+      w_intro: "Тепер твоя черга! Перекажи текст своїми словами. Це частина 1 завдання. Спочатку спробуй сам(а). Потім ти зможеш побачити зразок відповіді.",
+      w_sum: "Показати текст ще раз",
+      w_hint: "Порада: пиши по пам’яті. Використовуй такі початки речень: „In dem Text geht es um …“ (У тексті йдеться про …) · „Der Text erklärt, dass …“ (Текст пояснює, що …) · „Außerdem steht im Text, dass …“ (Крім того, в тексті сказано, що …)",
+      w_btn: "Показати зразок відповіді",
+      w_left: "Напиши ще {n} слів. Тоді ти зможеш побачити зразок відповіді.",
+      w_ready: "Чудово! Тепер ти можеш побачити зразок відповіді.",
+      cmp_h: "Порівняй зі своїм текстом",
+      cmp_intro: "Прочитай зразок відповіді. Порівняй його зі своїм текстом. Познач те, що вже правильно у твоєму тексті.",
+      y_lbl: "Твій текст (частина 1)",
+      c1: "Я записав(ла) найважливішу інформацію (підробітки, причини, переваги, недоліки, рекомендація).",
+      c2: "Я використав(ла) інші слова (синоніми).",
+      c3: "Я склав(ла) власні речення й не списував(ла).",
+      c4: "Я писав(ла) коротко, без дрібних деталей.",
       q1: "<b>Питання 1:</b> Яке речення переказує початкове речення іншими словами?<br><i>Початкове речення: «Хто працює після школи, має менше часу на домашні завдання та на друзів.»</i>",
       q2: "<b>Питання 2:</b> Який порядок у завданні правильний?",
       fb_ok: "Правильно! ⭐", fb_no: "Ще не правильно. Прочитай ще раз і спробуй знову.",
@@ -475,6 +574,20 @@
       m2: "У меня самого(самой) уже была подработка. Прошлым летом я два месяца работал(а) в ресторане, три раза в неделю вечером. Я хорошо зарабатывал(а) и мог(ла) помогать своей семье. Но я часто уставал(а), и в школе мне иногда было трудно сосредоточиться.",
       m3: "По моему мнению, подработка — хорошая идея, если не работать слишком много. Одна из причин в том, что человек рано учится ответственности. Но я считаю, что школа всегда должна быть важнее денег. Поэтому я работал(а) бы только два дня в неделю.",
       map_cap: "Как из текста сделан образец (часть 1): слева — в тексте, справа — другими словами.",
+      h_w: "Теперь пишешь ты: часть 1",
+      w_intro: "Теперь твоя очередь! Перескажи текст своими словами. Это часть 1 задания. Сначала попробуй сам(а). Потом ты сможешь увидеть образец ответа.",
+      w_sum: "Показать текст ещё раз",
+      w_hint: "Совет: пиши по памяти. Используй такие начала предложений: „In dem Text geht es um …“ (В тексте идёт речь о …) · „Der Text erklärt, dass …“ (Текст объясняет, что …) · „Außerdem steht im Text, dass …“ (Кроме того, в тексте сказано, что …)",
+      w_btn: "Показать образец ответа",
+      w_left: "Напиши ещё {n} слов. Тогда ты сможешь увидеть образец ответа.",
+      w_ready: "Отлично! Теперь ты можешь увидеть образец ответа.",
+      cmp_h: "Сравни со своим текстом",
+      cmp_intro: "Прочитай образец ответа. Сравни его со своим текстом. Отметь то, что в твоём тексте уже правильно.",
+      y_lbl: "Твой текст (часть 1)",
+      c1: "Я записал(а) самую важную информацию (подработки, причины, преимущества, недостатки, рекомендация).",
+      c2: "Я использовал(а) другие слова (синонимы).",
+      c3: "Я составил(а) собственные предложения и не списывал(а).",
+      c4: "Я писал(а) кратко, без мелких деталей.",
       q1: "<b>Вопрос 1:</b> Какое предложение пересказывает исходное предложение другими словами?<br><i>Исходное предложение: «Кто работает после школы, у того меньше времени на домашние задания и на друзей.»</i>",
       q2: "<b>Вопрос 2:</b> Какой порядок в задании правильный?",
       fb_ok: "Правильно! ⭐", fb_no: "Пока неправильно. Прочитай ещё раз и попробуй снова.",
@@ -502,6 +615,20 @@
       m2: "خودم هم یک بار کار پاره‌وقت داشته‌ام. تابستان گذشته دو ماه در یک رستوران کار کردم، هفته‌ای سه بار شب‌ها. خوب درآمد داشتم و می‌توانستم به خانواده‌ام کمک کنم. اما اغلب خسته بودم و گاهی در مدرسه نمی‌توانستم خوب تمرکز کنم.",
       m3: "به نظر من کار پاره‌وقت ایدهٔ خوبی است، به شرطی که آدم زیاد کار نکند. یک دلیلش این است که آدم زود مسئولیت‌پذیری یاد می‌گیرد. اما فکر می‌کنم مدرسه باید همیشه از پول مهم‌تر باشد. برای همین من فقط هفته‌ای دو روز کار می‌کردم.",
       map_cap: "چگونه از متن، پاسخ نمونه (بخش ۱) ساخته شد: سمت چپ = در متن، سمت راست = با کلمات دیگر.",
+      h_w: "حالا نوبت توست: بخش ۱",
+      w_intro: "حالا نوبت توست! متن را با کلمات خودت بازگو کن. این بخش ۱ تکلیف است. اول خودت امتحان کن. بعد می‌توانی پاسخ نمونه را ببینی.",
+      w_sum: "نمایش دوباره متن",
+      w_hint: "نکته: از حافظه بنویس. از این شروع‌کننده‌های جمله استفاده کن: <br><bdi>„In dem Text geht es um …“</bdi> (در متن دربارهٔ … صحبت می‌شود)<br><bdi>„Der Text erklärt, dass …“</bdi> (متن توضیح می‌دهد که …)<br><bdi>„Außerdem steht im Text, dass …“</bdi> (علاوه بر این، در متن آمده که …)",
+      w_btn: "نمایش پاسخ نمونه",
+      w_left: "هنوز {n} کلمهٔ دیگر بنویس. بعد می‌توانی پاسخ نمونه را ببینی.",
+      w_ready: "آفرین! حالا می‌توانی پاسخ نمونه را ببینی.",
+      cmp_h: "با متن خودت مقایسه کن",
+      cmp_intro: "پاسخ نمونه را بخوان. آن را با متن خودت مقایسه کن. آنچه در متن تو درست است را علامت بزن.",
+      y_lbl: "متن تو (بخش ۱)",
+      c1: "مهم‌ترین اطلاعات را نوشته‌ام (کار پاره‌وقت، دلایل، مزایا، معایب، توصیه).",
+      c2: "از کلمه‌های دیگر (هم‌معنی‌ها) استفاده کرده‌ام.",
+      c3: "جمله‌های خودم را ساخته‌ام و کپی نکرده‌ام.",
+      c4: "کوتاه نوشته‌ام، بدون جزئیات کوچک.",
       q1: "<b>سؤال ۱:</b> کدام جمله، جملهٔ اصلی را با کلمات دیگر بازگو می‌کند؟<br><i>جملهٔ اصلی: «کسی که بعد از مدرسه کار می‌کند، برای تکالیف و دوستانش وقت کمتری دارد.»</i>",
       q2: "<b>سؤال ۲:</b> ترتیب درست در این تکلیف کدام است؟",
       fb_ok: "درست است! ⭐", fb_no: "هنوز درست نیست. دوباره بخوان و یک بار دیگر امتحان کن.",
@@ -529,6 +656,20 @@
       m2: "لقد كان لدي أنا نفسي عمل جانبي. في الصيف الماضي عملت شهرين في مطعم، ثلاث مرات في الأسبوع مساءً. كسبتُ مالاً جيداً وتمكنتُ من مساعدة عائلتي. لكنني كنت متعباً كثيراً، وأحياناً كان من الصعب عليّ التركيز في المدرسة.",
       m3: "في رأيي، العمل الجانبي فكرة جيدة إذا لم يعمل الإنسان كثيراً. أحد الأسباب أن المرء يتعلم تحمّل المسؤولية مبكراً. لكنني أرى أن المدرسة يجب أن تكون دائماً أهم من المال. لذلك كنت سأعمل يومين فقط في الأسبوع.",
       map_cap: "كيف صُنعت الإجابة النموذجية (الجزء 1) من النص: يساراً = في النص، يميناً = بكلمات أخرى.",
+      h_w: "الآن دورك في الكتابة: الجزء 1",
+      w_intro: "الآن جاء دورك! أعد صياغة النص بكلماتك الخاصة. هذا هو الجزء 1 من المهمة. جرّب أولاً بنفسك. بعد ذلك يمكنك رؤية الإجابة النموذجية.",
+      w_sum: "عرض النص مرة أخرى",
+      w_hint: "نصيحة: اكتب من الذاكرة. استخدم بدايات الجمل هذه: <br><bdi>„In dem Text geht es um …“</bdi> (يتحدث النص عن …)<br><bdi>„Der Text erklärt, dass …“</bdi> (يشرح النص أن …)<br><bdi>„Außerdem steht im Text, dass …“</bdi> (كما جاء في النص أن …)",
+      w_btn: "عرض الإجابة النموذجية",
+      w_left: "اكتب {n} كلمة أخرى. بعد ذلك يمكنك رؤية الإجابة النموذجية.",
+      w_ready: "أحسنت! يمكنك الآن رؤية الإجابة النموذجية.",
+      cmp_h: "قارن مع نصك",
+      cmp_intro: "اقرأ الإجابة النموذجية. قارنها مع نصك. ضع علامة على ما هو صحيح في نصك.",
+      y_lbl: "نصك (الجزء 1)",
+      c1: "كتبتُ أهم المعلومات (الأعمال الجانبية، الأسباب، المزايا، العيوب، التوصية).",
+      c2: "استخدمتُ كلمات أخرى (مرادفات).",
+      c3: "كوّنتُ جملي الخاصة ولم أنسخ.",
+      c4: "كتبتُ بإيجاز ودون تفاصيل صغيرة.",
       q1: "<b>السؤال 1:</b> أي جملة تعيد صياغة الجملة الأصلية بكلمات أخرى؟<br><i>الجملة الأصلية: «من يعمل بعد المدرسة يكون لديه وقت أقل للواجبات وللأصدقاء.»</i>",
       q2: "<b>السؤال 2:</b> ما الترتيب الصحيح في المهمة؟",
       fb_ok: "صحيح! ⭐", fb_no: "ليس صحيحاً بعد. اقرأ مرة أخرى وحاول مرة أخرى.",
@@ -556,6 +697,20 @@
       m2: "Ben de kendim yarı zamanlı bir işte çalıştım. Geçen yaz iki ay bir restoranda, haftada üç akşam çalıştım. İyi para kazandım ve aileme yardım edebildim. Ama çoğu zaman yorgundum ve okulda bazen iyi odaklanamıyordum.",
       m3: "Bence çok fazla çalışılmazsa yarı zamanlı iş iyi bir fikir. Bir nedeni, insanın erken yaşta sorumluluk öğrenmesi. Ama bence okul her zaman paradan daha önemli olmalı. Bu yüzden ben haftada sadece iki gün çalışırdım.",
       map_cap: "Örnek çözümün (1. Bölüm) metinden nasıl yapıldığı: solda = metinde, sağda = başka sözcüklerle.",
+      h_w: "Şimdi sıra sende: 1. Bölüm",
+      w_intro: "Şimdi sıra sende! Metni kendi sözcüklerinle anlat. Bu, görevin 1. bölümü. Önce kendin dene. Sonra örnek çözümü görebilirsin.",
+      w_sum: "Metni tekrar göster",
+      w_hint: "İpucu: Aklından yaz. Şu cümle başlangıçlarını kullan: „In dem Text geht es um …“ (Metin … hakkında) · „Der Text erklärt, dass …“ (Metin şunu açıklıyor: …) · „Außerdem steht im Text, dass …“ (Ayrıca metinde şöyle yazıyor: …)",
+      w_btn: "Örnek çözümü göster",
+      w_left: "{n} sözcük daha yaz. Sonra örnek çözümü görebilirsin.",
+      w_ready: "Aferin! Artık örnek çözümü görebilirsin.",
+      cmp_h: "Kendi metninle karşılaştır",
+      cmp_intro: "Örnek çözümü oku. Kendi metninle karşılaştır. Metninde zaten doğru olanları işaretle.",
+      y_lbl: "Senin metnin (1. Bölüm)",
+      c1: "En önemli bilgileri yazdım (yarı zamanlı işler, nedenler, avantajlar, dezavantajlar, öneri).",
+      c2: "Başka sözcükler kullandım (eş anlamlılar).",
+      c3: "Kendi cümlelerimi kurdum, kopyalamadım.",
+      c4: "Küçük ayrıntılar olmadan kısa yazdım.",
       q1: "<b>Soru 1:</b> Hangi cümle asıl cümleyi kendi sözcüklerle anlatıyor?<br><i>Asıl cümle: “Okuldan sonra çalışan biri ödevlere ve arkadaşlarına daha az vakit ayırabiliyor.”</i>",
       q2: "<b>Soru 2:</b> Görevde doğru sıra hangisi?",
       fb_ok: "Doğru! ⭐", fb_no: "Henüz doğru değil. Tekrar oku ve bir kez daha dene.",
@@ -583,6 +738,20 @@
       m2: "Aniga laftayda waan ku jiray shaqo dhinac ah. Xagaagii hore laba bilood ayaan maqaayad ka shaqeeyay, saddex habeen usbuucii. Si wanaagsan ayaan lacag u helay waxaanan awooday inaan caawiyo qoyskayga. Laakiin inta badan waan daalay, mararka qaarkoodna dugsiga waan ku adkaan jiray inaan feejignaado.",
       m3: "Aniga waxay ila tahay in shaqo dhinac ah ay fikrad wanaagsan tahay haddii aan aad loo shaqayn. Hal sabab waa in qofku si dhow u barto mas’uuliyadda. Laakiin waxaan arkaa in dugsigu had iyo jeer ka muhiimsan yahay lacagta. Sidaa darteed waxaan shaqayn lahaa kaliya laba maalmood usbuucii.",
       map_cap: "Sida jawaabta tusaalaha ah (Qaybta 1) looga sameeyay qoraalka: bidix = qoraalka ku jira, midig = erayo kale.",
+      h_w: "Hadda adigu qor: Qaybta 1",
+      w_intro: "Hadda waa adiga! Qoraalka ku soo celi erayadaada gaarka ah. Tani waa qaybta 1 ee hawsha. Marka hore keligaa isku day. Kadib waad arki kartaa jawaabta tusaalaha ah.",
+      w_sum: "Mar kale muuji qoraalka",
+      w_hint: "Talo: Ka qor xusuustaada. Isticmaal bilowga jumladahan: „In dem Text geht es um …“ (Qoraalku wuxuu ku saabsan yahay …) · „Der Text erklärt, dass …“ (Qoraalku wuxuu sharaxayaa in …) · „Außerdem steht im Text, dass …“ (Intaa waxaa dheer qoraalka ayaa leh …)",
+      w_btn: "Muuji jawaabta tusaalaha ah",
+      w_left: "Qor {n} eray oo kale. Kadib waad arki kartaa jawaabta tusaalaha ah.",
+      w_ready: "Aad bay u fiicantahay! Hadda waad arki kartaa jawaabta tusaalaha ah.",
+      cmp_h: "La barbar dhig qoraalkaaga",
+      cmp_intro: "Akhri jawaabta tusaalaha ah. La barbar dhig qoraalkaaga. Calaamadee waxa qoraalkaaga ku sax ah.",
+      y_lbl: "Qoraalkaaga (Qaybta 1)",
+      c1: "Waxaan qoray macluumaadka ugu muhiimsan (shaqooyinka dhinaca, sababaha, faa’iidooyinka, dhibaatooyinka, talada).",
+      c2: "Waxaan isticmaalay erayo kale (macne-ku-dhow).",
+      c3: "Waxaan sameeyay jumlado aniga ii gaar ah, mana koobiyaynin.",
+      c4: "Waxaan ku qoray gaaban, faahfaahin yar yar la’aan.",
       q1: "<b>Su’aasha 1:</b> Jumladee ayaa jumladda asalka ah ku soo celinaysa erayo kale?<br><i>Jumladda asalka ah: “Qofka dugsiga ka dib shaqeeya wuxuu leeyahay waqti ka yar waajibaadka guriga iyo asxaabta.”</i>",
       q2: "<b>Su’aasha 2:</b> Isku-xigxiga sax ah ee hawsha waa kee?",
       fb_ok: "Sax! ⭐", fb_no: "Wali ma sax aha. Mar kale akhri oo isku day.",
@@ -620,20 +789,21 @@
     });
     showTips(code);
     refreshFeedback();
+    updateWrite();
   }
 
   /* ---------- Quiz ---------- */
-  var solved = { q1: false, q2: false };
+  var solved = { w: false, q1: false, q2: false };
   var lastFb = {};   // id -> "ok" | "no"
   var starsEl = document.getElementById("stars");
 
   function updateStars() {
-    var n = (solved.q1 ? 1 : 0) + (solved.q2 ? 1 : 0);
-    starsEl.textContent = (n >= 1 ? "⭐" : "☆") + (n >= 2 ? "⭐" : "☆");
-    starsEl.setAttribute("aria-label", "Sterne: " + n + " von 2");
+    var n = (solved.w ? 1 : 0) + (solved.q1 ? 1 : 0) + (solved.q2 ? 1 : 0);
+    starsEl.textContent = (n >= 1 ? "⭐" : "☆") + (n >= 2 ? "⭐" : "☆") + (n >= 3 ? "⭐" : "☆");
+    starsEl.setAttribute("aria-label", "Sterne: " + n + " von 3");
     starsEl.classList.add("pop");
     setTimeout(function () { starsEl.classList.remove("pop"); }, 300);
-    if (n === 2) { document.getElementById("done").hidden = false; }
+    if (n === 3) { document.getElementById("done").hidden = false; }
   }
 
   function fbHtml(kind) {
@@ -674,6 +844,52 @@
         }
       });
     });
+  });
+
+  /* ---------- Schreibaufgabe vor der Musterlösung ---------- */
+  var MIN_WORDS = 30;   /* so viele Wörter müssen geschrieben sein, bevor die Musterlösung wählbar ist */
+  var wTa = document.getElementById("mytext");
+  var wCount = document.getElementById("wcount");
+  var wMsg = document.getElementById("wmsg");
+  var wMsgTr = document.getElementById("wmsg-tr");
+  var unlockBtn = document.getElementById("unlock");
+  var modelSec = document.getElementById("model");
+  var yoursEl = document.getElementById("yourtext");
+
+  function countWords(str) {
+    var m = str.match(/\S+/g) || [];
+    return m.filter(function (t) { return /\p{L}/u.test(t); }).length;
+  }
+
+  function updateWrite() {
+    var n = countWords(wTa.value);
+    var ok = n >= MIN_WORDS;
+    var left = MIN_WORDS - n;
+    wCount.textContent = n + " / " + MIN_WORDS + " Wörter";
+    unlockBtn.disabled = !ok;
+    wMsg.textContent = ok
+      ? "✓ Geschafft! Du kannst die Musterlösung ansehen."
+      : "🔒 Schreibe noch " + left + (left === 1 ? " Wort" : " Wörter") + ". Dann kannst du die Musterlösung ansehen.";
+    if (cur !== "de" && T[cur]) {
+      wMsgTr.innerHTML = ok ? T[cur].w_ready : T[cur].w_left.replace("{n}", left);
+      wMsgTr.setAttribute("dir", DIRS[cur]);
+      wMsgTr.setAttribute("lang", cur);
+      wMsgTr.hidden = false;
+    } else {
+      wMsgTr.hidden = true; wMsgTr.innerHTML = "";
+    }
+    if (!modelSec.hidden) { yoursEl.textContent = wTa.value.trim(); }
+  }
+  wTa.addEventListener("input", updateWrite);
+
+  unlockBtn.addEventListener("click", function () {
+    if (countWords(wTa.value) < MIN_WORDS) { return; }
+    modelSec.hidden = false;
+    yoursEl.textContent = wTa.value.trim();
+    if (!solved.w) { solved.w = true; updateStars(); }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    modelSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    try { modelSec.focus({ preventScroll: true }); } catch (e) {}
   });
 
   /* ---------- Schreibtrainer (bisher) ---------- */
