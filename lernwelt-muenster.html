@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Münster · Ausflug ins Museum und auf den Weihnachtsmarkt</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f3ec;--card:#fff;--text:#1f2a24;--muted:#5d6b63;--green:#1b6e3c;--red:#b3202a;--gold:#d9a21b;--line:#dde3dc;--soft:#e8f2ec}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:900px;margin:auto;padding:0 18px}
+a{color:var(--green)}
+.back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+.banner{width:100%;border-radius:18px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:14px 0}
+.bar label{font-weight:600}
+select,button{font:inherit;border:1px solid #b9c6bd;border-radius:12px;padding:10px 14px;background:#fff;color:inherit;min-height:44px}
+button{cursor:pointer}button:hover,button:focus-visible{background:var(--soft)}
+button.primary{background:var(--green);color:#fff;border-color:var(--green)}
+button.primary:hover{background:#155a31}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:18px 0 6px;color:var(--green)}
+h2{font-size:24px;color:var(--red);margin:34px 0 10px}
+h3{font-size:19px;color:var(--green);margin:22px 0 6px}
+.lead{color:var(--muted);margin:0 0 8px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nav a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.story p{margin:0 0 12px}
+.w{font:inherit;font-weight:700;color:var(--green);background:#eef6f0;border:0;border-bottom:2px dotted var(--green);border-radius:4px;padding:0 3px;min-height:0;cursor:pointer}
+.w:hover,.w:focus-visible{background:#d6ecdd}
+.pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fff;border:2px solid var(--green);border-radius:16px;padding:14px 46px 14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:10}
+.pop b{color:var(--green);font-size:20px}.pop .tr{font-size:20px;margin-top:6px}
+.pop .x{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px}
+[dir=rtl]{text-align:right}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--green)}
+.q{margin:12px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts button.sel{background:var(--green);color:#fff}
+.ok{background:#d8f0dd!important;border-color:#2e8b4b!important}
+.no{background:#f8dcdc!important;border-color:#b3202a!important}
+.res{font-weight:700;margin-top:10px;min-height:1.5em}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid #b9c6bd;border-radius:12px;padding:10px}
+.hint{display:none;color:var(--muted);font-size:16px;margin-top:4px}.hint.show{display:block}
+.grid{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;max-width:560px;touch-action:manipulation;user-select:none}
+.grid button{aspect-ratio:1;min-height:0;padding:0;font-weight:700;font-size:clamp(13px,3.4vw,20px);border-radius:6px}
+.grid button.start{background:#ffe9a8}
+.grid button.found{background:#bfe5c9;border-color:#2e8b4b}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.words span{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}
+.words span.done{background:#bfe5c9;text-decoration:line-through}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.dl a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;font-weight:600}
+.dl a span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+footer{font-size:14px;color:var(--muted);padding:30px 18px}
+@media(max-width:520px){body{font-size:17px}.card{padding:14px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="unterrichtsmaterial.html#deutsch">← Zur Lernlandkarte</a>
+<img class="banner" src="muenster/muenster-banner.jpg" alt="Ausflug nach Münster – Museum, Altstadt, Weihnachtsmarkt">
+<h1>Ein Tag in Münster</h1>
+<p class="lead">DaZ · A2 · Museum, Altstadt und Weihnachtsmarkt · Ausflug am 22. Dezember</p>
+<div class="bar">
+<label>Deine Hilfssprache <select id="lang"></select></label>
+</div>
+<nav class="nav"><a href="#lesen">1 Lesen</a><a href="#aufgaben">2 Aufgaben</a><a href="#gitter">3 Wortgitter</a><a href="#woerter">4 Wörter</a><a href="#material">5 Ausdrucken</a></nav>
+</header>
+<main>
+<section id="lesen">
+<h2>1 · Lies die Geschichte</h2>
+<p class="lead">Tippe auf ein <b style="color:var(--green)">grünes Wort</b>. Dann siehst du die Erklärung und die Übersetzung.</p>
+<div class="card story" id="story"></div>
+</section>
+
+<section id="aufgaben">
+<h2>2 · Aufgaben</h2>
+<div class="card"><h3>Aufgabe 1: Richtig oder falsch?</h3><div id="a1"></div><button class="primary" onclick="check1()">Prüfen</button><div class="res" id="r1"></div></div>
+<div class="card"><h3>Aufgabe 2: Wähle die richtige Antwort.</h3><div id="a2"></div><button class="primary" onclick="check2()">Prüfen</button><div class="res" id="r2"></div></div>
+<div class="card"><h3>Aufgabe 3: Wer macht was?</h3><div id="a3"></div><button class="primary" onclick="check3()">Prüfen</button><div class="res" id="r3"></div></div>
+<div class="card"><h3>Aufgabe 4: Beantworte die Fragen in ganzen Sätzen.</h3><div id="a4"></div></div>
+<div class="card"><h3>Aufgabe 5: Und du? Schreibe 3–4 Sätze.</h3>
+<ul><li>Wohin möchtest du gern einmal reisen? Warum?</li><li>Gibt es in deinem Herkunftsland auch Feste oder Märkte im Winter? Was isst man dort?</li><li>Was möchtest du am Dienstag in Münster sehen oder kaufen?</li></ul>
+<textarea aria-label="Deine Sätze" placeholder="Schreibe hier …" style="min-height:140px"></textarea></div>
+</section>
+
+<section id="gitter">
+<h2>3 · Münster-Wortgitter</h2>
+<div class="card"><p>16 Wörter sind versteckt: waagerecht (→) oder senkrecht (↓). Tippe auf den <b>ersten</b> und dann auf den <b>letzten</b> Buchstaben eines Wortes.</p>
+<div class="grid" id="grid"></div><div class="words" id="wl"></div><div class="res" id="rg"></div></div>
+</section>
+
+<section id="woerter">
+<h2>4 · Alle Wörter</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Wort</th><th>Erklärung</th><th id="thl">Übersetzung</th></tr></thead><tbody id="gl"></tbody></table></div>
+</section>
+
+<section id="material">
+<h2>5 · Zum Ausdrucken</h2>
+<div class="dl">
+<a href="muenster/arbeitsblatt.pdf">📄 Arbeitsblatt<span>Geschichte und Aufgaben, 5 Seiten</span></a>
+<a href="muenster/glossar-mehrsprachig.pdf">🌍 Glossar mehrsprachig<span>Arabisch, Persisch, Türkisch, Russisch, Ukrainisch, Somali</span></a>
+<a href="muenster/glossar-deutsch.pdf">✏️ Glossar Deutsch<span>mit Platz für deine Sprache</span></a>
+</div>
+</section>
+</main>
+<div class="pop" id="pop" hidden role="dialog" aria-live="polite"><button class="x" onclick="closePop()" aria-label="Schließen">✕</button><div id="popc"></div></div>
+<footer>Eigene Lernaufgabe von Herr Koch · Stand: Dezember 2026 · Infos zu Münster, LWL-Museum und Weihnachtsmarkt aus lwl-museum-kunst-kultur.de und stadt-muenster.de · Übersetzungen sind Lernhilfen.</footer>
+<script>
+const D={"story": [["★ 1. Die Fahrt", ["Es ist Dienstag, der 22. Dezember. Heute macht die internationale Klasse einen <b>Ausflug</b> nach Münster. Herr Koch und Frau Köchling fahren mit. Um 9:45 Uhr treffen sich alle am Hauptbahnhof in Münster: Umar, Ahmad, Ramzan, Farshid, Artem, Zakaria, Nisamuddin und Semir. Nur Kyrylo ist noch nicht da. Im letzten Moment kommt er. „Entschuldigung! Mein Zug war zu spät“, ruft er.", "Artem und Farshid stehen zusammen. Artem liest auf seinem Handy: „Münster ist eine Stadt in Nordrhein-Westfalen. Hier wohnen ungefähr 320.000 Menschen. Viele sind Studenten, denn Münster hat eine große <b>Universität</b>.“ Farshid lacht: „Und es gibt sehr viele Fahrräder! Man nennt Münster auch die <b>Fahrradstadt</b>.“"]], ["★ 2. Die Altstadt", ["Vom Hauptbahnhof gehen alle zu Fuß in die <b>Altstadt</b>. Zuerst kommen sie zum <b>Prinzipalmarkt</b>. Das ist eine alte, berühmte Straße. Die Häuser sind hoch und schmal und haben oben spitze <b>Giebel</b>. Unten gibt es <b>Bogengänge</b>. Dort kann man auch bei Regen trocken einkaufen.", "Ramzan zeigt auf eine große Kirche. „Was ist das?“, fragt er. Herr Koch erklärt: „Das ist die Lambertikirche. Seht ihr oben am Turm die drei Körbe aus Eisen? Sie hängen dort schon fast 500 Jahre.“", "Dann stehen sie vor dem alten <b>Rathaus</b>. „Hier ist etwas sehr Wichtiges passiert“, sagt Frau Köchling. „Im Jahr 1648 haben Politiker hier und in Osnabrück <b>Frieden geschlossen</b>. Das war der Westfälische Frieden. Danach war ein langer <b>Krieg</b> in Europa zu Ende. Er hat 30 Jahre gedauert.“ Zakaria staunt: „30 Jahre? Das ist sehr lange!“"]], ["★ 3. Im LWL-Museum", ["Danach gehen sie zum Domplatz. Dort steht der große <b>Dom</b>. Gleich daneben ist das LWL-Museum für Kunst und Kultur. LWL bedeutet: Landschaftsverband Westfalen-Lippe. Im Museum gibt es Kunst aus über 1.000 Jahren – alte Bilder aus dem Mittelalter und moderne Kunst von heute.", "Nisamuddin fragt: „Was kostet der <b>Eintritt</b>?“ Herr Koch lächelt: „Für uns ist er heute kostenlos. Jugendliche bis 17 Jahre zahlen hier sowieso nie Eintritt.“", "Im Museum gibt es eine <b>Sonderausstellung</b>. Sie heißt „Reiselustig. Unterwegs mit dem Hasen Felix“. Felix ist ein Stoffhase aus Kinderbüchern. Die Bücher kommen aus einem Verlag in Münster. In der Ausstellung reist Felix durch sechs Räume: ans Meer, in die Berge, in Gärten und in große Städte. Man sieht Bilder und Fotos von <b>Künstlern</b>, zum Beispiel von August Macke. Und man kann an vielen Stationen selbst etwas ausprobieren.", "Die Ausstellung zeigt auch Probleme beim Reisen: Im Meer gibt es viel Müll. In den Bergen werden die <b>Gletscher</b> kleiner, weil es wärmer wird. Und an manchen Orten sind zu viele <b>Touristen</b>. Ahmad sagt: „Das wusste ich nicht. Reisen ist schön, aber es ist nicht immer gut für die Natur.“", "In einem Raum geht es um <b>Wunschorte</b>. Die <b>Museumsführerin</b> fragt: „Wohin möchtet ihr gern einmal reisen?“ Semir antwortet: „Ich möchte ans Meer.“ Kyrylo sagt: „Ich möchte in die Berge, in den Schnee.“ Umar meint: „Ich möchte einmal nach Japan.“", "Zum Schluss sehen sie zwei sehr große Bilder von Gerhard Richter. Sie heißen „Strich (auf Blau)“ und „Strich (auf Rot)“. Auf jedem Bild ist nur ein riesiger Pinselstrich. Artem sagt: „Nur ein Strich? Das kann ich auch!“ Alle lachen. Die Museumsführerin sagt: „Vielleicht. Aber schau genau hin: Der Strich ist gemalt wie ein großes Foto.“"]], ["★ 4. Auf dem Weihnachtsmarkt", ["Nach dem Museum haben alle Hunger. Jetzt geht es zum Weihnachtsmarkt. In Münster gibt es nicht nur einen Weihnachtsmarkt, sondern sechs! Sie liegen alle in der Innenstadt, nicht weit voneinander. Zusammen haben sie ungefähr 250 <b>Stände</b>. Der Eintritt ist frei.", "Der größte und älteste Markt ist im <b>Innenhof</b> vom Rathaus. Über den Ständen hängen viele Lichter. Sie sehen aus wie ein Himmel voller Sterne. Vor der Lambertikirche steht ein großer <b>Weihnachtsbaum</b> mit 350 Lichtern.", "„Heute ist ein besonderer Tag“, sagt Frau Köchling. „Die Märkte an der Lambertikirche und an der Überwasserkirche haben heute zum letzten Mal geöffnet. Die anderen Märkte sind noch bis morgen, den 23. Dezember, offen.“ Von Sonntag bis Donnerstag sind die Märkte von 11 bis 20 Uhr geöffnet.", "Überall riecht es nach <b>gebrannten Mandeln</b>, Waffeln und Crêpes. Ramzan und Zakaria essen Kartoffelpuffer. Farshid trinkt einen <b>Kinderpunsch</b>. Der ist warm, süß und hat keinen Alkohol. Nisamuddin kauft ein <b>Lebkuchenherz</b> für seinen besten Freund. Kyrylo macht viele Fotos von den Lichtern."]], ["★ 5. Das Ende", ["Um 13 Uhr ist der Ausflug zu Ende. Alle sind müde, aber zufrieden. Semir sagt: „Das war ein schöner Tag. Münster ist eine tolle Stadt.“ Umar sagt: „Ich will noch einmal ins Museum. Vielleicht mit meinen Freunden.“ Frau Köchling sagt: „Gute Idee! Und jetzt: Frohe Feiertage!“"]]], "gloss": [["der Ausflug, die Ausflüge", "eine kurze Reise für einen Tag, z. B. mit der Klasse", "رحلة قصيرة", "گردش یک‌روزه", "gezi", "экскурсия", "екскурсія", "socdaal gaaban"], ["die Universität", "eine Hochschule; dort studieren junge Menschen nach der Schule", "جامعة", "دانشگاه", "üniversite", "университет", "університет", "jaamacad"], ["die Fahrradstadt", "eine Stadt, in der sehr viele Menschen Fahrrad fahren", "مدينة الدراجات", "شهر دوچرخه", "bisiklet şehri", "город велосипедов", "місто велосипедів", "magaalada baaskiilada"], ["die Altstadt", "der alte Teil einer Stadt, meistens im Zentrum", "البلدة القديمة", "شهر قدیم", "eski şehir", "старый город", "старе місто", "magaalada qadiimka ah"], ["der Prinzipalmarkt", "eine berühmte alte Straße in Münster", "(اسم شارع)", "(نام یک خیابان)", "(sokak adı)", "(название улицы)", "(назва вулиці)", "(magaca waddo)"], ["der Giebel", "der spitze obere Teil von einem Haus, unter dem Dach", "الجزء المثلث أعلى واجهة البيت", "بخش سه‌گوش بالای خانه", "üçgen alınlık", "фронтон", "фронтон", "qaybta saddex-xagalka ah ee guriga sare"], ["der Bogengang", "ein Weg unter einem Haus mit runden Bögen; er hat ein Dach", "رواق مقوّس", "رواق طاق‌دار", "kemerli geçit", "аркада", "аркада", "waddo dabool leh oo qaansooyin leh"], ["das Rathaus", "das Haus, in dem die Stadt arbeitet, z. B. der Bürgermeister", "مبنى البلدية", "ساختمان شهرداری", "belediye binası", "ратуша", "ратуша", "xarunta dowladda hoose"], ["Frieden schließen", "einen Vertrag machen: Der Krieg ist zu Ende.", "عقد السلام", "صلح کردن", "barış yapmak", "заключить мир", "укласти мир", "nabad samayn"], ["der Krieg", "Länder oder Gruppen kämpfen mit Waffen gegeneinander", "حرب", "جنگ", "savaş", "война", "війна", "dagaal"], ["der Dom", "eine sehr große, wichtige Kirche", "كاتدرائية", "کلیسای جامع", "katedral", "собор", "собор", "kaniisad weyn"], ["der Eintritt", "das Geld, das man im Museum, Kino oder Zoo bezahlt", "رسوم الدخول", "ورودیه", "giriş ücreti", "плата за вход", "плата за вхід", "lacagta gelitaanka"], ["die Sonderausstellung", "eine Ausstellung, die nur für kurze Zeit im Museum ist", "معرض مؤقت", "نمایشگاه ویژه", "özel sergi", "временная выставка", "тимчасова виставка", "bandhig gaar ah"], ["der Künstler, die Künstlerin", "eine Person, die Kunst macht, z. B. Bilder malt", "فنان / فنانة", "هنرمند", "sanatçı", "художник / художница", "художник / художниця", "farshaxanle"], ["der Gletscher", "sehr viel Eis in den Bergen, das das ganze Jahr bleibt", "نهر جليدي", "یخچال طبیعی", "buzul", "ледник", "льодовик", "barafka buuraha"], ["der Tourist, die Touristen", "eine Person, die eine Reise macht und eine Stadt besucht", "سائح", "گردشگر", "turist", "турист", "турист", "dalxiise"], ["der Wunschort", "ein Ort, an den man gern einmal reisen möchte", "مكان الأحلام", "جای آرزو", "hayalindeki yer", "место мечты", "місце мрії", "meesha aad jeceshahay inaad booqato"], ["die Museumsführerin", "eine Frau, die Besuchern das Museum zeigt und erklärt", "مرشدة المتحف", "راهنمای موزه", "müze rehberi", "экскурсовод", "екскурсовод", "hagaha matxafka"], ["der Stand, die Stände", "ein kleines Holzhaus auf dem Markt; dort kauft man Essen oder Geschenke", "كشك", "غرفه", "stant", "ларёк", "ятка", "dukaan yar"], ["der Innenhof", "ein Platz in der Mitte von einem Gebäude", "فناء داخلي", "حیاط داخلی", "iç avlu", "внутренний двор", "внутрішнє подвір'я", "barxadda gudaha"], ["der Weihnachtsbaum", "ein Tannenbaum mit Lichtern und Kugeln zu Weihnachten", "شجرة عيد الميلاد", "درخت کریسمس", "Noel ağacı", "ёлка", "ялинка", "geedka Kirismaska"], ["gebrannte Mandeln", "Mandeln (Nüsse) mit Zucker, warm und süß", "لوز محمّص بالسكر", "بادام شکری", "şekerli kavrulmuş badem", "миндаль в карамели", "мигдаль у карамелі", "miro almond ah oo sonkor lagu dubay"], ["der Kinderpunsch", "ein warmes, süßes Getränk aus Saft und Gewürzen, ohne Alkohol", "مشروب ساخن حلو بدون كحول", "نوشیدنی گرم و شیرین بدون الکل", "alkolsüz sıcak meyve içeceği", "детский пунш (без алкоголя)", "дитячий пунш (без алкоголю)", "cabitaan kulul oo macaan, aan khamri lahayn"], ["das Lebkuchenherz", "ein großes Herz aus Lebkuchen (süßes Gebäck) mit Schrift darauf", "قلب من كعك الزنجبيل", "قلب شیرینی زنجبیلی", "zencefilli kurabiye kalp", "пряничное сердце", "пряникове серце", "buskud qalbi u eg"]], "grid": ["IHBPBBNNGIADEL", "ALTSTADTDABANI", "KFGGTAOWBIFRKC", "MUSEUMBANELAIH", "MSALRUBKOFFTRT", "SIGIEBELDAMHCE", "EARFTWBOSHTAHR", "MFMKKPAFMRAUEU", "FBKBFGHEARPSGE", "FRIEDENLNAUKRI", "TBAUMBHIDDNUII", "RSTANDOXEDSNKD", "WINKPKFTLACSFB", "OPGEDOMTNDHTIE"], "words": ["ALTSTADT", "BAHNHOF", "BAUM", "DOM", "FAHRRAD", "FELIX", "FRIEDEN", "GIEBEL", "KIRCHE", "KUNST", "LICHTER", "MANDELN", "MUSEUM", "PUNSCH", "RATHAUS", "STAND"]};
+const L=[["de","Nur Deutsch"],["ar","العربية"],["fa","فارسی"],["tr","Türkçe"],["ru","Русский"],["uk","Українська"],["so","Soomaali"]];
+const IDX={ar:2,fa:3,tr:4,ru:5,uk:6,so:7};const RTL={ar:1,fa:1};
+const sel=document.getElementById('lang');
+L.forEach(([c,n])=>{const o=document.createElement('option');o.value=c;o.textContent=n;sel.appendChild(o)});
+let lang='de';try{lang=localStorage.getItem('ms-lang')||'de'}catch(e){}sel.value=lang;
+sel.onchange=()=>{lang=sel.value;try{localStorage.setItem('ms-lang',lang)}catch(e){}renderGloss();closePop()};
+// story
+let wi=0,h='';
+D.story.forEach(([t,ps])=>{h+='<h3>'+t+'</h3>';ps.forEach(p=>{h+='<p>'+p.replace(/<b>(.*?)<\/b>/g,(m,w)=>'<button class="w" data-i="'+(wi++)+'">'+w+'</button>')+'</p>'})});
+document.getElementById('story').innerHTML=h;
+document.querySelectorAll('.w').forEach(b=>b.onclick=()=>showWord(+b.dataset.i));
+function tr(g){return lang==='de'?'':g[IDX[lang]]}
+function showWord(i){const g=D.gloss[i];let c='<b>'+g[0]+'</b><div>'+g[1]+'</div>';
+ if(lang!=='de')c+='<div class="tr" dir="'+(RTL[lang]?'rtl':'ltr')+'">'+tr(g)+'</div>';
+ document.getElementById('popc').innerHTML=c;document.getElementById('pop').hidden=false}
+function closePop(){document.getElementById('pop').hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+function renderGloss(){document.getElementById('thl').style.display=lang==='de'?'none':'';
+ document.getElementById('gl').innerHTML=D.gloss.map(g=>'<tr><td><b>'+g[0]+'</b></td><td>'+g[1]+'</td>'+(lang==='de'?'':'<td dir="'+(RTL[lang]?'rtl':'ltr')+'">'+tr(g)+'</td>')+'</tr>').join('')}
+renderGloss();
+// A1
+const A1=[["Die Klasse trifft sich um 9:45 Uhr am Hauptbahnhof in Münster.",1],["In Münster wohnen ungefähr 320.000 Menschen.",1],["Der Prinzipalmarkt ist eine neue Straße.",0],["1648 haben Politiker in Münster Frieden geschlossen.",1],["Das LWL-Museum steht am Domplatz, neben dem Dom.",1],["Die Schüler müssen im Museum Eintritt bezahlen.",0],["In Münster gibt es sechs Weihnachtsmärkte.",1],["Kinderpunsch hat Alkohol.",0]];
+const s1={};
+document.getElementById('a1').innerHTML=A1.map((a,i)=>'<div class="q">'+(i+1)+'. '+a[0]+'<div class="opts" data-q="'+i+'"><button data-v="1">richtig</button><button data-v="0">falsch</button></div></div>').join('');
+function pick(box,store){box.querySelectorAll('.opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');store[o.dataset.q]=+b.dataset.v}))}
+pick(document.getElementById('a1'),s1);
+function mark(box,store,key,res){let n=0;box.querySelectorAll('.opts').forEach(o=>{const q=o.dataset.q,b=o.querySelector('.sel');if(!b)return;const r=store[q]===key[q];b.classList.add(r?'ok':'no');if(r)n++});document.getElementById(res).textContent=n+' von '+key.length+' richtig'+(n===key.length?' – super! ⭐':'.')}
+function check1(){mark(document.getElementById('a1'),s1,A1.map(a=>a[1]),'r1')}
+// A2
+const A2=[["Wie heißt die Sonderausstellung im Museum?",["Reiselustig. Unterwegs mit dem Hasen Felix","Weihnachten in Münster","Kunst aus Japan"],0],["Wohin reist Felix in der Ausstellung nicht?",["ans Meer","in die Berge","in die Wüste"],2],["Was ist auf den Bildern von Gerhard Richter?",["viele Tiere","ein großer Pinselstrich","die Stadt Münster"],1],["Wie viele Lichter hat der Weihnachtsbaum vor der Lambertikirche?",["35","350","3.500"],1]];
+const s2={};
+document.getElementById('a2').innerHTML=A2.map((a,i)=>'<div class="q">'+(i+1)+'. '+a[0]+'<div class="opts" data-q="'+i+'">'+a[1].map((o,j)=>'<button data-v="'+j+'">'+o+'</button>').join('')+'</div></div>').join('');
+pick(document.getElementById('a2'),s2);
+function check2(){mark(document.getElementById('a2'),s2,A2.map(a=>a[2]),'r2')}
+// A3
+const N3=["Kyrylo","Artem","Farshid","Nisamuddin","Umar","Ramzan"],ACT=["kauft ein Lebkuchenherz für seinen besten Freund.","trinkt einen Kinderpunsch.","kommt im letzten Moment zum Bahnhof.","möchte einmal nach Japan reisen.","liest auf dem Handy Informationen über Münster.","zeigt auf die Lambertikirche."],K3=[2,4,1,0,3,5];
+document.getElementById('a3').innerHTML=N3.map((n,i)=>'<div class="q"><b>'+n+'</b> <select data-q="'+i+'" aria-label="'+n+'"><option value="">– wähle –</option>'+ACT.map((a,j)=>'<option value="'+j+'">'+a+'</option>').join('')+'</select></div>').join('');
+function check3(){let n=0;document.querySelectorAll('#a3 select').forEach(s=>{s.classList.remove('ok','no');if(s.value==='')return;const r=+s.value===K3[s.dataset.q];s.classList.add(r?'ok':'no');if(r)n++});document.getElementById('r3').textContent=n+' von 6 richtig'+(n===6?' – super! ⭐':'.')}
+// A4
+const A4=[["Warum kommt Kyrylo zu spät?","Lies Teil 1."],["Warum nennt man Münster auch „Fahrradstadt“?","Lies Teil 1."],["Was ist besonders an den Häusern am Prinzipalmarkt?","Lies Teil 2."],["Welche Probleme beim Reisen zeigt die Ausstellung? Nenne zwei.","Lies Teil 3."],["Warum ist der 22. Dezember für zwei Weihnachtsmärkte besonders?","Lies Teil 4."],["Was essen und trinken die Schüler auf dem Weihnachtsmarkt? Nenne zwei Beispiele.","Lies Teil 4."]];
+document.getElementById('a4').innerHTML=A4.map((a,i)=>'<div class="q">'+(i+1)+'. '+a[0]+'<textarea aria-label="Antwort '+(i+1)+'"></textarea><button onclick="this.nextElementSibling.classList.toggle(\'show\')" style="min-height:36px;padding:4px 12px;margin-top:4px">💡 Tipp</button><div class="hint">'+a[1]+'</div></div>').join('');
+// Wortgitter
+const G=D.grid,W=D.words;const gEl=document.getElementById('grid');let first=null;const found=new Set();
+G.forEach((row,r)=>row.split('').forEach((ch,c)=>{const b=document.createElement('button');b.textContent=ch;b.dataset.r=r;b.dataset.c=c;b.setAttribute('aria-label','Zeile '+(r+1)+', Spalte '+(c+1)+': '+ch);b.onclick=()=>tap(r,c,b);gEl.appendChild(b)}));
+const wl=document.getElementById('wl');W.forEach(w=>{const s=document.createElement('span');s.textContent=w;s.id='w-'+w;wl.appendChild(s)});
+function cell(r,c){return gEl.children[r*14+c]}
+function tap(r,c,b){if(!first){first=[r,c];b.classList.add('start');return}
+ const [r0,c0]=first;cell(r0,c0).classList.remove('start');first=null;
+ let cells=[];if(r0===r){const a=Math.min(c0,c),z=Math.max(c0,c);for(let k=a;k<=z;k++)cells.push([r,k])}else if(c0===c){const a=Math.min(r0,r),z=Math.max(r0,r);for(let k=a;k<=z;k++)cells.push([k,c])}
+ const word=cells.map(([a,b])=>G[a][b]).join('');const rev=[...word].reverse().join('');
+ const w=W.find(x=>(x===word)&&!found.has(x));
+ if(w){found.add(w);cells.forEach(([a,b])=>cell(a,b).classList.add('found'));document.getElementById('w-'+w).classList.add('done');document.getElementById('rg').textContent=found.size===W.length?'Alle 16 Wörter gefunden! ⭐':found.size+' von 16 gefunden.'}
+ else document.getElementById('rg').textContent='Das ist leider kein Wort aus der Liste. Versuche es noch einmal.'}
+</script>
+</body>
+</html>
