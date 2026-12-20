@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steinfurt · Zurück aus dem Praktikum</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f6fa;--card:#fff;--text:#1d2733;--muted:#5a6672;--blue:#1c4a7a;--orange:#d9820f;--line:#d6dee8;--soft:#e7eef6;--soft2:#fdf1e0}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:900px;margin:auto;padding:0 18px}
+a{color:var(--blue)}
+.back{display:inline-block;margin:16px 0 8px;text-decoration:none;font-weight:600}.back:hover{text-decoration:underline}
+.banner{width:100%;border-radius:18px;display:block}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:18px 0 6px;color:var(--blue)}
+h2{font-size:24px;color:var(--blue);margin:34px 0 10px;border-left:6px solid var(--orange);padding-left:10px}
+h3{font-size:19px;color:var(--blue);margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 8px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nav a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.info{background:var(--soft2);border-color:#efc78a}
+button,select{font:inherit;border:1px solid #b6c3d1;border-radius:12px;padding:10px 14px;background:#fff;color:inherit;min-height:44px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--soft)}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#163c63}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--blue)}
+.q{margin:14px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.opts button.sel{background:var(--blue);color:#fff}
+.ok{background:#d8f0dd!important;border-color:#2e8b4b!important;color:#14401f!important}
+.no{background:#f8dcdc!important;border-color:#b3202a!important;color:#5c1015!important}
+.res{font-weight:700;margin-top:10px;min-height:1.5em}
+.why{font-size:15px;color:var(--muted);margin-top:4px}
+textarea{width:100%;font:inherit;border:1px solid #b6c3d1;border-radius:12px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;max-width:600px;user-select:none}
+.grid button{aspect-ratio:1;min-height:0;padding:0;font-weight:700;font-size:clamp(11px,3vw,19px);border-radius:5px}
+.grid button.start{background:#ffe2a8}.grid button.found{background:#c8ddf2;border-color:var(--blue)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.words span{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}
+.words span.b{border-color:#efc78a}.words span.done{background:#c8ddf2;text-decoration:line-through}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.plan div{background:var(--soft);border-radius:14px;padding:12px}.plan small{display:block;color:var(--muted);margin-top:6px}
+.count{font-weight:700;color:var(--blue)}
+.check label{display:block;margin:4px 0}
+.dl a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;font-weight:600;max-width:420px}
+.dl a span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+footer{font-size:14px;color:var(--muted);padding:30px 18px}
+@media(max-width:520px){body{font-size:17px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="unterrichtsmaterial.html#deutsch">← Zur Lernlandkarte</a>
+<img class="banner" src="steinfurt/praktikum-banner.jpg" alt="Zurück aus dem Praktikum – Feedback, Wortschatz, Praktikumsbericht">
+<h1>Zurück aus dem Praktikum</h1>
+<p class="lead">Berufsfachschule 1 · Praktikum im Handwerk · Feedback, Wortschatz und Praktikumsbericht</p>
+<nav class="nav"><a href="#bogen">1 Feedbackbogen</a><a href="#gitter">2 Wortgitter</a><a href="#info">3 Infobox</a><a href="#saetze">4 Passt der Satz?</a><a href="#bericht">5 Bericht schreiben</a></nav>
+</header>
+<main>
+<section id="bogen">
+<h2>1 · Feedbackbogen ausfüllen</h2>
+<div class="card dl"><p style="margin-top:0">Drucke den Feedbackbogen aus. Trage die Daten deines Praktikumsplatzes ein und beantworte die Fragen zu deinem Praktikum.</p>
+<a href="steinfurt/feedbackbogen-praktikum.pdf">📄 Feedbackbogen zum Praktikum<span>PDF zum Ausdrucken, 7 Seiten</span></a></div>
+</section>
+
+<section id="gitter">
+<h2>2 · Wortgitter: Werkstatt und Bericht</h2>
+<div class="card"><p style="margin-top:0">20 Wörter sind versteckt: waagerecht (→) oder senkrecht (↓). Tippe auf den <b>ersten</b> und dann auf den <b>letzten</b> Buchstaben eines Wortes.</p>
+<div class="grid" id="grid"></div>
+<h3>Werkzeug &amp; Werkstatt</h3><div class="words" id="wl1"></div>
+<h3>Bericht</h3><div class="words" id="wl2"></div>
+<div class="res" id="rg"></div></div>
+</section>
+
+<section id="info">
+<h2>3 · Infobox: Wie schreibe ich einen Bericht?</h2>
+<div class="card info">
+<p style="margin-top:0"><b>Ein Bericht informiert sachlich und genau.</b> Der Leser war nicht dabei. Er soll verstehen, was passiert ist.</p>
+<h3>1. Beantworte die W-Fragen</h3>
+<table><tr><th>Wer?</th><td>Wer war dabei? (ich, mein Betreuer, …)</td></tr><tr><th>Was?</th><td>Was habe ich gemacht?</td></tr><tr><th>Wann?</th><td>Datum, Uhrzeit, Zeitraum</td></tr><tr><th>Wo?</th><td>In welchem Betrieb? In welchem Raum? Auf welcher Baustelle?</td></tr><tr><th>Wie?</th><td>Wie habe ich gearbeitet? Mit welchem Werkzeug?</td></tr><tr><th>Warum?</th><td>Warum war die Aufgabe wichtig?</td></tr></table>
+<h3>2. Schreibe sachlich</h3>
+<ul><li>keine Umgangssprache (nicht: „mega“, „voll krass“, „irgendwie“)</li><li>keine wörtliche Rede (nicht: Der Meister sagte: „…“)</li><li>nur wichtige Informationen</li><li>genaue Angaben (nicht: „irgendwann“, sondern: „am zweiten Tag um 9 Uhr“)</li></ul>
+<h3>3. Achte auf die Zeitform</h3>
+<p>Ein Bericht steht in der <b>Vergangenheit</b>, meistens im <b>Präteritum</b>.</p>
+<table><tr><th>Infinitiv</th><th>Präteritum</th><th>Infinitiv</th><th>Präteritum</th></tr>
+<tr><td>arbeiten</td><td><b>ich arbeitete</b></td><td>helfen</td><td><b>ich half</b></td></tr>
+<tr><td>tragen</td><td><b>ich trug</b></td><td>messen</td><td><b>ich maß</b></td></tr>
+<tr><td>sägen</td><td><b>ich sägte</b></td><td>bohren</td><td><b>ich bohrte</b></td></tr>
+<tr><td>schleifen</td><td><b>ich schliff</b></td><td>streichen</td><td><b>ich strich</b></td></tr>
+<tr><td>schrauben</td><td><b>ich schraubte</b></td><td>aufräumen</td><td><b>ich räumte auf</b></td></tr>
+<tr><td>beginnen</td><td><b>ich begann</b></td><td>bekommen</td><td><b>ich bekam</b></td></tr>
+<tr><td>zeigen</td><td><b>er zeigte</b></td><td>erklären</td><td><b>er erklärte</b></td></tr></table>
+<h3>4. Halte die Reihenfolge ein</h3>
+<p>zuerst – danach – anschließend – am Nachmittag – zum Schluss</p>
+<h3>5. Benutze Fachwörter</h3>
+<p>Nenne Werkzeuge, Maschinen und Materialien mit dem richtigen Namen (z. B. Akkuschrauber, Wasserwaage, Spanplatte).</p>
+<h3>6. Aufbau eines Praktikumsberichts</h3>
+<table><tr><th>Einleitung</th><td>Wo und wann war das Praktikum? Was ist das für ein Betrieb? Wer war mein Betreuer?</td></tr><tr><th>Hauptteil</th><td>Wie sah ein normaler Arbeitstag aus? Welche Aufgaben hatte ich? Welche Werkzeuge habe ich benutzt?</td></tr><tr><th>Schluss</th><td>Was habe ich gelernt? Wie bewerte ich das Praktikum? Möchte ich den Beruf lernen? <i>Nur hier darfst du deine Meinung schreiben – aber sachlich!</i></td></tr></table>
+</div>
+</section>
+
+<section id="saetze">
+<h2>4 · Passt der Satz in einen Bericht?</h2>
+<div class="card"><p style="margin-top:0">Entscheide: Passt der Satz in einen Praktikumsbericht? Wenn nicht: Wähle den Grund.</p>
+<div id="s5"></div><button class="primary" onclick="check5()">Prüfen</button><div class="res" id="r5"></div></div>
+</section>
+
+<section id="bericht">
+<h2>5 · Schreibe deinen Praktikumsbericht</h2>
+<div class="card"><p style="margin-top:0">Schreibe mindestens 150 Wörter. Nutze deine Antworten aus dem Feedbackbogen, die Wörter aus dem Wortgitter und die Infobox.</p>
+<div class="plan">
+<div><b>Einleitung</b><br>Betrieb, Ort, Zeitraum, Beruf, Betreuer<small>Vom … bis … machte ich ein Praktikum bei … in … . Mein Betreuer war … .</small></div>
+<div><b>Hauptteil</b><br>Tagesablauf, Aufgaben, Werkzeuge, Arbeitsschutz<small>Mein Arbeitstag begann um … . Zuerst … . Danach … . Ich arbeitete mit … .</small></div>
+<div><b>Schluss</b><br>Was habe ich gelernt? Mein Fazit<small>Im Praktikum lernte ich … . Besonders gut gefiel mir … . Ich möchte (nicht) … werden, weil … .</small></div>
+</div>
+<p><textarea id="txt" style="min-height:320px;margin-top:12px" placeholder="Mein Praktikumsbericht …" aria-label="Mein Praktikumsbericht"></textarea></p>
+<p>Wörter: <span class="count" id="wc">0</span> / 150</p>
+<div class="check"><b>Checkliste:</b>
+<label><input type="checkbox"> Ich habe die W-Fragen beantwortet.</label>
+<label><input type="checkbox"> Ich habe im Präteritum geschrieben.</label>
+<label><input type="checkbox"> Ich habe sachlich geschrieben (keine Umgangssprache).</label>
+<label><input type="checkbox"> Ich habe Fachwörter benutzt.</label>
+<label><input type="checkbox"> Die Reihenfolge stimmt.</label>
+<label><input type="checkbox"> Mein Bericht hat Einleitung, Hauptteil und Schluss.</label></div>
+<p><button onclick="copyTxt()">📋 Text kopieren</button> <span id="cp" class="why"></span></p>
+<p class="why">Dein Text bleibt nur in diesem Browser gespeichert. Kopiere ihn am Ende, z. B. in eine E-Mail oder ein Dokument.</p>
+</div>
+</section>
+</main>
+<footer>Eigene Lernaufgabe von Herr Koch · Stand: Dezember 2026 · Keine Anmeldung, keine Daten werden gesendet.</footer>
+<script>
+const D={"grid": ["BFEILEBFAZITUKFI", "ESSNLNHWFZANGEDL", "ROCWPDAAPINSELAH", "IWHEZMMNAGELGITI", "CARRORMOZWPBOWUH", "HSAKLPEUUBGRDKMA", "TSUSLGRHBRSTSUAN", "BEBTSSMRILARBPHD", "UREATDFZAACOPMAS", "HWATOATEBOHREREC", "HAETCHLILKLHELMH", "GAESKODTAAIKREKU", "FGTNEFKAUBCBHKUH", "MENWBSRPFNHUGHOE", "WLAFFKMMNDMBBKGF", "WLNOUFLMEISTERES"], "W1": ["HAMMER", "ZANGE", "BOHRER", "ZOLLSTOCK", "FEILE", "PINSEL", "SCHRAUBE", "NAGEL", "WASSERWAAGE", "HELM", "HANDSCHUHE", "WERKSTATT", "MEISTER", "AZUBI"], "W2": ["BERICHT", "DATUM", "UHRZEIT", "SACHLICH", "ABLAUF", "FAZIT"]};
+// Wortgitter
+const G=D.grid,N=16,all=D.W1.concat(D.W2),gEl=document.getElementById('grid');let first=null;const found=new Set();
+G.forEach((row,r)=>row.split('').forEach((ch,c)=>{const b=document.createElement('button');b.textContent=ch;b.setAttribute('aria-label','Zeile '+(r+1)+', Spalte '+(c+1)+': '+ch);b.onclick=()=>tap(r,c,b);gEl.appendChild(b)}));
+[['wl1',D.W1,''],['wl2',D.W2,'b']].forEach(([id,ws,cl])=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;s.id='w-'+w;if(cl)s.className=cl;document.getElementById(id).appendChild(s)}));
+const cell=(r,c)=>gEl.children[r*N+c];
+function tap(r,c,b){if(!first){first=[r,c];b.classList.add('start');return}
+ const [r0,c0]=first;cell(r0,c0).classList.remove('start');first=null;let cells=[];
+ if(r0===r){for(let k=Math.min(c0,c);k<=Math.max(c0,c);k++)cells.push([r,k])}else if(c0===c){for(let k=Math.min(r0,r);k<=Math.max(r0,r);k++)cells.push([k,c])}
+ const word=cells.map(([a,b])=>G[a][b]).join('');const w=all.find(x=>x===word&&!found.has(x));const out=document.getElementById('rg');
+ if(w){found.add(w);cells.forEach(([a,b])=>cell(a,b).classList.add('found'));document.getElementById('w-'+w).classList.add('done');out.textContent=found.size===all.length?'Alle 20 Wörter gefunden! ⭐':found.size+' von 20 gefunden.'}
+ else out.textContent='Das ist leider kein Wort aus der Liste. Versuche es noch einmal.'}
+// Sätze
+const R={A:'Umgangssprache',B:'wörtliche Rede',C:'falsche Zeitform',D:'unwichtige Information',E:'ungenau',F:'unsachliche Meinung'};
+const S=[["Vom 30. November bis 18. Dezember 2026 machte ich ein Praktikum in der Tischlerei Becker in Steinfurt.",""],["Boah, das war echt mega cool da!!!","A"],["Meine Arbeitszeit war montags bis freitags von 7:00 Uhr bis 15:30 Uhr.",""],["Der Meister sagte: „Komm mal her und halt das fest!“","B"],["Am ersten Tag zeigte mir mein Betreuer die Werkstatt und erklärte die Sicherheitsregeln.",""],["Ich glaube, mein Kollege mag keine Hunde.","D"],["Am zweiten Tag schliff ich Holzbretter mit der Schleifmaschine.",""],["Morgen gehe ich wieder hin und baue einen Tisch.","C"],["In der Werkstatt trug ich immer Sicherheitsschuhe und eine Schutzbrille.",""],["Irgendwann hab ich dann so was mit Holz gemacht.","EA"],["Der Chef war voll nervig und die Arbeit war langweilig.","FA"],["Am Ende des Praktikums konnte ich kleine Reparaturen selbstständig ausführen.",""]];
+const ans={};
+document.getElementById('s5').innerHTML=S.map((s,i)=>'<div class="q" data-i="'+i+'">'+(i+1)+'. '+s[0]+'<div class="opts"><button data-v="ja">passt</button><button data-v="nein">passt nicht</button><select hidden aria-label="Grund"><option value="">Grund?</option>'+Object.entries(R).map(([k,v])=>'<option value="'+k+'">'+k+' – '+v+'</option>').join('')+'</select></div><div class="why"></div></div>').join('');
+document.querySelectorAll('#s5 .q').forEach(q=>{const i=+q.dataset.i,sel=q.querySelector('select');q.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.querySelectorAll('button').forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');ans[i]=b.dataset.v;sel.hidden=b.dataset.v!=='nein';sel.classList.remove('ok','no');q.querySelector('.why').textContent=''})});
+function check5(){let n=0;document.querySelectorAll('#s5 .q').forEach(q=>{const i=+q.dataset.i,key=S[i][1],b=q.querySelector('button.sel'),sel=q.querySelector('select'),why=q.querySelector('.why');if(!b)return;
+ if(key===''){const r=ans[i]==='ja';b.classList.add(r?'ok':'no');if(r)n++;why.textContent=r?'':'Dieser Satz ist sachlich und passt in einen Bericht.'}
+ else{const r=ans[i]==='nein'&&key.includes(sel.value)&&sel.value!=='';const r1=ans[i]==='nein';b.classList.add(r1?'ok':'no');if(r1)sel.classList.add(r?'ok':'no');if(r)n++;why.textContent=r1&&!r?'Richtig: passt nicht. Welcher Grund passt? Lies die Infobox.':(r1?'':'Dieser Satz passt nicht in einen Bericht.')}});
+ document.getElementById('r5').textContent=n+' von 12 richtig'+(n===12?' – super! ⭐':'.')}
+// Bericht
+const t=document.getElementById('txt'),wc=document.getElementById('wc');
+try{t.value=localStorage.getItem('stf-bericht')||''}catch(e){}
+function upd(){const n=(t.value.trim().match(/\S+/g)||[]).length;wc.textContent=n;wc.style.color=n>=150?'#2e8b4b':'';try{localStorage.setItem('stf-bericht',t.value)}catch(e){}}
+t.addEventListener('input',upd);upd();
+function copyTxt(){navigator.clipboard&&navigator.clipboard.writeText(t.value).then(()=>document.getElementById('cp').textContent='Kopiert!',()=>{t.select();document.getElementById('cp').textContent='Markiert – kopiere mit Strg+C.'})}
+</script>
+</body>
+</html>
